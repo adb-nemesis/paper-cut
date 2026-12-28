@@ -1,0 +1,78 @@
+{
+  "episode_id": "008-why-mr-bean-set-two-plates",
+  "title": "Why Mr. Bean Was Always Alone",
+  "hook_tape": "WHY WAS MR. BEAN ALWAYS ALONE?",
+  "speaker": "aiden",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Every birthday, Mr. Bean set two plates on his table... though he lived alone.",
+      "emotion": "warm curious storybook hook, gentle intrigue, like sharing a quiet secret",
+      "pause_after": 0.22,
+      "highlight_words": ["BIRTHDAY", "TWO", "ALONE"]
+    },
+    {
+      "id": "b02_cake",
+      "text": "He folded two napkins, sliced a tiny cake, and slid the bigger slice to a knitted bear.",
+      "emotion": "warm fond storytelling, gentle playful charm",
+      "pause_after": 0.20,
+      "highlight_words": ["CAKE", "BIGGER", "BEAR"]
+    },
+    {
+      "id": "b03_card",
+      "text": "He slipped a card under his own door, picked it up, and gasped in surprise.",
+      "emotion": "playful amused warmth, bright little gasp of delight",
+      "pause_after": 0.22,
+      "highlight_words": ["CARD", "OWN", "SURPRISE"]
+    },
+    {
+      "id": "b04_candle_out",
+      "text": "He cheered, blew out the candle... and sat quietly in the dark.",
+      "emotion": "cheerful start, suddenly softening into quiet loneliness at the end",
+      "pause_after": 0.38,
+      "highlight_words": ["CANDLE", "DARK"]
+    },
+    {
+      "id": "b05_pivot",
+      "text": "Wait. Remember how every single episode begins?",
+      "emotion": "suddenly hushed, intimate, gentle reflective question",
+      "pause_after": 0.36,
+      "highlight_words": ["WAIT", "BEGINS"]
+    },
+    {
+      "id": "b06_beam",
+      "text": "A cold beam of light opens in the London sky... and drops him onto an empty street.",
+      "emotion": "aching soft melancholy, quiet wonder and loneliness",
+      "pause_after": 0.26,
+      "highlight_words": ["BEAM", "DROPS", "EMPTY"]
+    },
+    {
+      "id": "b07_teddy",
+      "text": "Nobody waited at the curb. Nobody called his name. Only a worn-out bear lay beside a trash bin.",
+      "emotion": "heartbreaking soft sorrow, slow tender pause, warming gently on 'bear'",
+      "pause_after": 0.40,
+      "highlight_words": ["NOBODY", "NAME", "BEAR"]
+    },
+    {
+      "id": "b08_reveal",
+      "text": "Bean froze, hugging Teddy tight. When nobody waits for you, you make your own family.",
+      "emotion": "deeply moving tender sincerity, voice catching softly with warmth",
+      "pause_after": 0.40,
+      "highlight_words": ["TEDDY", "TIGHT", "FAMILY"]
+    },
+    {
+      "id": "b09_relight",
+      "text": "So he relit the little candle, propped Teddy up straight, and clinked their teacups together.",
+      "emotion": "gentle golden warmth building, joyful tender smile in voice",
+      "pause_after": 0.30,
+      "highlight_words": ["RELIT", "PROPPED", "TOGETHER"]
+    },
+    {
+      "id": "b10_callback",
+      "text": "And maybe that's why... Mr. Bean always set two plates.",
+      "emotion": "warm golden lamplight hope, soft lingering smile, poetic ending",
+      "pause_after": 0.08,
+      "highlight_words": ["WHY", "TWO"]
+    }
+  ]
+}

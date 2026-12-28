@@ -1,0 +1,78 @@
+{
+  "episode_id": "006-why-nobita-always-lost",
+  "title": "Why Nobita Always Lost at Rock-Paper-Scissors",
+  "hook_tape": "WHY NOBITA ALWAYS LOST?",
+  "speaker": "aiden",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Every evening, Nobita and Doraemon played rock-paper-scissors for the last dorayaki.",
+      "emotion": "warm curious storybook hook, intriguing and gentle, like telling a secret",
+      "pause_after": 0.22,
+      "highlight_words": ["NOBITA", "DORAEMON", "DORAYAKI"]
+    },
+    {
+      "id": "b02_round_hands",
+      "text": "Doraemon's hands are round. He can only make a fist. So he always throws rock.",
+      "emotion": "light playful amused storytelling, a small smile in the voice",
+      "pause_after": 0.2,
+      "highlight_words": ["ROUND", "FIST", "ROCK"]
+    },
+    {
+      "id": "b03_lost",
+      "text": "And every time, Nobita threw scissors... and lost.",
+      "emotion": "playful, slightly teasing, a little suspicious pause before 'and lost'",
+      "pause_after": 0.2,
+      "highlight_words": ["SCISSORS", "LOST"]
+    },
+    {
+      "id": "b04_smiled",
+      "text": "Doraemon gobbled it up. Nobita just scratched his head and smiled.",
+      "emotion": "warm cheerful, then softening gently on 'smiled'",
+      "pause_after": 0.36,
+      "highlight_words": ["GOBBLED", "SMILED"]
+    },
+    {
+      "id": "b05_time_tv",
+      "text": "But one night, Doraemon couldn't sleep. He switched on his Time TV to the day he first arrived.",
+      "emotion": "suddenly quiet and hushed, tender mysterious night-time tone",
+      "pause_after": 0.26,
+      "highlight_words": ["NIGHT", "TIME", "ARRIVED"]
+    },
+    {
+      "id": "b06_crying",
+      "text": "A tiny robot, far from home, crying alone in the closet.",
+      "emotion": "aching soft sadness, slow and gentle, heartfelt",
+      "pause_after": 0.24,
+      "highlight_words": ["HOME", "ALONE"]
+    },
+    {
+      "id": "b07_half",
+      "text": "And little Nobita, breaking his only dorayaki in half. 'Sweets make sad go away.'",
+      "emotion": "tender loving warmth, the quote whispered softly like a child comforting a friend",
+      "pause_after": 0.42,
+      "highlight_words": ["ONLY", "HALF", "SAD"]
+    },
+    {
+      "id": "b08_on_purpose",
+      "text": "Doraemon froze. Nobita was never bad at the game. He was losing on purpose.",
+      "emotion": "emotional realization, voice catching slightly, slow reveal on 'on purpose'",
+      "pause_after": 0.42,
+      "highlight_words": ["FROZE", "NEVER", "PURPOSE"]
+    },
+    {
+      "id": "b09_bigger_piece",
+      "text": "The next evening, Nobita threw scissors again. Doraemon won, like always... then broke the dorayaki in half, and gave Nobita the bigger piece.",
+      "emotion": "gentle building warmth, emotional crescendo, tender smile on 'bigger piece'",
+      "pause_after": 0.3,
+      "highlight_words": ["SCISSORS", "HALF", "BIGGER"]
+    },
+    {
+      "id": "b10_every_night",
+      "text": "And maybe that's why they kept playing... every single night.",
+      "emotion": "warm golden hopeful ending, soft lingering, poetic and quiet",
+      "pause_after": 0.08,
+      "highlight_words": ["WHY", "EVERY"]
+    }
+  ]
+}

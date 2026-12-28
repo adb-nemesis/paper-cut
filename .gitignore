@@ -1,0 +1,32 @@
+# Environments & caches
+.venv/
+.venv-tts/
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+
+# Rendered outputs & large audio/video media (regenerable locally)
+*.mp4
+*.mov
+*.wav
+*.mp3
+episodes/*/out/
+episodes/*/audio/segments/
+episodes/*/audio/voice_log.txt
+auditions/
+
+# Regression drift debug artifacts
+assets/golden/*/DRIFT_*.png
+
+# Legacy v1 episodes & unused heavy assets (kept locally if present, never pushed)
+episodes/001-shinchan-hidden-truth/
+episodes/002-mr-bean-always-alone/
+episodes/003-dr-doom-real-truth/
+episodes/004-tom-never-caught-jerry/
+episodes/005-why-doraemon-came-back/
+assets/style_refs/legacy_crayon_DO_NOT_USE/
+assets/textures/paper_grain_dusk_4k.png
+assets/textures/paper_grain_indoor_4k.png
+assets/textures/paper_grain_night_4k.png
+assets/textures/paper_grain_spotlight_4k.png

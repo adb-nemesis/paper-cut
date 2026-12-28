@@ -1,0 +1,78 @@
+{
+  "episode_id": "007-why-tom-always-missed",
+  "title": "Why Tom Never Actually Caught Jerry",
+  "hook_tape": "WHY TOM ALWAYS MISSED?",
+  "speaker": "aiden",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Every morning, Tom chased Jerry across the kitchen... and missed by an inch.",
+      "emotion": "warm curious storybook hook, playful smile in voice, intriguing cadence",
+      "pause_after": 0.22,
+      "highlight_words": ["TOM", "JERRY", "MISSED"]
+    },
+    {
+      "id": "b02_trap",
+      "text": "He set a wooden trap, swung his broom, and crashed straight into the wall.",
+      "emotion": "lively playful cartoon storytelling energy, lightly amused",
+      "pause_after": 0.20,
+      "highlight_words": ["TRAP", "BROOM", "WALL"]
+    },
+    {
+      "id": "b03_cheese",
+      "text": "Jerry grabbed the cheese, stuck out his tongue, and ran back to his hole.",
+      "emotion": "playful cheeky amusement, crisp storytelling rhythm",
+      "pause_after": 0.22,
+      "highlight_words": ["CHEESE", "TONGUE", "HOLE"]
+    },
+    {
+      "id": "b04_smiled",
+      "text": "Tom just rubbed his bumped head... and smiled.",
+      "emotion": "warm cheerful, then softening mysteriously on 'and smiled'",
+      "pause_after": 0.38,
+      "highlight_words": ["RUBBED", "SMILED"]
+    },
+    {
+      "id": "b05_pivot",
+      "text": "But one rainy night, Jerry crept out for cheese and saw Tom crying by the window.",
+      "emotion": "suddenly quiet and hushed, tender rainy-night melancholy",
+      "pause_after": 0.28,
+      "highlight_words": ["RAINY", "CRYING", "WINDOW"]
+    },
+    {
+      "id": "b06_flashback",
+      "text": "Tom remembered his owner's warning. 'The day that mouse is gone, I won't need a cat.'",
+      "emotion": "aching soft sadness, stern quiet memory quote, heartfelt",
+      "pause_after": 0.26,
+      "highlight_words": ["WARNING", "GONE", "CAT"]
+    },
+    {
+      "id": "b07_motive",
+      "text": "If Tom ever caught Jerry, Tom would be thrown into the rain. So he tripped on purpose.",
+      "emotion": "tender heartbreak, gentle loving realization, soft pause before 'on purpose'",
+      "pause_after": 0.42,
+      "highlight_words": ["CAUGHT", "RAIN", "PURPOSE"]
+    },
+    {
+      "id": "b08_reveal",
+      "text": "Jerry froze. His biggest enemy was keeping them both safe.",
+      "emotion": "emotional realization, voice catching gently, hushed awe",
+      "pause_after": 0.40,
+      "highlight_words": ["FROZE", "ENEMY", "SAFE"]
+    },
+    {
+      "id": "b09_twist",
+      "text": "The next morning, Jerry marched right into the kitchen, tapped Tom's nose, and ran. Tom wiped his eyes... and chased.",
+      "emotion": "gentle building warmth, tender emotional crescendo, happy smile on 'and chased'",
+      "pause_after": 0.30,
+      "highlight_words": ["MARCHED", "TAPPED", "CHASED"]
+    },
+    {
+      "id": "b10_callback",
+      "text": "And maybe that's why... Tom never caught him.",
+      "emotion": "warm golden nostalgic ending, soft lingering smile, poetic and quiet",
+      "pause_after": 0.08,
+      "highlight_words": ["WHY", "NEVER"]
+    }
+  ]
+}

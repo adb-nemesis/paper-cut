@@ -1,0 +1,1562 @@
+{
+  "speaker": "aiden",
+  "master_wav": "audio/voiceover_master.wav",
+  "duration": 55.227,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "index": 0,
+      "text": "Every evening, Nobita and Doraemon played rock-paper-scissors for the last dorayaki.",
+      "emotion": "warm curious storybook hook, intriguing and gentle, like telling a secret",
+      "start": 0.0,
+      "speech_end": 5.145,
+      "end": 5.365,
+      "duration": 5.145,
+      "pause_after": 0.22,
+      "highlight_words": [
+        "NOBITA",
+        "DORAEMON",
+        "DORAYAKI"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/01_b01_hook.wav"
+    },
+    {
+      "id": "b02_round_hands",
+      "index": 1,
+      "text": "Doraemon's hands are round. He can only make a fist. So he always throws rock.",
+      "emotion": "light playful amused storytelling, a small smile in the voice",
+      "start": 5.365,
+      "speech_end": 10.435,
+      "end": 10.635,
+      "duration": 5.07,
+      "pause_after": 0.2,
+      "highlight_words": [
+        "ROUND",
+        "FIST",
+        "ROCK"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/02_b02_round_hands.wav"
+    },
+    {
+      "id": "b03_lost",
+      "index": 2,
+      "text": "And every time, Nobita threw scissors... and lost.",
+      "emotion": "playful, slightly teasing, a little suspicious pause before 'and lost'",
+      "start": 10.635,
+      "speech_end": 14.108,
+      "end": 14.308,
+      "duration": 3.473,
+      "pause_after": 0.2,
+      "highlight_words": [
+        "SCISSORS",
+        "LOST"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/03_b03_lost.wav"
+    },
+    {
+      "id": "b04_smiled",
+      "index": 3,
+      "text": "Doraemon gobbled it up. Nobita just scratched his head and smiled.",
+      "emotion": "warm cheerful, then softening gently on 'smiled'",
+      "start": 14.308,
+      "speech_end": 18.254,
+      "end": 18.614,
+      "duration": 3.947,
+      "pause_after": 0.36,
+      "highlight_words": [
+        "GOBBLED",
+        "SMILED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/04_b04_smiled.wav"
+    },
+    {
+      "id": "b05_time_tv",
+      "index": 4,
+      "text": "But one night, Doraemon couldn't sleep. He switched on his Time TV to the day he first arrived.",
+      "emotion": "suddenly quiet and hushed, tender mysterious night-time tone",
+      "start": 18.614,
+      "speech_end": 24.801,
+      "end": 25.061,
+      "duration": 6.186,
+      "pause_after": 0.26,
+      "highlight_words": [
+        "NIGHT",
+        "TIME",
+        "ARRIVED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/05_b05_time_tv.wav"
+    },
+    {
+      "id": "b06_crying",
+      "index": 5,
+      "text": "A tiny robot, far from home, crying alone in the closet.",
+      "emotion": "aching soft sadness, slow and gentle, heartfelt",
+      "start": 25.061,
+      "speech_end": 28.525,
+      "end": 28.765,
+      "duration": 3.465,
+      "pause_after": 0.24,
+      "highlight_words": [
+        "HOME",
+        "ALONE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/06_b06_crying.wav"
+    },
+    {
+      "id": "b07_half",
+      "index": 6,
+      "text": "And little Nobita, breaking his only dorayaki in half. 'Sweets make sad go away.'",
+      "emotion": "tender loving warmth, the quote whispered softly like a child comforting a friend",
+      "start": 28.765,
+      "speech_end": 34.87,
+      "end": 35.29,
+      "duration": 6.105,
+      "pause_after": 0.42,
+      "highlight_words": [
+        "ONLY",
+        "HALF",
+        "SAD"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/07_b07_half.wav"
+    },
+    {
+      "id": "b08_on_purpose",
+      "index": 7,
+      "text": "Doraemon froze. Nobita was never bad at the game. He was losing on purpose.",
+      "emotion": "emotional realization, voice catching slightly, slow reveal on 'on purpose'",
+      "start": 35.29,
+      "speech_end": 40.76,
+      "end": 41.18,
+      "duration": 5.469,
+      "pause_after": 0.42,
+      "highlight_words": [
+        "FROZE",
+        "NEVER",
+        "PURPOSE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/08_b08_on_purpose.wav"
+    },
+    {
+      "id": "b09_bigger_piece",
+      "index": 8,
+      "text": "The next evening, Nobita threw scissors again. Doraemon won, like always... then broke the dorayaki in half, and gave Nobita the bigger piece.",
+      "emotion": "gentle building warmth, emotional crescendo, tender smile on 'bigger piece'",
+      "start": 41.18,
+      "speech_end": 51.529,
+      "end": 51.829,
+      "duration": 10.349,
+      "pause_after": 0.3,
+      "highlight_words": [
+        "SCISSORS",
+        "HALF",
+        "BIGGER"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/09_b09_bigger_piece.wav"
+    },
+    {
+      "id": "b10_every_night",
+      "index": 9,
+      "text": "And maybe that's why they kept playing... every single night.",
+      "emotion": "warm golden hopeful ending, soft lingering, poetic and quiet",
+      "start": 51.829,
+      "speech_end": 55.147,
+      "end": 55.227,
+      "duration": 3.318,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "WHY",
+        "EVERY"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/10_b10_every_night.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "evening,",
+      "start": 0.24,
+      "end": 0.58
+    },
+    {
+      "word": "Nobita",
+      "start": 0.78,
+      "end": 1.1
+    },
+    {
+      "word": "and",
+      "start": 1.1,
+      "end": 1.5
+    },
+    {
+      "word": "Doraemon",
+      "start": 1.5,
+      "end": 2.08
+    },
+    {
+      "word": "played",
+      "start": 2.08,
+      "end": 2.54
+    },
+    {
+      "word": "rock",
+      "start": 2.54,
+      "end": 2.9
+    },
+    {
+      "word": "-paper",
+      "start": 2.9,
+      "end": 3.16
+    },
+    {
+      "word": "-scissors",
+      "start": 3.16,
+      "end": 3.64
+    },
+    {
+      "word": "for",
+      "start": 3.64,
+      "end": 3.92
+    },
+    {
+      "word": "the",
+      "start": 3.92,
+      "end": 4.04
+    },
+    {
+      "word": "last",
+      "start": 4.04,
+      "end": 4.32
+    },
+    {
+      "word": "dorayaki.",
+      "start": 4.32,
+      "end": 4.98
+    },
+    {
+      "word": "Doraemon's",
+      "start": 5.38,
+      "end": 5.98
+    },
+    {
+      "word": "hands",
+      "start": 5.98,
+      "end": 6.28
+    },
+    {
+      "word": "are",
+      "start": 6.28,
+      "end": 6.6
+    },
+    {
+      "word": "round.",
+      "start": 6.6,
+      "end": 6.96
+    },
+    {
+      "word": "He",
+      "start": 7.24,
+      "end": 7.58
+    },
+    {
+      "word": "can",
+      "start": 7.58,
+      "end": 7.7
+    },
+    {
+      "word": "only",
+      "start": 7.7,
+      "end": 7.86
+    },
+    {
+      "word": "make",
+      "start": 7.86,
+      "end": 8.02
+    },
+    {
+      "word": "a",
+      "start": 8.02,
+      "end": 8.14
+    },
+    {
+      "word": "fist,",
+      "start": 8.14,
+      "end": 8.52
+    },
+    {
+      "word": "so",
+      "start": 8.76,
+      "end": 9.14
+    },
+    {
+      "word": "he",
+      "start": 9.14,
+      "end": 9.28
+    },
+    {
+      "word": "always",
+      "start": 9.28,
+      "end": 9.58
+    },
+    {
+      "word": "throws",
+      "start": 9.58,
+      "end": 9.88
+    },
+    {
+      "word": "rock.",
+      "start": 9.88,
+      "end": 10.34
+    },
+    {
+      "word": "And",
+      "start": 10.52,
+      "end": 10.76
+    },
+    {
+      "word": "every",
+      "start": 10.76,
+      "end": 10.96
+    },
+    {
+      "word": "time,",
+      "start": 10.96,
+      "end": 11.34
+    },
+    {
+      "word": "Nobita",
+      "start": 11.68,
+      "end": 12.1
+    },
+    {
+      "word": "threw",
+      "start": 12.1,
+      "end": 12.34
+    },
+    {
+      "word": "scissors",
+      "start": 12.34,
+      "end": 12.88
+    },
+    {
+      "word": "and",
+      "start": 12.88,
+      "end": 13.52
+    },
+    {
+      "word": "lost.",
+      "start": 13.52,
+      "end": 13.98
+    },
+    {
+      "word": "Doraemon",
+      "start": 14.2,
+      "end": 14.8
+    },
+    {
+      "word": "gobbled",
+      "start": 14.8,
+      "end": 15.26
+    },
+    {
+      "word": "it",
+      "start": 15.26,
+      "end": 15.38
+    },
+    {
+      "word": "up.",
+      "start": 15.38,
+      "end": 15.56
+    },
+    {
+      "word": "Nobita",
+      "start": 15.9,
+      "end": 16.34
+    },
+    {
+      "word": "just",
+      "start": 16.34,
+      "end": 16.64
+    },
+    {
+      "word": "scratched",
+      "start": 16.64,
+      "end": 17.02
+    },
+    {
+      "word": "his",
+      "start": 17.02,
+      "end": 17.24
+    },
+    {
+      "word": "head",
+      "start": 17.24,
+      "end": 17.46
+    },
+    {
+      "word": "and",
+      "start": 17.46,
+      "end": 17.64
+    },
+    {
+      "word": "smiled.",
+      "start": 17.64,
+      "end": 18.12
+    },
+    {
+      "word": "But",
+      "start": 18.42,
+      "end": 18.74
+    },
+    {
+      "word": "one",
+      "start": 18.74,
+      "end": 19.0
+    },
+    {
+      "word": "night,",
+      "start": 19.0,
+      "end": 19.24
+    },
+    {
+      "word": "Doraemon",
+      "start": 19.64,
+      "end": 20.2
+    },
+    {
+      "word": "couldn't",
+      "start": 20.2,
+      "end": 20.64
+    },
+    {
+      "word": "sleep.",
+      "start": 20.64,
+      "end": 20.98
+    },
+    {
+      "word": "He",
+      "start": 21.24,
+      "end": 21.66
+    },
+    {
+      "word": "switched",
+      "start": 21.66,
+      "end": 22.0
+    },
+    {
+      "word": "on",
+      "start": 22.0,
+      "end": 22.22
+    },
+    {
+      "word": "his",
+      "start": 22.22,
+      "end": 22.4
+    },
+    {
+      "word": "Time",
+      "start": 22.4,
+      "end": 22.68
+    },
+    {
+      "word": "TV",
+      "start": 22.68,
+      "end": 23.06
+    },
+    {
+      "word": "to",
+      "start": 23.06,
+      "end": 23.38
+    },
+    {
+      "word": "the",
+      "start": 23.38,
+      "end": 23.52
+    },
+    {
+      "word": "day",
+      "start": 23.52,
+      "end": 23.72
+    },
+    {
+      "word": "he",
+      "start": 23.72,
+      "end": 23.94
+    },
+    {
+      "word": "first",
+      "start": 23.94,
+      "end": 24.22
+    },
+    {
+      "word": "arrived.",
+      "start": 24.22,
+      "end": 24.68
+    },
+    {
+      "word": "A",
+      "start": 24.88,
+      "end": 25.18
+    },
+    {
+      "word": "tiny",
+      "start": 25.18,
+      "end": 25.42
+    },
+    {
+      "word": "robot,",
+      "start": 25.42,
+      "end": 25.84
+    },
+    {
+      "word": "far",
+      "start": 26.02,
+      "end": 26.34
+    },
+    {
+      "word": "from",
+      "start": 26.34,
+      "end": 26.56
+    },
+    {
+      "word": "home,",
+      "start": 26.56,
+      "end": 26.82
+    },
+    {
+      "word": "crying",
+      "start": 27.18,
+      "end": 27.54
+    },
+    {
+      "word": "alone",
+      "start": 27.54,
+      "end": 27.8
+    },
+    {
+      "word": "in",
+      "start": 27.8,
+      "end": 28.0
+    },
+    {
+      "word": "the",
+      "start": 28.0,
+      "end": 28.08
+    },
+    {
+      "word": "closet.",
+      "start": 28.08,
+      "end": 28.44
+    },
+    {
+      "word": "And",
+      "start": 28.44,
+      "end": 28.9
+    },
+    {
+      "word": "little",
+      "start": 28.9,
+      "end": 29.14
+    },
+    {
+      "word": "Nobita,",
+      "start": 29.14,
+      "end": 29.64
+    },
+    {
+      "word": "breaking",
+      "start": 29.88,
+      "end": 30.34
+    },
+    {
+      "word": "his",
+      "start": 30.34,
+      "end": 30.54
+    },
+    {
+      "word": "only",
+      "start": 30.54,
+      "end": 30.84
+    },
+    {
+      "word": "dorayaki",
+      "start": 30.84,
+      "end": 31.48
+    },
+    {
+      "word": "in",
+      "start": 31.48,
+      "end": 31.66
+    },
+    {
+      "word": "half.",
+      "start": 31.66,
+      "end": 31.94
+    },
+    {
+      "word": "Sweets",
+      "start": 32.56,
+      "end": 33.24
+    },
+    {
+      "word": "make",
+      "start": 33.24,
+      "end": 33.58
+    },
+    {
+      "word": "sad",
+      "start": 33.58,
+      "end": 33.9
+    },
+    {
+      "word": "go",
+      "start": 33.9,
+      "end": 34.18
+    },
+    {
+      "word": "away.",
+      "start": 34.18,
+      "end": 34.62
+    },
+    {
+      "word": "Doraemon",
+      "start": 35.26,
+      "end": 35.74
+    },
+    {
+      "word": "froze.",
+      "start": 35.74,
+      "end": 36.22
+    },
+    {
+      "word": "Nobita",
+      "start": 36.76,
+      "end": 37.44
+    },
+    {
+      "word": "was",
+      "start": 37.44,
+      "end": 37.7
+    },
+    {
+      "word": "never",
+      "start": 37.7,
+      "end": 38.0
+    },
+    {
+      "word": "bad",
+      "start": 38.0,
+      "end": 38.36
+    },
+    {
+      "word": "at",
+      "start": 38.36,
+      "end": 38.52
+    },
+    {
+      "word": "the",
+      "start": 38.52,
+      "end": 38.62
+    },
+    {
+      "word": "game.",
+      "start": 38.62,
+      "end": 38.92
+    },
+    {
+      "word": "He",
+      "start": 39.08,
+      "end": 39.46
+    },
+    {
+      "word": "was",
+      "start": 39.46,
+      "end": 39.6
+    },
+    {
+      "word": "losing",
+      "start": 39.6,
+      "end": 39.98
+    },
+    {
+      "word": "on",
+      "start": 39.98,
+      "end": 40.18
+    },
+    {
+      "word": "purpose.",
+      "start": 40.18,
+      "end": 40.52
+    },
+    {
+      "word": "The",
+      "start": 40.9,
+      "end": 41.28
+    },
+    {
+      "word": "next",
+      "start": 41.28,
+      "end": 41.48
+    },
+    {
+      "word": "evening,",
+      "start": 41.48,
+      "end": 41.84
+    },
+    {
+      "word": "Nobita",
+      "start": 42.18,
+      "end": 42.7
+    },
+    {
+      "word": "threw",
+      "start": 42.7,
+      "end": 42.96
+    },
+    {
+      "word": "scissors",
+      "start": 42.96,
+      "end": 43.38
+    },
+    {
+      "word": "again.",
+      "start": 43.38,
+      "end": 43.7
+    },
+    {
+      "word": "Doraemon",
+      "start": 44.42,
+      "end": 44.92
+    },
+    {
+      "word": "won,",
+      "start": 44.92,
+      "end": 45.32
+    },
+    {
+      "word": "like",
+      "start": 45.6,
+      "end": 46.0
+    },
+    {
+      "word": "always.",
+      "start": 46.0,
+      "end": 46.32
+    },
+    {
+      "word": "Then",
+      "start": 46.72,
+      "end": 47.16
+    },
+    {
+      "word": "broke",
+      "start": 47.16,
+      "end": 47.5
+    },
+    {
+      "word": "the",
+      "start": 47.5,
+      "end": 47.66
+    },
+    {
+      "word": "dorayaki",
+      "start": 47.66,
+      "end": 48.28
+    },
+    {
+      "word": "in",
+      "start": 48.28,
+      "end": 48.56
+    },
+    {
+      "word": "half",
+      "start": 48.56,
+      "end": 48.9
+    },
+    {
+      "word": "and",
+      "start": 48.9,
+      "end": 49.54
+    },
+    {
+      "word": "gave",
+      "start": 49.54,
+      "end": 49.78
+    },
+    {
+      "word": "Nobita",
+      "start": 49.78,
+      "end": 50.34
+    },
+    {
+      "word": "the",
+      "start": 50.34,
+      "end": 50.64
+    },
+    {
+      "word": "bigger",
+      "start": 50.64,
+      "end": 51.0
+    },
+    {
+      "word": "piece.",
+      "start": 51.0,
+      "end": 51.42
+    },
+    {
+      "word": "And",
+      "start": 51.58,
+      "end": 51.98
+    },
+    {
+      "word": "maybe",
+      "start": 51.98,
+      "end": 52.24
+    },
+    {
+      "word": "that's",
+      "start": 52.24,
+      "end": 52.58
+    },
+    {
+      "word": "why",
+      "start": 52.58,
+      "end": 52.74
+    },
+    {
+      "word": "they",
+      "start": 52.74,
+      "end": 52.88
+    },
+    {
+      "word": "kept",
+      "start": 52.88,
+      "end": 53.1
+    },
+    {
+      "word": "playing",
+      "start": 53.1,
+      "end": 53.5
+    },
+    {
+      "word": "every",
+      "start": 53.5,
+      "end": 54.28
+    },
+    {
+      "word": "single",
+      "start": 54.28,
+      "end": 54.64
+    },
+    {
+      "word": "night.",
+      "start": 54.64,
+      "end": 54.92
+    }
+  ],
+  "captions": [
+    {
+      "beat_id": "b01_hook",
+      "start": 0.0,
+      "end": 0.58,
+      "words": [
+        "EVERY",
+        "EVENING,"
+      ],
+      "text": "EVERY EVENING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 0.78,
+      "end": 2.54,
+      "words": [
+        "NOBITA",
+        "AND",
+        "DORAEMON"
+      ],
+      "text": "NOBITA AND DORAEMON",
+      "highlight": [
+        "NOBITA",
+        "DORAEMON"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.54,
+      "end": 2.9,
+      "words": [
+        "PLAYED"
+      ],
+      "text": "PLAYED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.9,
+      "end": 3.16,
+      "words": [
+        "ROCK-PAPER-SCISSORS"
+      ],
+      "text": "ROCK-PAPER-SCISSORS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 3.16,
+      "end": 4.32,
+      "words": [
+        "FOR",
+        "THE",
+        "LAST"
+      ],
+      "text": "FOR THE LAST",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 4.32,
+      "end": 5.145,
+      "words": [
+        "DORAYAKI."
+      ],
+      "text": "DORAYAKI.",
+      "highlight": [
+        "DORAYAKI."
+      ]
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 5.38,
+      "end": 6.6,
+      "words": [
+        "DORAEMON'S",
+        "HANDS",
+        "ARE"
+      ],
+      "text": "DORAEMON'S HANDS ARE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 6.6,
+      "end": 6.96,
+      "words": [
+        "ROUND."
+      ],
+      "text": "ROUND.",
+      "highlight": [
+        "ROUND."
+      ]
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 7.24,
+      "end": 7.86,
+      "words": [
+        "HE",
+        "CAN",
+        "ONLY"
+      ],
+      "text": "HE CAN ONLY",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 7.86,
+      "end": 8.52,
+      "words": [
+        "MAKE",
+        "A",
+        "FIST."
+      ],
+      "text": "MAKE A FIST.",
+      "highlight": [
+        "FIST."
+      ]
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 8.76,
+      "end": 9.58,
+      "words": [
+        "SO",
+        "HE",
+        "ALWAYS"
+      ],
+      "text": "SO HE ALWAYS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_round_hands",
+      "start": 9.58,
+      "end": 10.435,
+      "words": [
+        "THROWS",
+        "ROCK."
+      ],
+      "text": "THROWS ROCK.",
+      "highlight": [
+        "ROCK."
+      ]
+    },
+    {
+      "beat_id": "b03_lost",
+      "start": 10.635,
+      "end": 11.34,
+      "words": [
+        "AND",
+        "EVERY",
+        "TIME,"
+      ],
+      "text": "AND EVERY TIME,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_lost",
+      "start": 11.68,
+      "end": 12.34,
+      "words": [
+        "NOBITA",
+        "THREW"
+      ],
+      "text": "NOBITA THREW",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_lost",
+      "start": 12.34,
+      "end": 12.88,
+      "words": [
+        "SCISSORS..."
+      ],
+      "text": "SCISSORS...",
+      "highlight": [
+        "SCISSORS..."
+      ]
+    },
+    {
+      "beat_id": "b03_lost",
+      "start": 12.88,
+      "end": 14.108,
+      "words": [
+        "AND",
+        "LOST."
+      ],
+      "text": "AND LOST.",
+      "highlight": [
+        "LOST."
+      ]
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 14.308,
+      "end": 15.38,
+      "words": [
+        "DORAEMON",
+        "GOBBLED",
+        "IT"
+      ],
+      "text": "DORAEMON GOBBLED IT",
+      "highlight": [
+        "GOBBLED"
+      ]
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 15.38,
+      "end": 15.56,
+      "words": [
+        "UP."
+      ],
+      "text": "UP.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 15.9,
+      "end": 16.64,
+      "words": [
+        "NOBITA",
+        "JUST"
+      ],
+      "text": "NOBITA JUST",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 16.64,
+      "end": 17.46,
+      "words": [
+        "SCRATCHED",
+        "HIS",
+        "HEAD"
+      ],
+      "text": "SCRATCHED HIS HEAD",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 17.46,
+      "end": 18.254,
+      "words": [
+        "AND",
+        "SMILED."
+      ],
+      "text": "AND SMILED.",
+      "highlight": [
+        "SMILED."
+      ]
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 18.74,
+      "end": 20.2,
+      "words": [
+        "BUT",
+        "ONE",
+        "NIGHT,"
+      ],
+      "text": "BUT ONE NIGHT,",
+      "highlight": [
+        "NIGHT,"
+      ]
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 20.2,
+      "end": 20.98,
+      "words": [
+        "DORAEMON",
+        "COULDN'T"
+      ],
+      "text": "DORAEMON COULDN'T",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 21.24,
+      "end": 21.66,
+      "words": [
+        "SLEEP."
+      ],
+      "text": "SLEEP.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 21.66,
+      "end": 22.4,
+      "words": [
+        "HE",
+        "SWITCHED",
+        "ON"
+      ],
+      "text": "HE SWITCHED ON",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 22.4,
+      "end": 23.06,
+      "words": [
+        "HIS",
+        "TIME",
+        "TV"
+      ],
+      "text": "HIS TIME TV",
+      "highlight": [
+        "TIME"
+      ]
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 23.06,
+      "end": 23.72,
+      "words": [
+        "TO",
+        "THE",
+        "DAY"
+      ],
+      "text": "TO THE DAY",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_time_tv",
+      "start": 23.72,
+      "end": 24.801,
+      "words": [
+        "HE",
+        "FIRST",
+        "ARRIVED."
+      ],
+      "text": "HE FIRST ARRIVED.",
+      "highlight": [
+        "ARRIVED."
+      ]
+    },
+    {
+      "beat_id": "b06_crying",
+      "start": 25.18,
+      "end": 26.34,
+      "words": [
+        "A",
+        "TINY",
+        "ROBOT,"
+      ],
+      "text": "A TINY ROBOT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_crying",
+      "start": 26.34,
+      "end": 26.9,
+      "words": [
+        "FAR",
+        "FROM",
+        "HOME,"
+      ],
+      "text": "FAR FROM HOME,",
+      "highlight": [
+        "HOME,"
+      ]
+    },
+    {
+      "beat_id": "b06_crying",
+      "start": 27.18,
+      "end": 28.0,
+      "words": [
+        "CRYING",
+        "ALONE",
+        "IN"
+      ],
+      "text": "CRYING ALONE IN",
+      "highlight": [
+        "ALONE"
+      ]
+    },
+    {
+      "beat_id": "b06_crying",
+      "start": 28.0,
+      "end": 28.525,
+      "words": [
+        "THE",
+        "CLOSET."
+      ],
+      "text": "THE CLOSET.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_half",
+      "start": 28.9,
+      "end": 30.34,
+      "words": [
+        "AND",
+        "LITTLE",
+        "NOBITA,"
+      ],
+      "text": "AND LITTLE NOBITA,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_half",
+      "start": 30.34,
+      "end": 31.48,
+      "words": [
+        "BREAKING",
+        "HIS",
+        "ONLY"
+      ],
+      "text": "BREAKING HIS ONLY",
+      "highlight": [
+        "ONLY"
+      ]
+    },
+    {
+      "beat_id": "b07_half",
+      "start": 31.48,
+      "end": 31.94,
+      "words": [
+        "DORAYAKI",
+        "IN",
+        "HALF."
+      ],
+      "text": "DORAYAKI IN HALF.",
+      "highlight": [
+        "HALF."
+      ]
+    },
+    {
+      "beat_id": "b07_half",
+      "start": 32.56,
+      "end": 33.9,
+      "words": [
+        "'SWEETS",
+        "MAKE",
+        "SAD"
+      ],
+      "text": "'SWEETS MAKE SAD",
+      "highlight": [
+        "SAD"
+      ]
+    },
+    {
+      "beat_id": "b07_half",
+      "start": 33.9,
+      "end": 34.87,
+      "words": [
+        "GO",
+        "AWAY.'"
+      ],
+      "text": "GO AWAY.'",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 35.29,
+      "end": 36.22,
+      "words": [
+        "DORAEMON",
+        "FROZE."
+      ],
+      "text": "DORAEMON FROZE.",
+      "highlight": [
+        "FROZE."
+      ]
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 36.76,
+      "end": 38.0,
+      "words": [
+        "NOBITA",
+        "WAS",
+        "NEVER"
+      ],
+      "text": "NOBITA WAS NEVER",
+      "highlight": [
+        "NEVER"
+      ]
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 38.0,
+      "end": 38.62,
+      "words": [
+        "BAD",
+        "AT",
+        "THE"
+      ],
+      "text": "BAD AT THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 38.62,
+      "end": 38.92,
+      "words": [
+        "GAME."
+      ],
+      "text": "GAME.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 39.08,
+      "end": 39.98,
+      "words": [
+        "HE",
+        "WAS",
+        "LOSING"
+      ],
+      "text": "HE WAS LOSING",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_on_purpose",
+      "start": 39.98,
+      "end": 40.76,
+      "words": [
+        "ON",
+        "PURPOSE."
+      ],
+      "text": "ON PURPOSE.",
+      "highlight": [
+        "PURPOSE."
+      ]
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 41.28,
+      "end": 42.7,
+      "words": [
+        "THE",
+        "NEXT",
+        "EVENING,"
+      ],
+      "text": "THE NEXT EVENING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 42.7,
+      "end": 43.38,
+      "words": [
+        "NOBITA",
+        "THREW"
+      ],
+      "text": "NOBITA THREW",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 43.38,
+      "end": 44.92,
+      "words": [
+        "SCISSORS",
+        "AGAIN."
+      ],
+      "text": "SCISSORS AGAIN.",
+      "highlight": [
+        "SCISSORS"
+      ]
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 44.92,
+      "end": 46.0,
+      "words": [
+        "DORAEMON",
+        "WON,"
+      ],
+      "text": "DORAEMON WON,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 46.0,
+      "end": 47.16,
+      "words": [
+        "LIKE",
+        "ALWAYS..."
+      ],
+      "text": "LIKE ALWAYS...",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 47.16,
+      "end": 47.66,
+      "words": [
+        "THEN",
+        "BROKE",
+        "THE"
+      ],
+      "text": "THEN BROKE THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 47.66,
+      "end": 48.9,
+      "words": [
+        "DORAYAKI",
+        "IN",
+        "HALF,"
+      ],
+      "text": "DORAYAKI IN HALF,",
+      "highlight": [
+        "HALF,"
+      ]
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 48.9,
+      "end": 50.34,
+      "words": [
+        "AND",
+        "GAVE",
+        "NOBITA"
+      ],
+      "text": "AND GAVE NOBITA",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_bigger_piece",
+      "start": 50.34,
+      "end": 51.529,
+      "words": [
+        "THE",
+        "BIGGER",
+        "PIECE."
+      ],
+      "text": "THE BIGGER PIECE.",
+      "highlight": [
+        "BIGGER"
+      ]
+    },
+    {
+      "beat_id": "b10_every_night",
+      "start": 51.98,
+      "end": 52.74,
+      "words": [
+        "AND",
+        "MAYBE",
+        "THAT'S"
+      ],
+      "text": "AND MAYBE THAT'S",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_every_night",
+      "start": 52.74,
+      "end": 53.18,
+      "words": [
+        "WHY",
+        "THEY",
+        "KEPT"
+      ],
+      "text": "WHY THEY KEPT",
+      "highlight": [
+        "WHY"
+      ]
+    },
+    {
+      "beat_id": "b10_every_night",
+      "start": 53.18,
+      "end": 53.5,
+      "words": [
+        "PLAYING..."
+      ],
+      "text": "PLAYING...",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_every_night",
+      "start": 53.5,
+      "end": 55.147,
+      "words": [
+        "EVERY",
+        "SINGLE",
+        "NIGHT."
+      ],
+      "text": "EVERY SINGLE NIGHT.",
+      "highlight": [
+        "EVERY"
+      ]
+    }
+  ]
+}

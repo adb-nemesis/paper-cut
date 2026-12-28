@@ -1,0 +1,19 @@
+{
+  "episode_id": "__EP_ID__",
+  "title": "__TITLE__",
+  "hook_tape": "__HOOK__",
+  "speaker": "aiden",
+  "_rules": "125-145 words, 8-10 beats. Arc: mystery hook -> familiar routine (2 beats) -> 'But one night...' discovery -> investigation/flashback -> motive reveal -> reciprocal sacrifice twist -> callback ending. EVERY sentence = a visible action around ONE hero prop. No abstract/'universal mirror' lines.",
+  "beats": [
+    {"id": "b01_hook", "text": "TODO mystery hook around the hero prop.", "emotion": "warm curious storybook hook, intriguing and gentle, like telling a secret", "pause_after": 0.22, "highlight_words": []},
+    {"id": "b02_routine", "text": "TODO familiar routine, visible action.", "emotion": "light playful amused storytelling, a small smile in the voice", "pause_after": 0.2, "highlight_words": []},
+    {"id": "b03_routine", "text": "TODO routine continues, the odd detail.", "emotion": "playful, slightly teasing, a little suspicious pause", "pause_after": 0.2, "highlight_words": []},
+    {"id": "b04_soft", "text": "TODO small telling reaction.", "emotion": "warm cheerful, then softening gently", "pause_after": 0.36, "highlight_words": []},
+    {"id": "b05_pivot", "text": "But one night, TODO discovery.", "emotion": "suddenly quiet and hushed, tender mysterious night-time tone", "pause_after": 0.26, "highlight_words": []},
+    {"id": "b06_flashback", "text": "TODO what the memory/investigation shows.", "emotion": "aching soft sadness, slow and gentle, heartfelt", "pause_after": 0.24, "highlight_words": []},
+    {"id": "b07_motive", "text": "TODO the kind act that explains everything.", "emotion": "tender loving warmth, quote whispered softly", "pause_after": 0.42, "highlight_words": []},
+    {"id": "b08_reveal", "text": "TODO the realization, slow reveal.", "emotion": "emotional realization, voice catching slightly, slow reveal", "pause_after": 0.42, "highlight_words": []},
+    {"id": "b09_twist", "text": "TODO the other character secretly returns the favour.", "emotion": "gentle building warmth, emotional crescendo, tender smile", "pause_after": 0.3, "highlight_words": []},
+    {"id": "b10_callback", "text": "And maybe that's why TODO callback to the hook.", "emotion": "warm golden hopeful ending, soft lingering, poetic and quiet", "pause_after": 0.08, "highlight_words": []}
+  ]
+}

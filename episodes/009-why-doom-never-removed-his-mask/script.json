@@ -1,0 +1,78 @@
+{
+  "episode_id": "009-why-doom-never-removed-his-mask",
+  "title": "Why Doctor Doom Had Tony Stark's Face",
+  "hook_tape": "WHY DOOM HAD TONY'S FACE?",
+  "speaker": "aiden",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Doctor Doom hunted Iron Man across a thousand worlds, crushing every helmet.",
+      "emotion": "intense gripping dramatic hook, deep cinematic gravity and mystery",
+      "pause_after": 0.20,
+      "highlight_words": ["DOOM", "THOUSAND", "CRUSHING"]
+    },
+    {
+      "id": "b02_unmask",
+      "text": "Yet when he lifted his iron mask... underneath was Tony Stark's face.",
+      "emotion": "hushed dramatic reveal, stunned quiet intrigue on 'Tony Stark's face'",
+      "pause_after": 0.24,
+      "highlight_words": ["MASK", "TONY", "FACE"]
+    },
+    {
+      "id": "b03_mirror",
+      "text": "Why would a man destroy his own face a thousand times?",
+      "emotion": "haunting urgent question, building emotional weight",
+      "pause_after": 0.34,
+      "highlight_words": ["DESTROY", "OWN", "THOUSAND"]
+    },
+    {
+      "id": "b04_happy_lab",
+      "text": "Before the iron, Victor had a smiling wife, and a little son wearing a wooden mask.",
+      "emotion": "warm nostalgic storybook tenderness, gentle happy memory",
+      "pause_after": 0.22,
+      "highlight_words": ["WIFE", "SON", "WOODEN"]
+    },
+    {
+      "id": "b05_tragedy",
+      "text": "One lab explosion ripped them both away... leaving only a scar and his son's mask.",
+      "emotion": "sudden heartbreak, voice dropping into raw aching grief",
+      "pause_after": 0.32,
+      "highlight_words": ["EXPLOSION", "SCAR", "MASK"]
+    },
+    {
+      "id": "b06_cabin",
+      "text": "Then Doom opened a portal. Same face... except Tony had a laughing little daughter.",
+      "emotion": "wistful bittersweet wonder, soft warm glow fading into longing",
+      "pause_after": 0.26,
+      "highlight_words": ["PORTAL", "SAME", "DAUGHTER"]
+    },
+    {
+      "id": "b07_rain_window",
+      "text": "Outside in the freezing rain, Doom reached for the warm glass... and couldn't knock.",
+      "emotion": "deeply aching quiet loneliness, fragile hushed pause before 'couldn't knock'",
+      "pause_after": 0.34,
+      "highlight_words": ["RAIN", "GLASS", "KNOCK"]
+    },
+    {
+      "id": "b08_reframe",
+      "text": "He wasn't killing Iron Man. He was killing the life that was stolen from him.",
+      "emotion": "devastating emotional realization, raw heartfelt sincerity, slow emphasis",
+      "pause_after": 0.42,
+      "highlight_words": ["KILLING", "LIFE", "STOLEN"]
+    },
+    {
+      "id": "b09_twist",
+      "text": "Until one night, he kicked open Tony's door... and a sleepy little girl hugged his armor, whispering, 'Daddy?'",
+      "emotion": "tense sudden burst softening immediately into stunned melting tenderness, gentle whisper on 'Daddy?'",
+      "pause_after": 0.36,
+      "highlight_words": ["DOOR", "HUGGED", "DADDY"]
+    },
+    {
+      "id": "b10_payoff",
+      "text": "Doom froze, placed his son's wooden mask in her hands... and walked back into the rain.",
+      "emotion": "quiet heartbreaking grace, lingering warm sorrow and peace",
+      "pause_after": 0.08,
+      "highlight_words": ["WOODEN", "HANDS", "RAIN"]
+    }
+  ]
+}

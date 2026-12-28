@@ -1,0 +1,1553 @@
+{
+  "speaker": "aiden",
+  "master_wav": "audio/voiceover_master.wav",
+  "duration": 48.201,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "index": 0,
+      "text": "Every morning, Tom chased Jerry across the kitchen... and missed by an inch.",
+      "emotion": "warm curious storybook hook, playful smile in voice, intriguing cadence",
+      "start": 0.0,
+      "speech_end": 4.822,
+      "end": 5.042,
+      "duration": 4.822,
+      "pause_after": 0.22,
+      "highlight_words": [
+        "TOM",
+        "JERRY",
+        "MISSED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/01_b01_hook.wav"
+    },
+    {
+      "id": "b02_trap",
+      "index": 1,
+      "text": "He set a wooden trap, swung his broom, and crashed straight into the wall.",
+      "emotion": "lively playful cartoon storytelling energy, lightly amused",
+      "start": 5.042,
+      "speech_end": 9.24,
+      "end": 9.44,
+      "duration": 4.199,
+      "pause_after": 0.2,
+      "highlight_words": [
+        "TRAP",
+        "BROOM",
+        "WALL"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/02_b02_trap.wav"
+    },
+    {
+      "id": "b03_cheese",
+      "index": 2,
+      "text": "Jerry grabbed the cheese, stuck out his tongue, and ran back to his hole.",
+      "emotion": "playful cheeky amusement, crisp storytelling rhythm",
+      "start": 9.44,
+      "speech_end": 13.879,
+      "end": 14.099,
+      "duration": 4.439,
+      "pause_after": 0.22,
+      "highlight_words": [
+        "CHEESE",
+        "TONGUE",
+        "HOLE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/03_b03_cheese.wav"
+    },
+    {
+      "id": "b04_smiled",
+      "index": 3,
+      "text": "Tom just rubbed his bumped head... and smiled.",
+      "emotion": "warm cheerful, then softening mysteriously on 'and smiled'",
+      "start": 14.099,
+      "speech_end": 17.016,
+      "end": 17.396,
+      "duration": 2.916,
+      "pause_after": 0.38,
+      "highlight_words": [
+        "RUBBED",
+        "SMILED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/04_b04_smiled.wav"
+    },
+    {
+      "id": "b05_pivot",
+      "index": 4,
+      "text": "But one rainy night, Jerry crept out for cheese and saw Tom crying by the window.",
+      "emotion": "suddenly quiet and hushed, tender rainy-night melancholy",
+      "start": 17.396,
+      "speech_end": 22.708,
+      "end": 22.988,
+      "duration": 5.312,
+      "pause_after": 0.28,
+      "highlight_words": [
+        "RAINY",
+        "CRYING",
+        "WINDOW"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/05_b05_pivot.wav"
+    },
+    {
+      "id": "b06_flashback",
+      "index": 5,
+      "text": "Tom remembered his owner's warning. 'The day that mouse is gone, I won't need a cat.'",
+      "emotion": "aching soft sadness, stern quiet memory quote, heartfelt",
+      "start": 22.988,
+      "speech_end": 28.062,
+      "end": 28.322,
+      "duration": 5.074,
+      "pause_after": 0.26,
+      "highlight_words": [
+        "WARNING",
+        "GONE",
+        "CAT"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/06_b06_flashback.wav"
+    },
+    {
+      "id": "b07_motive",
+      "index": 6,
+      "text": "If Tom ever caught Jerry, Tom would be thrown into the rain. So he tripped on purpose.",
+      "emotion": "tender heartbreak, gentle loving realization, soft pause before 'on purpose'",
+      "start": 28.322,
+      "speech_end": 34.109,
+      "end": 34.529,
+      "duration": 5.787,
+      "pause_after": 0.42,
+      "highlight_words": [
+        "CAUGHT",
+        "RAIN",
+        "PURPOSE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/07_b07_motive.wav"
+    },
+    {
+      "id": "b08_reveal",
+      "index": 7,
+      "text": "Jerry froze. His biggest enemy was keeping them both safe.",
+      "emotion": "emotional realization, voice catching gently, hushed awe",
+      "start": 34.529,
+      "speech_end": 37.836,
+      "end": 38.236,
+      "duration": 3.307,
+      "pause_after": 0.4,
+      "highlight_words": [
+        "FROZE",
+        "ENEMY",
+        "SAFE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/08_b08_reveal.wav"
+    },
+    {
+      "id": "b09_twist",
+      "index": 8,
+      "text": "The next morning, Jerry marched right into the kitchen, tapped Tom's nose, and ran. Tom wiped his eyes... and chased.",
+      "emotion": "gentle building warmth, tender emotional crescendo, happy smile on 'and chased'",
+      "start": 38.236,
+      "speech_end": 44.991,
+      "end": 45.291,
+      "duration": 6.756,
+      "pause_after": 0.3,
+      "highlight_words": [
+        "MARCHED",
+        "TAPPED",
+        "CHASED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/09_b09_twist.wav"
+    },
+    {
+      "id": "b10_callback",
+      "index": 9,
+      "text": "And maybe that's why... Tom never caught him.",
+      "emotion": "warm golden nostalgic ending, soft lingering smile, poetic and quiet",
+      "start": 45.291,
+      "speech_end": 48.121,
+      "end": 48.201,
+      "duration": 2.829,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "WHY",
+        "NEVER"
+      ],
+      "speaker_role": "narrator",
+      "wav": "audio/segments/10_b10_callback.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "morning,",
+      "start": 0.24,
+      "end": 0.6
+    },
+    {
+      "word": "Tom",
+      "start": 0.76,
+      "end": 1.02
+    },
+    {
+      "word": "chased",
+      "start": 1.02,
+      "end": 1.54
+    },
+    {
+      "word": "Jerry",
+      "start": 1.54,
+      "end": 1.84
+    },
+    {
+      "word": "across",
+      "start": 1.84,
+      "end": 2.26
+    },
+    {
+      "word": "the",
+      "start": 2.26,
+      "end": 2.48
+    },
+    {
+      "word": "kitchen",
+      "start": 2.48,
+      "end": 2.82
+    },
+    {
+      "word": "and",
+      "start": 2.82,
+      "end": 3.54
+    },
+    {
+      "word": "missed",
+      "start": 3.54,
+      "end": 3.9
+    },
+    {
+      "word": "by",
+      "start": 3.9,
+      "end": 4.24
+    },
+    {
+      "word": "an",
+      "start": 4.24,
+      "end": 4.4
+    },
+    {
+      "word": "inch.",
+      "start": 4.4,
+      "end": 4.7
+    },
+    {
+      "word": "He",
+      "start": 4.92,
+      "end": 5.16
+    },
+    {
+      "word": "set",
+      "start": 5.16,
+      "end": 5.32
+    },
+    {
+      "word": "a",
+      "start": 5.32,
+      "end": 5.44
+    },
+    {
+      "word": "wooden",
+      "start": 5.44,
+      "end": 5.66
+    },
+    {
+      "word": "trap,",
+      "start": 5.66,
+      "end": 6.12
+    },
+    {
+      "word": "swung",
+      "start": 6.58,
+      "end": 6.76
+    },
+    {
+      "word": "his",
+      "start": 6.76,
+      "end": 6.92
+    },
+    {
+      "word": "broom,",
+      "start": 6.92,
+      "end": 7.28
+    },
+    {
+      "word": "and",
+      "start": 7.46,
+      "end": 7.5
+    },
+    {
+      "word": "crashed",
+      "start": 7.5,
+      "end": 7.96
+    },
+    {
+      "word": "straight",
+      "start": 7.96,
+      "end": 8.4
+    },
+    {
+      "word": "into",
+      "start": 8.4,
+      "end": 8.64
+    },
+    {
+      "word": "the",
+      "start": 8.64,
+      "end": 8.78
+    },
+    {
+      "word": "wall.",
+      "start": 8.78,
+      "end": 9.06
+    },
+    {
+      "word": "Jerry",
+      "start": 9.46,
+      "end": 9.68
+    },
+    {
+      "word": "grabbed",
+      "start": 9.68,
+      "end": 10.1
+    },
+    {
+      "word": "the",
+      "start": 10.1,
+      "end": 10.28
+    },
+    {
+      "word": "cheese,",
+      "start": 10.28,
+      "end": 10.68
+    },
+    {
+      "word": "stuck",
+      "start": 11.18,
+      "end": 11.42
+    },
+    {
+      "word": "out",
+      "start": 11.42,
+      "end": 11.6
+    },
+    {
+      "word": "his",
+      "start": 11.6,
+      "end": 11.76
+    },
+    {
+      "word": "tongue,",
+      "start": 11.76,
+      "end": 12.12
+    },
+    {
+      "word": "and",
+      "start": 12.34,
+      "end": 12.46
+    },
+    {
+      "word": "ran",
+      "start": 12.46,
+      "end": 12.78
+    },
+    {
+      "word": "back",
+      "start": 12.78,
+      "end": 13.06
+    },
+    {
+      "word": "to",
+      "start": 13.06,
+      "end": 13.24
+    },
+    {
+      "word": "his",
+      "start": 13.24,
+      "end": 13.38
+    },
+    {
+      "word": "hole.",
+      "start": 13.38,
+      "end": 13.68
+    },
+    {
+      "word": "Tom",
+      "start": 14.12,
+      "end": 14.34
+    },
+    {
+      "word": "just",
+      "start": 14.34,
+      "end": 14.58
+    },
+    {
+      "word": "rubbed",
+      "start": 14.58,
+      "end": 14.92
+    },
+    {
+      "word": "his",
+      "start": 14.92,
+      "end": 15.08
+    },
+    {
+      "word": "bumped",
+      "start": 15.08,
+      "end": 15.34
+    },
+    {
+      "word": "head",
+      "start": 15.34,
+      "end": 15.66
+    },
+    {
+      "word": "and",
+      "start": 15.66,
+      "end": 16.32
+    },
+    {
+      "word": "smiled.",
+      "start": 16.32,
+      "end": 16.84
+    },
+    {
+      "word": "But",
+      "start": 17.12,
+      "end": 17.6
+    },
+    {
+      "word": "one",
+      "start": 17.6,
+      "end": 18.08
+    },
+    {
+      "word": "rainy",
+      "start": 18.08,
+      "end": 18.4
+    },
+    {
+      "word": "night,",
+      "start": 18.4,
+      "end": 18.74
+    },
+    {
+      "word": "Jerry",
+      "start": 19.02,
+      "end": 19.34
+    },
+    {
+      "word": "crept",
+      "start": 19.34,
+      "end": 19.68
+    },
+    {
+      "word": "out",
+      "start": 19.68,
+      "end": 19.84
+    },
+    {
+      "word": "for",
+      "start": 19.84,
+      "end": 20.02
+    },
+    {
+      "word": "cheese",
+      "start": 20.02,
+      "end": 20.42
+    },
+    {
+      "word": "and",
+      "start": 20.42,
+      "end": 20.72
+    },
+    {
+      "word": "saw",
+      "start": 20.72,
+      "end": 21.02
+    },
+    {
+      "word": "Tom",
+      "start": 21.02,
+      "end": 21.42
+    },
+    {
+      "word": "crying",
+      "start": 21.42,
+      "end": 21.78
+    },
+    {
+      "word": "by",
+      "start": 21.78,
+      "end": 22.06
+    },
+    {
+      "word": "the",
+      "start": 22.06,
+      "end": 22.2
+    },
+    {
+      "word": "window.",
+      "start": 22.2,
+      "end": 22.5
+    },
+    {
+      "word": "Tom",
+      "start": 22.8,
+      "end": 23.2
+    },
+    {
+      "word": "remembered",
+      "start": 23.2,
+      "end": 23.58
+    },
+    {
+      "word": "his",
+      "start": 23.58,
+      "end": 23.78
+    },
+    {
+      "word": "owner's",
+      "start": 23.78,
+      "end": 24.14
+    },
+    {
+      "word": "warning.",
+      "start": 24.14,
+      "end": 24.5
+    },
+    {
+      "word": "The",
+      "start": 24.72,
+      "end": 25.3
+    },
+    {
+      "word": "day",
+      "start": 25.3,
+      "end": 25.48
+    },
+    {
+      "word": "that",
+      "start": 25.48,
+      "end": 25.72
+    },
+    {
+      "word": "mouse",
+      "start": 25.72,
+      "end": 26.02
+    },
+    {
+      "word": "is",
+      "start": 26.02,
+      "end": 26.18
+    },
+    {
+      "word": "gone,",
+      "start": 26.18,
+      "end": 26.5
+    },
+    {
+      "word": "I",
+      "start": 26.74,
+      "end": 27.04
+    },
+    {
+      "word": "won't",
+      "start": 27.04,
+      "end": 27.36
+    },
+    {
+      "word": "need",
+      "start": 27.36,
+      "end": 27.54
+    },
+    {
+      "word": "a",
+      "start": 27.54,
+      "end": 27.68
+    },
+    {
+      "word": "cat.",
+      "start": 27.68,
+      "end": 28.0
+    },
+    {
+      "word": "If",
+      "start": 28.0,
+      "end": 28.46
+    },
+    {
+      "word": "Tom",
+      "start": 28.46,
+      "end": 28.68
+    },
+    {
+      "word": "ever",
+      "start": 28.68,
+      "end": 28.94
+    },
+    {
+      "word": "caught",
+      "start": 28.94,
+      "end": 29.24
+    },
+    {
+      "word": "Jerry,",
+      "start": 29.24,
+      "end": 29.6
+    },
+    {
+      "word": "Tom",
+      "start": 29.98,
+      "end": 30.26
+    },
+    {
+      "word": "would",
+      "start": 30.26,
+      "end": 30.46
+    },
+    {
+      "word": "be",
+      "start": 30.46,
+      "end": 30.62
+    },
+    {
+      "word": "thrown",
+      "start": 30.62,
+      "end": 31.04
+    },
+    {
+      "word": "into",
+      "start": 31.04,
+      "end": 31.36
+    },
+    {
+      "word": "the",
+      "start": 31.36,
+      "end": 31.52
+    },
+    {
+      "word": "rain.",
+      "start": 31.52,
+      "end": 31.84
+    },
+    {
+      "word": "So",
+      "start": 32.14,
+      "end": 32.7
+    },
+    {
+      "word": "he",
+      "start": 32.7,
+      "end": 32.86
+    },
+    {
+      "word": "tripped",
+      "start": 32.86,
+      "end": 33.22
+    },
+    {
+      "word": "on",
+      "start": 33.22,
+      "end": 33.42
+    },
+    {
+      "word": "purpose.",
+      "start": 33.42,
+      "end": 33.86
+    },
+    {
+      "word": "Jerry",
+      "start": 34.26,
+      "end": 34.78
+    },
+    {
+      "word": "froze.",
+      "start": 34.78,
+      "end": 35.16
+    },
+    {
+      "word": "His",
+      "start": 35.54,
+      "end": 35.88
+    },
+    {
+      "word": "biggest",
+      "start": 35.88,
+      "end": 36.14
+    },
+    {
+      "word": "enemy",
+      "start": 36.14,
+      "end": 36.44
+    },
+    {
+      "word": "was",
+      "start": 36.44,
+      "end": 36.7
+    },
+    {
+      "word": "keeping",
+      "start": 36.7,
+      "end": 36.96
+    },
+    {
+      "word": "them",
+      "start": 36.96,
+      "end": 37.18
+    },
+    {
+      "word": "both",
+      "start": 37.18,
+      "end": 37.42
+    },
+    {
+      "word": "safe.",
+      "start": 37.42,
+      "end": 37.78
+    },
+    {
+      "word": "The",
+      "start": 38.06,
+      "end": 38.34
+    },
+    {
+      "word": "next",
+      "start": 38.34,
+      "end": 38.54
+    },
+    {
+      "word": "morning,",
+      "start": 38.54,
+      "end": 38.9
+    },
+    {
+      "word": "Jerry",
+      "start": 39.06,
+      "end": 39.2
+    },
+    {
+      "word": "marched",
+      "start": 39.2,
+      "end": 39.58
+    },
+    {
+      "word": "right",
+      "start": 39.58,
+      "end": 39.84
+    },
+    {
+      "word": "into",
+      "start": 39.84,
+      "end": 40.08
+    },
+    {
+      "word": "the",
+      "start": 40.08,
+      "end": 40.22
+    },
+    {
+      "word": "kitchen,",
+      "start": 40.22,
+      "end": 40.56
+    },
+    {
+      "word": "tapped",
+      "start": 41.0,
+      "end": 41.24
+    },
+    {
+      "word": "Tom's",
+      "start": 41.24,
+      "end": 41.66
+    },
+    {
+      "word": "nose,",
+      "start": 41.66,
+      "end": 41.94
+    },
+    {
+      "word": "and",
+      "start": 42.12,
+      "end": 42.14
+    },
+    {
+      "word": "ran.",
+      "start": 42.14,
+      "end": 42.46
+    },
+    {
+      "word": "Tom",
+      "start": 42.88,
+      "end": 43.42
+    },
+    {
+      "word": "wiped",
+      "start": 43.42,
+      "end": 43.72
+    },
+    {
+      "word": "his",
+      "start": 43.72,
+      "end": 43.94
+    },
+    {
+      "word": "eyes",
+      "start": 43.94,
+      "end": 44.24
+    },
+    {
+      "word": "and",
+      "start": 44.24,
+      "end": 44.44
+    },
+    {
+      "word": "chased.",
+      "start": 44.44,
+      "end": 44.88
+    },
+    {
+      "word": "And",
+      "start": 45.1,
+      "end": 45.42
+    },
+    {
+      "word": "maybe",
+      "start": 45.42,
+      "end": 45.64
+    },
+    {
+      "word": "that's",
+      "start": 45.64,
+      "end": 45.98
+    },
+    {
+      "word": "why.",
+      "start": 45.98,
+      "end": 46.28
+    },
+    {
+      "word": "Tom",
+      "start": 46.58,
+      "end": 47.18
+    },
+    {
+      "word": "never",
+      "start": 47.18,
+      "end": 47.48
+    },
+    {
+      "word": "caught",
+      "start": 47.48,
+      "end": 47.78
+    },
+    {
+      "word": "him.",
+      "start": 47.78,
+      "end": 48.0
+    }
+  ],
+  "captions": [
+    {
+      "beat_id": "b01_hook",
+      "start": 0.0,
+      "end": 0.6,
+      "words": [
+        "EVERY",
+        "MORNING,"
+      ],
+      "text": "EVERY MORNING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 0.76,
+      "end": 1.84,
+      "words": [
+        "TOM",
+        "CHASED",
+        "JERRY"
+      ],
+      "text": "TOM CHASED JERRY",
+      "highlight": [
+        "TOM",
+        "JERRY"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 1.84,
+      "end": 2.48,
+      "words": [
+        "ACROSS",
+        "THE"
+      ],
+      "text": "ACROSS THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.48,
+      "end": 2.82,
+      "words": [
+        "KITCHEN..."
+      ],
+      "text": "KITCHEN...",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.82,
+      "end": 4.24,
+      "words": [
+        "AND",
+        "MISSED",
+        "BY"
+      ],
+      "text": "AND MISSED BY",
+      "highlight": [
+        "MISSED"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 4.24,
+      "end": 4.822,
+      "words": [
+        "AN",
+        "INCH."
+      ],
+      "text": "AN INCH.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_trap",
+      "start": 5.16,
+      "end": 5.66,
+      "words": [
+        "HE",
+        "SET",
+        "A"
+      ],
+      "text": "HE SET A",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_trap",
+      "start": 5.66,
+      "end": 6.76,
+      "words": [
+        "WOODEN",
+        "TRAP,"
+      ],
+      "text": "WOODEN TRAP,",
+      "highlight": [
+        "TRAP,"
+      ]
+    },
+    {
+      "beat_id": "b02_trap",
+      "start": 6.76,
+      "end": 7.36,
+      "words": [
+        "SWUNG",
+        "HIS",
+        "BROOM,"
+      ],
+      "text": "SWUNG HIS BROOM,",
+      "highlight": [
+        "BROOM,"
+      ]
+    },
+    {
+      "beat_id": "b02_trap",
+      "start": 7.46,
+      "end": 8.4,
+      "words": [
+        "AND",
+        "CRASHED",
+        "STRAIGHT"
+      ],
+      "text": "AND CRASHED STRAIGHT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_trap",
+      "start": 8.4,
+      "end": 9.24,
+      "words": [
+        "INTO",
+        "THE",
+        "WALL."
+      ],
+      "text": "INTO THE WALL.",
+      "highlight": [
+        "WALL."
+      ]
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 9.46,
+      "end": 10.28,
+      "words": [
+        "JERRY",
+        "GRABBED",
+        "THE"
+      ],
+      "text": "JERRY GRABBED THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 10.28,
+      "end": 10.68,
+      "words": [
+        "CHEESE,"
+      ],
+      "text": "CHEESE,",
+      "highlight": [
+        "CHEESE,"
+      ]
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 11.18,
+      "end": 11.76,
+      "words": [
+        "STUCK",
+        "OUT",
+        "HIS"
+      ],
+      "text": "STUCK OUT HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 11.76,
+      "end": 12.12,
+      "words": [
+        "TONGUE,"
+      ],
+      "text": "TONGUE,",
+      "highlight": [
+        "TONGUE,"
+      ]
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 12.34,
+      "end": 13.06,
+      "words": [
+        "AND",
+        "RAN",
+        "BACK"
+      ],
+      "text": "AND RAN BACK",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_cheese",
+      "start": 13.06,
+      "end": 13.879,
+      "words": [
+        "TO",
+        "HIS",
+        "HOLE."
+      ],
+      "text": "TO HIS HOLE.",
+      "highlight": [
+        "HOLE."
+      ]
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 14.12,
+      "end": 14.92,
+      "words": [
+        "TOM",
+        "JUST",
+        "RUBBED"
+      ],
+      "text": "TOM JUST RUBBED",
+      "highlight": [
+        "RUBBED"
+      ]
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 14.92,
+      "end": 15.66,
+      "words": [
+        "HIS",
+        "BUMPED",
+        "HEAD..."
+      ],
+      "text": "HIS BUMPED HEAD...",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_smiled",
+      "start": 15.66,
+      "end": 17.016,
+      "words": [
+        "AND",
+        "SMILED."
+      ],
+      "text": "AND SMILED.",
+      "highlight": [
+        "SMILED."
+      ]
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 17.6,
+      "end": 18.74,
+      "words": [
+        "BUT",
+        "ONE",
+        "RAINY"
+      ],
+      "text": "BUT ONE RAINY",
+      "highlight": [
+        "RAINY"
+      ]
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 19.02,
+      "end": 19.34,
+      "words": [
+        "NIGHT,"
+      ],
+      "text": "NIGHT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 19.34,
+      "end": 20.02,
+      "words": [
+        "JERRY",
+        "CREPT",
+        "OUT"
+      ],
+      "text": "JERRY CREPT OUT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 20.02,
+      "end": 20.72,
+      "words": [
+        "FOR",
+        "CHEESE",
+        "AND"
+      ],
+      "text": "FOR CHEESE AND",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 20.72,
+      "end": 21.78,
+      "words": [
+        "SAW",
+        "TOM",
+        "CRYING"
+      ],
+      "text": "SAW TOM CRYING",
+      "highlight": [
+        "CRYING"
+      ]
+    },
+    {
+      "beat_id": "b05_pivot",
+      "start": 21.78,
+      "end": 22.708,
+      "words": [
+        "BY",
+        "THE",
+        "WINDOW."
+      ],
+      "text": "BY THE WINDOW.",
+      "highlight": [
+        "WINDOW."
+      ]
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 23.2,
+      "end": 24.14,
+      "words": [
+        "TOM",
+        "REMEMBERED",
+        "HIS"
+      ],
+      "text": "TOM REMEMBERED HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 24.14,
+      "end": 25.3,
+      "words": [
+        "OWNER'S",
+        "WARNING."
+      ],
+      "text": "OWNER'S WARNING.",
+      "highlight": [
+        "WARNING."
+      ]
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 25.3,
+      "end": 26.02,
+      "words": [
+        "'THE",
+        "DAY",
+        "THAT"
+      ],
+      "text": "'THE DAY THAT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 26.02,
+      "end": 26.5,
+      "words": [
+        "MOUSE",
+        "IS",
+        "GONE,"
+      ],
+      "text": "MOUSE IS GONE,",
+      "highlight": [
+        "GONE,"
+      ]
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 26.74,
+      "end": 27.54,
+      "words": [
+        "I",
+        "WON'T",
+        "NEED"
+      ],
+      "text": "I WON'T NEED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_flashback",
+      "start": 27.54,
+      "end": 28.062,
+      "words": [
+        "A",
+        "CAT.'"
+      ],
+      "text": "A CAT.'",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 28.46,
+      "end": 29.24,
+      "words": [
+        "IF",
+        "TOM",
+        "EVER"
+      ],
+      "text": "IF TOM EVER",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 29.24,
+      "end": 30.26,
+      "words": [
+        "CAUGHT",
+        "JERRY,"
+      ],
+      "text": "CAUGHT JERRY,",
+      "highlight": [
+        "CAUGHT"
+      ]
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 30.26,
+      "end": 31.04,
+      "words": [
+        "TOM",
+        "WOULD",
+        "BE"
+      ],
+      "text": "TOM WOULD BE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 31.04,
+      "end": 31.52,
+      "words": [
+        "THROWN",
+        "INTO",
+        "THE"
+      ],
+      "text": "THROWN INTO THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 31.52,
+      "end": 31.84,
+      "words": [
+        "RAIN."
+      ],
+      "text": "RAIN.",
+      "highlight": [
+        "RAIN."
+      ]
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 32.14,
+      "end": 33.22,
+      "words": [
+        "SO",
+        "HE",
+        "TRIPPED"
+      ],
+      "text": "SO HE TRIPPED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_motive",
+      "start": 33.22,
+      "end": 34.109,
+      "words": [
+        "ON",
+        "PURPOSE."
+      ],
+      "text": "ON PURPOSE.",
+      "highlight": [
+        "PURPOSE."
+      ]
+    },
+    {
+      "beat_id": "b08_reveal",
+      "start": 34.78,
+      "end": 35.88,
+      "words": [
+        "JERRY",
+        "FROZE."
+      ],
+      "text": "JERRY FROZE.",
+      "highlight": [
+        "FROZE."
+      ]
+    },
+    {
+      "beat_id": "b08_reveal",
+      "start": 35.88,
+      "end": 36.7,
+      "words": [
+        "HIS",
+        "BIGGEST",
+        "ENEMY"
+      ],
+      "text": "HIS BIGGEST ENEMY",
+      "highlight": [
+        "ENEMY"
+      ]
+    },
+    {
+      "beat_id": "b08_reveal",
+      "start": 36.7,
+      "end": 37.18,
+      "words": [
+        "WAS",
+        "KEEPING",
+        "THEM"
+      ],
+      "text": "WAS KEEPING THEM",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_reveal",
+      "start": 37.18,
+      "end": 37.836,
+      "words": [
+        "BOTH",
+        "SAFE."
+      ],
+      "text": "BOTH SAFE.",
+      "highlight": [
+        "SAFE."
+      ]
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 38.34,
+      "end": 39.2,
+      "words": [
+        "THE",
+        "NEXT",
+        "MORNING,"
+      ],
+      "text": "THE NEXT MORNING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 39.2,
+      "end": 40.08,
+      "words": [
+        "JERRY",
+        "MARCHED",
+        "RIGHT"
+      ],
+      "text": "JERRY MARCHED RIGHT",
+      "highlight": [
+        "MARCHED"
+      ]
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 40.08,
+      "end": 41.24,
+      "words": [
+        "INTO",
+        "THE",
+        "KITCHEN,"
+      ],
+      "text": "INTO THE KITCHEN,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 41.24,
+      "end": 41.94,
+      "words": [
+        "TAPPED",
+        "TOM'S",
+        "NOSE,"
+      ],
+      "text": "TAPPED TOM'S NOSE,",
+      "highlight": [
+        "TAPPED"
+      ]
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 42.12,
+      "end": 42.46,
+      "words": [
+        "AND",
+        "RAN."
+      ],
+      "text": "AND RAN.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 42.88,
+      "end": 43.94,
+      "words": [
+        "TOM",
+        "WIPED",
+        "HIS"
+      ],
+      "text": "TOM WIPED HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 43.94,
+      "end": 44.24,
+      "words": [
+        "EYES..."
+      ],
+      "text": "EYES...",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_twist",
+      "start": 44.24,
+      "end": 44.991,
+      "words": [
+        "AND",
+        "CHASED."
+      ],
+      "text": "AND CHASED.",
+      "highlight": [
+        "CHASED."
+      ]
+    },
+    {
+      "beat_id": "b10_callback",
+      "start": 45.42,
+      "end": 46.28,
+      "words": [
+        "AND",
+        "MAYBE",
+        "THAT'S"
+      ],
+      "text": "AND MAYBE THAT'S",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_callback",
+      "start": 46.58,
+      "end": 47.18,
+      "words": [
+        "WHY..."
+      ],
+      "text": "WHY...",
+      "highlight": [
+        "WHY..."
+      ]
+    },
+    {
+      "beat_id": "b10_callback",
+      "start": 47.18,
+      "end": 47.78,
+      "words": [
+        "TOM",
+        "NEVER",
+        "CAUGHT"
+      ],
+      "text": "TOM NEVER CAUGHT",
+      "highlight": [
+        "NEVER"
+      ]
+    },
+    {
+      "beat_id": "b10_callback",
+      "start": 47.78,
+      "end": 48.121,
+      "words": [
+        "HIM."
+      ],
+      "text": "HIM.",
+      "highlight": []
+    }
+  ]
+}
