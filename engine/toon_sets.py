@@ -290,7 +290,15 @@ def draw_room(ctx, tod: str = "day", closet_open: bool = False):
 
 
 SET_DRAWERS = {"room": draw_room}
+_CUSTOM_FG: Dict[str, object] = {}
 _CACHE: Dict[Tuple, object] = {}
+
+
+def register_set(name: str, draw_fn, fg_fn=None):
+    """Register a standalone procedural set drawer (and optional fg_fn(tod) -> PIL RGBA)."""
+    SET_DRAWERS[name] = draw_fn
+    if fg_fn is not None:
+        _CUSTOM_FG[name] = fg_fn
 
 
 def register_plate(name: str, paths_by_tod: Dict[str, str]):
@@ -364,6 +372,9 @@ _FG: Dict[tuple, Image.Image] = {}
 def render_foreground(tod: str = "day", set_name: str = "room") -> Image.Image:
     key = (tod, set_name)
     if key in _FG:
+        return _FG[key]
+    if set_name in _CUSTOM_FG:
+        _FG[key] = _CUSTOM_FG[set_name](tod)
         return _FG[key]
     if set_name != "room":
         from toon_sets_extra import render_extra_foreground

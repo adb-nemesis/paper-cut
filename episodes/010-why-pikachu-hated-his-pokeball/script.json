@@ -1,0 +1,109 @@
+{
+  "episode_id": "010-why-pikachu-hated-his-pokeball",
+  "title": "Why Pikachu Refused to Go Inside His Pokeball",
+  "hook_tape": "WHY PIKACHU HATED HIS POKEBALL?",
+  "speaker": "aiden",
+  "pacing": "snappy",
+  "tempo": 1.10,
+  "max_internal_gap": 0.11,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Everyone laughed when Ash's Pikachu slapped his Pokeball away on day one.",
+      "emotion": "energetic playful curiosity, brisk viral Shorts hook",
+      "pause_after": 0.07,
+      "highlight_words": ["PIKACHU", "SLAPPED", "POKEBALL"]
+    },
+    {
+      "id": "b02_stubborn",
+      "text": "Even in brutal storms, Pikachu flat-out refused to ever step inside.",
+      "emotion": "urgent intrigued storytelling, punchy emphasis on refused",
+      "pause_after": 0.08,
+      "highlight_words": ["STORMS", "REFUSED", "INSIDE"]
+    },
+    {
+      "id": "b03_question",
+      "text": "Wait, why would a tiny Pokemon fear his own home?",
+      "emotion": "sharp curious question, engaging mystery",
+      "pause_after": 0.10,
+      "highlight_words": ["FEAR", "OWN", "HOME"]
+    },
+    {
+      "id": "b04_flashback",
+      "text": "Before Ash, baby Pikachu lived with a sick boy in a quiet room.",
+      "emotion": "warm gentle nostalgia, soft tender storytelling",
+      "pause_after": 0.06,
+      "highlight_words": ["BABY", "SICK", "BOY"]
+    },
+    {
+      "id": "b05_taped_ball",
+      "text": "The boy patched a cracked Pokeball with tape, smiling softly every day.",
+      "emotion": "fond heartfelt warmth, sweet memory",
+      "pause_after": 0.07,
+      "highlight_words": ["CRACKED", "TAPE", "SMILING"]
+    },
+    {
+      "id": "b06_promise",
+      "text": "One rainy night, the boy whispered, stay inside buddy, see you tomorrow.",
+      "emotion": "tender fragile warmth, gentle loving whisper on stay inside",
+      "pause_after": 0.07,
+      "highlight_words": ["RAINY", "INSIDE", "TOMORROW"]
+    },
+    {
+      "id": "b07_clicked",
+      "text": "Pikachu hopped inside happily, and the little red button clicked shut.",
+      "emotion": "innocent hopeful trust turning suddenly poignant on clicked shut",
+      "pause_after": 0.08,
+      "highlight_words": ["HOPPED", "BUTTON", "SHUT"]
+    },
+    {
+      "id": "b08_waiting",
+      "text": "Tomorrow became weeks in darkness, until the silent ball rolled under the bed.",
+      "emotion": "sudden aching heartbreak, tight gripping emotion",
+      "pause_after": 0.08,
+      "highlight_words": ["WEEKS", "DARKNESS", "SILENT"]
+    },
+    {
+      "id": "b09_alone",
+      "text": "When Professor Oak opened it years later, the hospital room stood empty.",
+      "emotion": "gut-punch quiet grief, sincere heartbreak",
+      "pause_after": 0.10,
+      "highlight_words": ["YEARS", "HOSPITAL", "EMPTY"]
+    },
+    {
+      "id": "b10_reframe",
+      "text": "To Pikachu, a closed Pokeball wasn't safety. It meant losing someone forever.",
+      "emotion": "deep resonant realization, clear emotional punch",
+      "pause_after": 0.16,
+      "highlight_words": ["CLOSED", "LOSING", "FOREVER"]
+    },
+    {
+      "id": "b11_storm",
+      "text": "Then one freezing storm trapped an injured Ash down in the mud.",
+      "emotion": "sudden tense action urgency, dramatic momentum",
+      "pause_after": 0.07,
+      "highlight_words": ["FREEZING", "INJURED", "MUD"]
+    },
+    {
+      "id": "b12_beg",
+      "text": "Shivering, Ash held out the Pokeball, begging, get inside Pikachu, stay safe!",
+      "emotion": "desperate protective pleading, high emotional tension",
+      "pause_after": 0.08,
+      "highlight_words": ["HELD", "BEGGING", "SAFE"]
+    },
+    {
+      "id": "b13_push",
+      "text": "Pikachu stared at the red button, then gently pushed it shut in Ash's palm.",
+      "emotion": "melting tender resolve, heartfelt warmth",
+      "pause_after": 0.12,
+      "highlight_words": ["PUSHED", "SHUT", "PALM"]
+    },
+    {
+      "id": "b14_payoff",
+      "text": "He climbed onto Ash's shoulder, glowing bright gold through the storm, never leaving.",
+      "emotion": "uplifting heartwarming triumph, tearful proud warmth",
+      "pause_after": 0.06,
+      "highlight_words": ["SHOULDER", "GOLD", "LEAVING"]
+    }
+  ]
+}

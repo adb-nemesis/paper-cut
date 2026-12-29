@@ -441,7 +441,7 @@ def citation_tag(text, x=210, y=330, t0=0.0, dur=99.0, size=28):
         age = t - t0
         if not (0 <= age < dur):
             return
-        k = _pop(age)
+        k = max(0.02, _pop(age))
         surf, tw, th = _text_surface(text, size, (24, 18, 14), "banner")
         ctx.save()
         ctx.translate(x, y)
@@ -463,7 +463,7 @@ def polaroid_card(content, cx, cy, t0, t1, w=430, h=380, tilt=-6.0, caption="", 
         if not (0 <= age < t1 - t0):
             return
         out = clamp((t1 - t) / 0.18)
-        k = _pop(age) * (0.7 + 0.3 * out)
+        k = max(0.02, _pop(age)) * (0.7 + 0.3 * out)
         bob = math.sin(age * 2.2) * 4
         ctx.save()
         ctx.translate(cx, cy + bob)
@@ -949,7 +949,7 @@ def anger_vein(x: float, y: float, t0: float, dur: float = 1.2, size: float = 1.
         age = t - t0
         if not (0.0 <= age < dur):
             return
-        k = _pop(age, 0.14) * size * (1.0 + 0.08 * math.sin(age * 20.0))
+        k = max(0.02, _pop(age, 0.14)) * size * (1.0 + 0.08 * math.sin(age * 20.0))
         a = clamp((dur - age) / 0.18)
         ctx.save()
         ctx.translate(x, y)

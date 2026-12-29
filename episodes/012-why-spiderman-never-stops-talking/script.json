@@ -1,0 +1,109 @@
+{
+  "episode_id": "012-why-spiderman-never-stops-talking",
+  "title": "Why Spider-Man Never Stops Talking Mid-Fight",
+  "hook_tape": "WHY SPIDER-MAN NEVER SHUTS UP?",
+  "speaker": "aiden",
+  "pacing": "snappy",
+  "tempo": 1.10,
+  "max_internal_gap": 0.11,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Even fighting monsters who crush steel, Spider-Man never stops cracking bad jokes.",
+      "emotion": "energetic punchy action hook, lively intriguing pace",
+      "pause_after": 0.07,
+      "highlight_words": ["MONSTERS", "SPIDER-MAN", "JOKES"]
+    },
+    {
+      "id": "b02_punches",
+      "text": "Villains slam him through brick walls, and he still fires back a pun.",
+      "emotion": "fast vivid action storytelling, punchy energy",
+      "pause_after": 0.08,
+      "highlight_words": ["SLAM", "WALLS", "PUN"]
+    },
+    {
+      "id": "b03_question",
+      "text": "Wait, is Peter really just cocky, or hiding something heartbreaking?",
+      "emotion": "sharp urgent question, intriguing emotional turn",
+      "pause_after": 0.10,
+      "highlight_words": ["COCKY", "HIDING", "HEARTBREAKING"]
+    },
+    {
+      "id": "b04_alley",
+      "text": "Go back to the night Uncle Ben fell inside that freezing dark alley.",
+      "emotion": "sudden somber gravity, vivid emotional storytelling",
+      "pause_after": 0.07,
+      "highlight_words": ["UNCLE", "BEN", "ALLEY"]
+    },
+    {
+      "id": "b05_silence",
+      "text": "The worst part wasn't the gunshot. It was the terrifying silence after.",
+      "emotion": "haunting intense clarity, crisp punch on terrifying silence",
+      "pause_after": 0.07,
+      "highlight_words": ["GUNSHOT", "TERRIFYING", "SILENCE"]
+    },
+    {
+      "id": "b06_froze",
+      "text": "Peter knelt shaking in the rain, too frozen to speak a single word.",
+      "emotion": "raw aching grief, heartfelt sincerity",
+      "pause_after": 0.08,
+      "highlight_words": ["SHAKING", "FROZEN", "WORD"]
+    },
+    {
+      "id": "b07_vow",
+      "text": "That silence haunted him forever, so he swore no kid would hear it.",
+      "emotion": "fierce quiet resolve, building emotional momentum",
+      "pause_after": 0.08,
+      "highlight_words": ["HAUNTED", "SWORE", "KID"]
+    },
+    {
+      "id": "b08_fight",
+      "text": "Now look closer whenever a villain tears up a street mid-battle.",
+      "emotion": "urgent observant reveal, gripping energy",
+      "pause_after": 0.06,
+      "highlight_words": ["CLOSER", "TEARS", "BATTLE"]
+    },
+    {
+      "id": "b09_kid",
+      "text": "Hiding behind a smashed car is always a terrified kid covering their ears.",
+      "emotion": "compassionate urgent tension, vivid visual clarity",
+      "pause_after": 0.07,
+      "highlight_words": ["SMASHED", "TERRIFIED", "EARS"]
+    },
+    {
+      "id": "b10_jokes",
+      "text": "The second Spider-Man spots them, he yells silly jokes louder than the chaos.",
+      "emotion": "heroic energetic drive, warm uplifting courage",
+      "pause_after": 0.08,
+      "highlight_words": ["SPOTS", "SILLY", "LOUDER"]
+    },
+    {
+      "id": "b11_reframe",
+      "text": "He isn't mocking the villain. He's drowning out fear so kids hear laughter.",
+      "emotion": "devastating heartfelt realization, proud warm resonance",
+      "pause_after": 0.16,
+      "highlight_words": ["MOCKING", "FEAR", "LAUGHTER"]
+    },
+    {
+      "id": "b12_after",
+      "text": "After the fight in pouring rain, a bruised Spider-Man limps toward a dumpster.",
+      "emotion": "weary heroic tenderness, gentle emotional beat",
+      "pause_after": 0.07,
+      "highlight_words": ["RAIN", "BRUISED", "DUMPSTER"]
+    },
+    {
+      "id": "b13_knock",
+      "text": "Breathing hard, he tells one terrible knock-knock joke to a shaking little boy.",
+      "emotion": "warm gentle humor through exhaustion, melting tenderness",
+      "pause_after": 0.10,
+      "highlight_words": ["TERRIBLE", "KNOCK-KNOCK", "BOY"]
+    },
+    {
+      "id": "b14_payoff",
+      "text": "The boy giggles through tears, handing him a crayon drawing of his hero.",
+      "emotion": "heartwarming golden payoff, triumphant tearful smile",
+      "pause_after": 0.06,
+      "highlight_words": ["GIGGLES", "CRAYON", "HERO"]
+    }
+  ]
+}

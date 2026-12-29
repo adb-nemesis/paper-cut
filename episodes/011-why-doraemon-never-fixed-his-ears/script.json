@@ -1,0 +1,109 @@
+{
+  "episode_id": "011-why-doraemon-never-fixed-his-ears",
+  "title": "Why Doraemon Never Fixed His Missing Ears",
+  "hook_tape": "WHY DORAEMON KEPT NO EARS?",
+  "speaker": "aiden",
+  "pacing": "snappy",
+  "tempo": 1.10,
+  "max_internal_gap": 0.11,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Doraemon has a time machine and gadgets that can fix anything on Earth.",
+      "emotion": "energetic playful curiosity, punchy Shorts hook",
+      "pause_after": 0.07,
+      "highlight_words": ["DORAEMON", "GADGETS", "ANYTHING"]
+    },
+    {
+      "id": "b02_mystery",
+      "text": "Yet after mice chewed off his ears, he stayed earless forever.",
+      "emotion": "intrigued dramatic storytelling, sharp contrast on earless",
+      "pause_after": 0.08,
+      "highlight_words": ["MICE", "EARS", "EARLESS"]
+    },
+    {
+      "id": "b03_question",
+      "text": "Wait, why didn't a genius robot just fix his own head?",
+      "emotion": "curious urgent question, gripping hook",
+      "pause_after": 0.10,
+      "highlight_words": ["GENIUS", "FIX", "HEAD"]
+    },
+    {
+      "id": "b04_pill",
+      "text": "Actually, he almost did! On day one, he pulled out a Restore Pill.",
+      "emotion": "excited secret reveal, lively energetic storytelling",
+      "pause_after": 0.06,
+      "highlight_words": ["ALMOST", "RESTORE", "PILL"]
+    },
+    {
+      "id": "b05_glow",
+      "text": "One swallow would bring his bright yellow ears back in a second.",
+      "emotion": "bright hopeful wonder, crisp delivery",
+      "pause_after": 0.07,
+      "highlight_words": ["YELLOW", "EARS", "SECOND"]
+    },
+    {
+      "id": "b06_park",
+      "text": "Then he looked outside and saw little Nobita crying alone in the rain.",
+      "emotion": "sudden tender empathy, softening into sadness",
+      "pause_after": 0.07,
+      "highlight_words": ["NOBITA", "CRYING", "RAIN"]
+    },
+    {
+      "id": "b07_teased",
+      "text": "Kids laughed at his crooked glasses and waved his zero test paper.",
+      "emotion": "aching protective frustration, heartfelt sincerity",
+      "pause_after": 0.07,
+      "highlight_words": ["LAUGHED", "GLASSES", "ZERO"]
+    },
+    {
+      "id": "b08_whisper",
+      "text": "Nobita wiped his tears, whispering, why am I the only broken one?",
+      "emotion": "fragile heartbreaking tenderness on the quote",
+      "pause_after": 0.09,
+      "highlight_words": ["TEARS", "ONLY", "BROKEN"]
+    },
+    {
+      "id": "b09_crush",
+      "text": "Doraemon froze, stared at the glowing pill, and crushed it into dust.",
+      "emotion": "quiet decisive sacrifice, strong emotional beat on crushed it",
+      "pause_after": 0.09,
+      "highlight_words": ["FROZE", "CRUSHED", "DUST"]
+    },
+    {
+      "id": "b10_reframe",
+      "text": "He didn't forget to fix himself. He stayed imperfect so Nobita wasn't alone.",
+      "emotion": "powerful heartfelt realization, sincere warmth",
+      "pause_after": 0.16,
+      "highlight_words": ["IMPERFECT", "NOBITA", "ALONE"]
+    },
+    {
+      "id": "b11_closet",
+      "text": "Years later, Nobita cleaned the closet and found the empty pill box.",
+      "emotion": "curious quiet night-time discovery, building emotion",
+      "pause_after": 0.07,
+      "highlight_words": ["CLOSET", "EMPTY", "BOX"]
+    },
+    {
+      "id": "b12_realize",
+      "text": "Reading the label on the box, tears suddenly flooded behind his glasses.",
+      "emotion": "stunned emotional wave, choked heartfelt realization",
+      "pause_after": 0.09,
+      "highlight_words": ["LABEL", "TEARS", "GLASSES"]
+    },
+    {
+      "id": "b13_cut",
+      "text": "That night, Nobita cut two clumsy yellow paper ears and taped them on.",
+      "emotion": "sweet tender determination, warm playful glow",
+      "pause_after": 0.09,
+      "highlight_words": ["YELLOW", "PAPER", "TAPED"]
+    },
+    {
+      "id": "b14_payoff",
+      "text": "He grinned at Doraemon, saying, now we match! And both burst out crying.",
+      "emotion": "overflowing joyful heartbreak, warm golden smile through tears",
+      "pause_after": 0.06,
+      "highlight_words": ["MATCH", "BOTH", "CRYING"]
+    }
+  ]
+}
