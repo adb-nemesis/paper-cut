@@ -12,8 +12,11 @@ __pycache__/
 *.wav
 *.mp3
 episodes/*/out/
+episodes/*/out_*/
 episodes/*/audio/segments/
+episodes/*/audio_*/segments/
 episodes/*/audio/voice_log.txt
+episodes/*/audio_*/voice_log.txt
 auditions/
 
 # Regression drift debug artifacts

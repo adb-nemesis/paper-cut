@@ -1,0 +1,1953 @@
+{
+  "speaker": "aiden",
+  "master_wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/voiceover_master.wav",
+  "duration": 52.12,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "index": 0,
+      "text": "Doctor Doom hunted Iron Man across a thousand worlds, crushing every helmet.",
+      "emotion": "urgent gripping hook, energetic dramatic storytelling, brisk punchy pace",
+      "start": 0.0,
+      "speech_end": 3.792,
+      "end": 3.862,
+      "duration": 3.792,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "DOOM",
+        "THOUSAND",
+        "CRUSHING"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/01_b01_hook.wav"
+    },
+    {
+      "id": "b02_unmask",
+      "index": 1,
+      "text": "Yet when he ripped off his iron mask, underneath was Tony Stark!",
+      "emotion": "sharp surprised reveal, punchy intrigue building onto Tony Stark",
+      "start": 3.862,
+      "speech_end": 7.248,
+      "end": 7.328,
+      "duration": 3.387,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "RIPPED",
+        "MASK",
+        "TONY"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/02_b02_unmask.wav"
+    },
+    {
+      "id": "b03_mirror",
+      "index": 2,
+      "text": "Wait, why would a man smash his own face a thousand times?",
+      "emotion": "intense curious question, fast engaging hook energy",
+      "start": 7.328,
+      "speech_end": 10.668,
+      "end": 10.768,
+      "duration": 3.34,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "SMASH",
+        "OWN",
+        "THOUSAND"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/03_b03_mirror.wav"
+    },
+    {
+      "id": "b04_happy_lab",
+      "index": 3,
+      "text": "Before the iron, Victor had a smiling wife and a little son.",
+      "emotion": "bright warm nostalgic storytelling, fond cheerful smile in the voice",
+      "start": 10.768,
+      "speech_end": 14.024,
+      "end": 14.084,
+      "duration": 3.256,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "VICTOR",
+        "WIFE",
+        "SON"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/04_b04_happy_lab.wav"
+    },
+    {
+      "id": "b05_wood_mask",
+      "index": 4,
+      "text": "Every day, the boy wore a tiny wooden mask just like dad.",
+      "emotion": "playful affectionate warmth, lively endearing memory",
+      "start": 14.084,
+      "speech_end": 17.56,
+      "end": 17.63,
+      "duration": 3.477,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "TINY",
+        "WOODEN",
+        "MASK"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/05_b05_wood_mask.wav"
+    },
+    {
+      "id": "b06_blast",
+      "index": 5,
+      "text": "Then one lab explosion tore through the room in a second.",
+      "emotion": "sudden sharp shock, tense urgent delivery",
+      "start": 17.63,
+      "speech_end": 21.126,
+      "end": 21.206,
+      "duration": 3.496,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "EXPLOSION",
+        "TORE",
+        "SECOND"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/06_b06_blast.wav"
+    },
+    {
+      "id": "b07_ghosts",
+      "index": 6,
+      "text": "It stole them both, leaving only a burn scar and his son's mask.",
+      "emotion": "raw aching heartbreak, sincere emotional gravity without dragging",
+      "start": 21.206,
+      "speech_end": 25.082,
+      "end": 25.182,
+      "duration": 3.876,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "STOLE",
+        "SCAR",
+        "MASK"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/07_b07_ghosts.wav"
+    },
+    {
+      "id": "b08_forge",
+      "index": 7,
+      "text": "So Victor sealed his grief behind cold iron and tore open space.",
+      "emotion": "fierce grim determination, driving intense momentum",
+      "start": 25.182,
+      "speech_end": 29.21,
+      "end": 29.28,
+      "duration": 4.028,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "SEALED",
+        "IRON",
+        "SPACE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/08_b08_forge.wav"
+    },
+    {
+      "id": "b09_cabin",
+      "index": 8,
+      "text": "Through the portal stood another Tony, laughing with a happy little daughter.",
+      "emotion": "warm bittersweet wonder, vivid tender contrast",
+      "start": 29.28,
+      "speech_end": 32.676,
+      "end": 32.746,
+      "duration": 3.397,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "ANOTHER",
+        "LAUGHING",
+        "DAUGHTER"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/09_b09_cabin.wav"
+    },
+    {
+      "id": "b10_rain",
+      "index": 9,
+      "text": "Outside in freezing rain, Doom reached for the warm glass, and froze.",
+      "emotion": "quiet aching longing, intimate heartfelt delivery, crisp ending on froze",
+      "start": 32.746,
+      "speech_end": 36.737,
+      "end": 36.837,
+      "duration": 3.991,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "RAIN",
+        "GLASS",
+        "FROZE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/10_b10_rain.wav"
+    },
+    {
+      "id": "b11_reframe",
+      "index": 10,
+      "text": "He wasn't hunting Iron Man. He was hunting the life they stole.",
+      "emotion": "powerful emotional realization, clear resonant sincerity",
+      "start": 36.837,
+      "speech_end": 39.972,
+      "end": 40.132,
+      "duration": 3.135,
+      "pause_after": 0.16,
+      "highlight_words": [
+        "HUNTING",
+        "LIFE",
+        "STOLE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/11_b11_reframe.wav"
+    },
+    {
+      "id": "b12_kick",
+      "index": 11,
+      "text": "Until one stormy night, Doom kicked open Tony's cabin door!",
+      "emotion": "sudden tense action burst, dramatic punch on kicked open",
+      "start": 40.132,
+      "speech_end": 43.961,
+      "end": 44.031,
+      "duration": 3.829,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "STORMY",
+        "KICKED",
+        "DOOR"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/12_b12_kick.wav"
+    },
+    {
+      "id": "b13_daddy",
+      "index": 12,
+      "text": "Before he could strike, a sleepy little girl hugged his armor, whispering, 'Daddy?'",
+      "emotion": "urgent tension melting suddenly into stunned gentle warmth on Daddy",
+      "start": 44.031,
+      "speech_end": 47.582,
+      "end": 47.742,
+      "duration": 3.551,
+      "pause_after": 0.16,
+      "highlight_words": [
+        "HUGGED",
+        "ARMOR",
+        "DADDY"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/13_b13_daddy.wav"
+    },
+    {
+      "id": "b14_payoff",
+      "index": 13,
+      "text": "Doom froze, placed his son's wooden mask in her hands, and vanished into rain.",
+      "emotion": "tender heartbreaking grace, warm emotional resolution, steady sincere finish",
+      "start": 47.742,
+      "speech_end": 52.06,
+      "end": 52.12,
+      "duration": 4.318,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "WOODEN",
+        "HANDS",
+        "RAIN"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/009-why-doom-never-removed-his-mask/audio_v3/segments/14_b14_payoff.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Doctor",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "Doom",
+      "start": 0.22,
+      "end": 0.48
+    },
+    {
+      "word": "hunted",
+      "start": 0.48,
+      "end": 0.78
+    },
+    {
+      "word": "Iron",
+      "start": 0.78,
+      "end": 1.08
+    },
+    {
+      "word": "Man",
+      "start": 1.08,
+      "end": 1.3
+    },
+    {
+      "word": "across",
+      "start": 1.3,
+      "end": 1.6
+    },
+    {
+      "word": "a",
+      "start": 1.6,
+      "end": 1.78
+    },
+    {
+      "word": "thousand",
+      "start": 1.78,
+      "end": 2.04
+    },
+    {
+      "word": "worlds,",
+      "start": 2.04,
+      "end": 2.52
+    },
+    {
+      "word": "crushing",
+      "start": 2.74,
+      "end": 3.0
+    },
+    {
+      "word": "every",
+      "start": 3.0,
+      "end": 3.34
+    },
+    {
+      "word": "helmet!",
+      "start": 3.34,
+      "end": 3.7
+    },
+    {
+      "word": "Yet",
+      "start": 3.86,
+      "end": 4.0
+    },
+    {
+      "word": "when",
+      "start": 4.0,
+      "end": 4.18
+    },
+    {
+      "word": "he",
+      "start": 4.18,
+      "end": 4.32
+    },
+    {
+      "word": "ripped",
+      "start": 4.32,
+      "end": 4.58
+    },
+    {
+      "word": "off",
+      "start": 4.58,
+      "end": 4.78
+    },
+    {
+      "word": "his",
+      "start": 4.78,
+      "end": 4.94
+    },
+    {
+      "word": "iron",
+      "start": 4.94,
+      "end": 5.2
+    },
+    {
+      "word": "mask,",
+      "start": 5.2,
+      "end": 5.56
+    },
+    {
+      "word": "underneath",
+      "start": 5.7,
+      "end": 5.98
+    },
+    {
+      "word": "was",
+      "start": 5.98,
+      "end": 6.4
+    },
+    {
+      "word": "Tony",
+      "start": 6.4,
+      "end": 6.7
+    },
+    {
+      "word": "Stark.",
+      "start": 6.7,
+      "end": 7.16
+    },
+    {
+      "word": "Wait,",
+      "start": 7.3,
+      "end": 7.46
+    },
+    {
+      "word": "why",
+      "start": 7.58,
+      "end": 7.7
+    },
+    {
+      "word": "would",
+      "start": 7.7,
+      "end": 7.86
+    },
+    {
+      "word": "a",
+      "start": 7.86,
+      "end": 7.98
+    },
+    {
+      "word": "man",
+      "start": 7.98,
+      "end": 8.3
+    },
+    {
+      "word": "smash",
+      "start": 8.3,
+      "end": 8.84
+    },
+    {
+      "word": "his",
+      "start": 8.84,
+      "end": 9.0
+    },
+    {
+      "word": "own",
+      "start": 9.0,
+      "end": 9.14
+    },
+    {
+      "word": "face",
+      "start": 9.14,
+      "end": 9.46
+    },
+    {
+      "word": "a",
+      "start": 9.46,
+      "end": 9.66
+    },
+    {
+      "word": "thousand",
+      "start": 9.66,
+      "end": 9.98
+    },
+    {
+      "word": "times?",
+      "start": 9.98,
+      "end": 10.44
+    },
+    {
+      "word": "Before",
+      "start": 10.7,
+      "end": 10.96
+    },
+    {
+      "word": "the",
+      "start": 10.96,
+      "end": 11.08
+    },
+    {
+      "word": "iron,",
+      "start": 11.08,
+      "end": 11.38
+    },
+    {
+      "word": "Victor",
+      "start": 11.6,
+      "end": 11.82
+    },
+    {
+      "word": "had",
+      "start": 11.82,
+      "end": 12.04
+    },
+    {
+      "word": "a",
+      "start": 12.04,
+      "end": 12.18
+    },
+    {
+      "word": "smiling",
+      "start": 12.18,
+      "end": 12.56
+    },
+    {
+      "word": "wife",
+      "start": 12.56,
+      "end": 12.88
+    },
+    {
+      "word": "and",
+      "start": 12.88,
+      "end": 13.08
+    },
+    {
+      "word": "a",
+      "start": 13.08,
+      "end": 13.26
+    },
+    {
+      "word": "little",
+      "start": 13.26,
+      "end": 13.44
+    },
+    {
+      "word": "son.",
+      "start": 13.44,
+      "end": 13.84
+    },
+    {
+      "word": "Every",
+      "start": 14.1,
+      "end": 14.34
+    },
+    {
+      "word": "day,",
+      "start": 14.34,
+      "end": 14.58
+    },
+    {
+      "word": "the",
+      "start": 14.8,
+      "end": 14.88
+    },
+    {
+      "word": "boy",
+      "start": 14.88,
+      "end": 15.08
+    },
+    {
+      "word": "wore",
+      "start": 15.08,
+      "end": 15.34
+    },
+    {
+      "word": "a",
+      "start": 15.34,
+      "end": 15.52
+    },
+    {
+      "word": "tiny",
+      "start": 15.52,
+      "end": 15.88
+    },
+    {
+      "word": "wooden",
+      "start": 15.88,
+      "end": 16.16
+    },
+    {
+      "word": "mask",
+      "start": 16.16,
+      "end": 16.6
+    },
+    {
+      "word": "just",
+      "start": 16.6,
+      "end": 16.86
+    },
+    {
+      "word": "like",
+      "start": 16.86,
+      "end": 17.16
+    },
+    {
+      "word": "Dad.",
+      "start": 17.16,
+      "end": 17.36
+    },
+    {
+      "word": "Then",
+      "start": 17.66,
+      "end": 17.88
+    },
+    {
+      "word": "one",
+      "start": 17.88,
+      "end": 18.28
+    },
+    {
+      "word": "lab",
+      "start": 18.28,
+      "end": 18.56
+    },
+    {
+      "word": "explosion",
+      "start": 18.56,
+      "end": 19.16
+    },
+    {
+      "word": "tore",
+      "start": 19.16,
+      "end": 19.62
+    },
+    {
+      "word": "through",
+      "start": 19.62,
+      "end": 19.96
+    },
+    {
+      "word": "the",
+      "start": 19.96,
+      "end": 20.1
+    },
+    {
+      "word": "room",
+      "start": 20.1,
+      "end": 20.32
+    },
+    {
+      "word": "in",
+      "start": 20.32,
+      "end": 20.48
+    },
+    {
+      "word": "a",
+      "start": 20.48,
+      "end": 20.62
+    },
+    {
+      "word": "second.",
+      "start": 20.62,
+      "end": 20.94
+    },
+    {
+      "word": "It",
+      "start": 21.24,
+      "end": 21.32
+    },
+    {
+      "word": "stole",
+      "start": 21.32,
+      "end": 21.7
+    },
+    {
+      "word": "them",
+      "start": 21.7,
+      "end": 21.94
+    },
+    {
+      "word": "both,",
+      "start": 21.94,
+      "end": 22.3
+    },
+    {
+      "word": "leaving",
+      "start": 22.42,
+      "end": 22.64
+    },
+    {
+      "word": "only",
+      "start": 22.64,
+      "end": 22.98
+    },
+    {
+      "word": "a",
+      "start": 22.98,
+      "end": 23.18
+    },
+    {
+      "word": "burn",
+      "start": 23.18,
+      "end": 23.42
+    },
+    {
+      "word": "scar",
+      "start": 23.42,
+      "end": 23.76
+    },
+    {
+      "word": "and",
+      "start": 23.76,
+      "end": 24.04
+    },
+    {
+      "word": "his",
+      "start": 24.04,
+      "end": 24.26
+    },
+    {
+      "word": "son's",
+      "start": 24.26,
+      "end": 24.68
+    },
+    {
+      "word": "mask.",
+      "start": 24.68,
+      "end": 25.04
+    },
+    {
+      "word": "So",
+      "start": 25.22,
+      "end": 25.34
+    },
+    {
+      "word": "Victor",
+      "start": 25.34,
+      "end": 25.64
+    },
+    {
+      "word": "sealed",
+      "start": 25.64,
+      "end": 26.06
+    },
+    {
+      "word": "his",
+      "start": 26.06,
+      "end": 26.26
+    },
+    {
+      "word": "grief",
+      "start": 26.26,
+      "end": 26.54
+    },
+    {
+      "word": "behind",
+      "start": 26.54,
+      "end": 26.92
+    },
+    {
+      "word": "cold",
+      "start": 26.92,
+      "end": 27.34
+    },
+    {
+      "word": "iron",
+      "start": 27.34,
+      "end": 27.68
+    },
+    {
+      "word": "and",
+      "start": 27.68,
+      "end": 27.94
+    },
+    {
+      "word": "tore",
+      "start": 27.94,
+      "end": 28.26
+    },
+    {
+      "word": "open",
+      "start": 28.26,
+      "end": 28.52
+    },
+    {
+      "word": "space.",
+      "start": 28.52,
+      "end": 29.0
+    },
+    {
+      "word": "Through",
+      "start": 29.0,
+      "end": 29.38
+    },
+    {
+      "word": "the",
+      "start": 29.38,
+      "end": 29.5
+    },
+    {
+      "word": "portal",
+      "start": 29.5,
+      "end": 29.8
+    },
+    {
+      "word": "stood",
+      "start": 29.8,
+      "end": 30.08
+    },
+    {
+      "word": "another",
+      "start": 30.08,
+      "end": 30.56
+    },
+    {
+      "word": "Tony,",
+      "start": 30.56,
+      "end": 30.92
+    },
+    {
+      "word": "laughing",
+      "start": 31.1,
+      "end": 31.4
+    },
+    {
+      "word": "with",
+      "start": 31.4,
+      "end": 31.64
+    },
+    {
+      "word": "a",
+      "start": 31.64,
+      "end": 31.76
+    },
+    {
+      "word": "happy",
+      "start": 31.76,
+      "end": 32.0
+    },
+    {
+      "word": "little",
+      "start": 32.0,
+      "end": 32.24
+    },
+    {
+      "word": "daughter.",
+      "start": 32.24,
+      "end": 32.56
+    },
+    {
+      "word": "Outside",
+      "start": 32.72,
+      "end": 33.18
+    },
+    {
+      "word": "in",
+      "start": 33.18,
+      "end": 33.36
+    },
+    {
+      "word": "freezing",
+      "start": 33.36,
+      "end": 33.72
+    },
+    {
+      "word": "rain,",
+      "start": 33.72,
+      "end": 34.14
+    },
+    {
+      "word": "Doom",
+      "start": 34.4,
+      "end": 34.56
+    },
+    {
+      "word": "reached",
+      "start": 34.56,
+      "end": 34.96
+    },
+    {
+      "word": "for",
+      "start": 34.96,
+      "end": 35.12
+    },
+    {
+      "word": "the",
+      "start": 35.12,
+      "end": 35.24
+    },
+    {
+      "word": "warm",
+      "start": 35.24,
+      "end": 35.46
+    },
+    {
+      "word": "glass",
+      "start": 35.46,
+      "end": 35.82
+    },
+    {
+      "word": "and",
+      "start": 35.82,
+      "end": 36.08
+    },
+    {
+      "word": "froze.",
+      "start": 36.08,
+      "end": 36.42
+    },
+    {
+      "word": "He",
+      "start": 36.76,
+      "end": 36.94
+    },
+    {
+      "word": "wasn't",
+      "start": 36.94,
+      "end": 37.26
+    },
+    {
+      "word": "hunting",
+      "start": 37.26,
+      "end": 37.58
+    },
+    {
+      "word": "Iron",
+      "start": 37.58,
+      "end": 37.88
+    },
+    {
+      "word": "Man,",
+      "start": 37.88,
+      "end": 38.12
+    },
+    {
+      "word": "he",
+      "start": 38.32,
+      "end": 38.4
+    },
+    {
+      "word": "was",
+      "start": 38.4,
+      "end": 38.54
+    },
+    {
+      "word": "hunting",
+      "start": 38.54,
+      "end": 38.82
+    },
+    {
+      "word": "the",
+      "start": 38.82,
+      "end": 38.98
+    },
+    {
+      "word": "life",
+      "start": 38.98,
+      "end": 39.2
+    },
+    {
+      "word": "they",
+      "start": 39.2,
+      "end": 39.44
+    },
+    {
+      "word": "stole.",
+      "start": 39.44,
+      "end": 39.82
+    },
+    {
+      "word": "Until",
+      "start": 40.04,
+      "end": 40.36
+    },
+    {
+      "word": "one",
+      "start": 40.36,
+      "end": 40.7
+    },
+    {
+      "word": "stormy",
+      "start": 40.7,
+      "end": 41.3
+    },
+    {
+      "word": "night,",
+      "start": 41.3,
+      "end": 41.54
+    },
+    {
+      "word": "Doom",
+      "start": 41.7,
+      "end": 41.94
+    },
+    {
+      "word": "kicked",
+      "start": 41.94,
+      "end": 42.38
+    },
+    {
+      "word": "open",
+      "start": 42.38,
+      "end": 42.62
+    },
+    {
+      "word": "Tony's",
+      "start": 42.62,
+      "end": 43.18
+    },
+    {
+      "word": "cabin",
+      "start": 43.18,
+      "end": 43.46
+    },
+    {
+      "word": "door.",
+      "start": 43.46,
+      "end": 43.82
+    },
+    {
+      "word": "Before",
+      "start": 43.98,
+      "end": 44.24
+    },
+    {
+      "word": "he",
+      "start": 44.24,
+      "end": 44.36
+    },
+    {
+      "word": "could",
+      "start": 44.36,
+      "end": 44.48
+    },
+    {
+      "word": "strike,",
+      "start": 44.48,
+      "end": 44.82
+    },
+    {
+      "word": "a",
+      "start": 44.96,
+      "end": 45.06
+    },
+    {
+      "word": "sleepy",
+      "start": 45.06,
+      "end": 45.36
+    },
+    {
+      "word": "little",
+      "start": 45.36,
+      "end": 45.6
+    },
+    {
+      "word": "girl",
+      "start": 45.6,
+      "end": 45.84
+    },
+    {
+      "word": "hugged",
+      "start": 45.84,
+      "end": 46.2
+    },
+    {
+      "word": "his",
+      "start": 46.2,
+      "end": 46.3
+    },
+    {
+      "word": "armor,",
+      "start": 46.3,
+      "end": 46.52
+    },
+    {
+      "word": "whispering,",
+      "start": 46.64,
+      "end": 47.0
+    },
+    {
+      "word": "Daddy,",
+      "start": 47.16,
+      "end": 47.38
+    },
+    {
+      "word": "Doom",
+      "start": 47.62,
+      "end": 47.96
+    },
+    {
+      "word": "froze,",
+      "start": 47.96,
+      "end": 48.34
+    },
+    {
+      "word": "placed",
+      "start": 48.58,
+      "end": 48.8
+    },
+    {
+      "word": "his",
+      "start": 48.8,
+      "end": 48.98
+    },
+    {
+      "word": "son's",
+      "start": 48.98,
+      "end": 49.36
+    },
+    {
+      "word": "wooden",
+      "start": 49.36,
+      "end": 49.58
+    },
+    {
+      "word": "mask",
+      "start": 49.58,
+      "end": 49.98
+    },
+    {
+      "word": "in",
+      "start": 49.98,
+      "end": 50.1
+    },
+    {
+      "word": "her",
+      "start": 50.1,
+      "end": 50.2
+    },
+    {
+      "word": "hands",
+      "start": 50.2,
+      "end": 50.56
+    },
+    {
+      "word": "and",
+      "start": 50.56,
+      "end": 50.78
+    },
+    {
+      "word": "vanished",
+      "start": 50.78,
+      "end": 51.3
+    },
+    {
+      "word": "into",
+      "start": 51.3,
+      "end": 51.52
+    },
+    {
+      "word": "rain.",
+      "start": 51.52,
+      "end": 51.84
+    }
+  ],
+  "captions": [
+    {
+      "beat_id": "b01_hook",
+      "start": 0.0,
+      "end": 0.78,
+      "words": [
+        "DOCTOR",
+        "DOOM",
+        "HUNTED"
+      ],
+      "text": "DOCTOR DOOM HUNTED",
+      "highlight": [
+        "DOOM"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 0.78,
+      "end": 1.6,
+      "words": [
+        "IRON",
+        "MAN",
+        "ACROSS"
+      ],
+      "text": "IRON MAN ACROSS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 1.6,
+      "end": 2.52,
+      "words": [
+        "A",
+        "THOUSAND",
+        "WORLDS,"
+      ],
+      "text": "A THOUSAND WORLDS,",
+      "highlight": [
+        "THOUSAND"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.74,
+      "end": 3.792,
+      "words": [
+        "CRUSHING",
+        "EVERY",
+        "HELMET."
+      ],
+      "text": "CRUSHING EVERY HELMET.",
+      "highlight": [
+        "CRUSHING"
+      ]
+    },
+    {
+      "beat_id": "b02_unmask",
+      "start": 3.862,
+      "end": 4.32,
+      "words": [
+        "YET",
+        "WHEN",
+        "HE"
+      ],
+      "text": "YET WHEN HE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_unmask",
+      "start": 4.32,
+      "end": 4.94,
+      "words": [
+        "RIPPED",
+        "OFF",
+        "HIS"
+      ],
+      "text": "RIPPED OFF HIS",
+      "highlight": [
+        "RIPPED"
+      ]
+    },
+    {
+      "beat_id": "b02_unmask",
+      "start": 4.94,
+      "end": 5.56,
+      "words": [
+        "IRON",
+        "MASK,"
+      ],
+      "text": "IRON MASK,",
+      "highlight": [
+        "MASK,"
+      ]
+    },
+    {
+      "beat_id": "b02_unmask",
+      "start": 5.7,
+      "end": 6.7,
+      "words": [
+        "UNDERNEATH",
+        "WAS",
+        "TONY"
+      ],
+      "text": "UNDERNEATH WAS TONY",
+      "highlight": [
+        "TONY"
+      ]
+    },
+    {
+      "beat_id": "b02_unmask",
+      "start": 6.7,
+      "end": 7.248,
+      "words": [
+        "STARK!"
+      ],
+      "text": "STARK!",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_mirror",
+      "start": 7.328,
+      "end": 7.46,
+      "words": [
+        "WAIT,"
+      ],
+      "text": "WAIT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_mirror",
+      "start": 7.58,
+      "end": 7.98,
+      "words": [
+        "WHY",
+        "WOULD",
+        "A"
+      ],
+      "text": "WHY WOULD A",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_mirror",
+      "start": 7.98,
+      "end": 9.0,
+      "words": [
+        "MAN",
+        "SMASH",
+        "HIS"
+      ],
+      "text": "MAN SMASH HIS",
+      "highlight": [
+        "SMASH"
+      ]
+    },
+    {
+      "beat_id": "b03_mirror",
+      "start": 9.0,
+      "end": 9.66,
+      "words": [
+        "OWN",
+        "FACE",
+        "A"
+      ],
+      "text": "OWN FACE A",
+      "highlight": [
+        "OWN"
+      ]
+    },
+    {
+      "beat_id": "b03_mirror",
+      "start": 9.66,
+      "end": 10.668,
+      "words": [
+        "THOUSAND",
+        "TIMES?"
+      ],
+      "text": "THOUSAND TIMES?",
+      "highlight": [
+        "THOUSAND"
+      ]
+    },
+    {
+      "beat_id": "b04_happy_lab",
+      "start": 10.768,
+      "end": 11.38,
+      "words": [
+        "BEFORE",
+        "THE",
+        "IRON,"
+      ],
+      "text": "BEFORE THE IRON,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_happy_lab",
+      "start": 11.6,
+      "end": 12.18,
+      "words": [
+        "VICTOR",
+        "HAD",
+        "A"
+      ],
+      "text": "VICTOR HAD A",
+      "highlight": [
+        "VICTOR"
+      ]
+    },
+    {
+      "beat_id": "b04_happy_lab",
+      "start": 12.18,
+      "end": 13.08,
+      "words": [
+        "SMILING",
+        "WIFE",
+        "AND"
+      ],
+      "text": "SMILING WIFE AND",
+      "highlight": [
+        "WIFE"
+      ]
+    },
+    {
+      "beat_id": "b04_happy_lab",
+      "start": 13.08,
+      "end": 14.024,
+      "words": [
+        "A",
+        "LITTLE",
+        "SON."
+      ],
+      "text": "A LITTLE SON.",
+      "highlight": [
+        "SON."
+      ]
+    },
+    {
+      "beat_id": "b05_wood_mask",
+      "start": 14.1,
+      "end": 14.58,
+      "words": [
+        "EVERY",
+        "DAY,"
+      ],
+      "text": "EVERY DAY,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_wood_mask",
+      "start": 14.8,
+      "end": 15.34,
+      "words": [
+        "THE",
+        "BOY",
+        "WORE"
+      ],
+      "text": "THE BOY WORE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_wood_mask",
+      "start": 15.34,
+      "end": 16.16,
+      "words": [
+        "A",
+        "TINY",
+        "WOODEN"
+      ],
+      "text": "A TINY WOODEN",
+      "highlight": [
+        "TINY",
+        "WOODEN"
+      ]
+    },
+    {
+      "beat_id": "b05_wood_mask",
+      "start": 16.16,
+      "end": 17.16,
+      "words": [
+        "MASK",
+        "JUST",
+        "LIKE"
+      ],
+      "text": "MASK JUST LIKE",
+      "highlight": [
+        "MASK"
+      ]
+    },
+    {
+      "beat_id": "b05_wood_mask",
+      "start": 17.16,
+      "end": 17.56,
+      "words": [
+        "DAD."
+      ],
+      "text": "DAD.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_blast",
+      "start": 17.66,
+      "end": 18.56,
+      "words": [
+        "THEN",
+        "ONE",
+        "LAB"
+      ],
+      "text": "THEN ONE LAB",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_blast",
+      "start": 18.56,
+      "end": 19.62,
+      "words": [
+        "EXPLOSION",
+        "TORE"
+      ],
+      "text": "EXPLOSION TORE",
+      "highlight": [
+        "EXPLOSION",
+        "TORE"
+      ]
+    },
+    {
+      "beat_id": "b06_blast",
+      "start": 19.62,
+      "end": 20.32,
+      "words": [
+        "THROUGH",
+        "THE",
+        "ROOM"
+      ],
+      "text": "THROUGH THE ROOM",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_blast",
+      "start": 20.32,
+      "end": 21.126,
+      "words": [
+        "IN",
+        "A",
+        "SECOND."
+      ],
+      "text": "IN A SECOND.",
+      "highlight": [
+        "SECOND."
+      ]
+    },
+    {
+      "beat_id": "b07_ghosts",
+      "start": 21.24,
+      "end": 21.94,
+      "words": [
+        "IT",
+        "STOLE",
+        "THEM"
+      ],
+      "text": "IT STOLE THEM",
+      "highlight": [
+        "STOLE"
+      ]
+    },
+    {
+      "beat_id": "b07_ghosts",
+      "start": 21.94,
+      "end": 22.3,
+      "words": [
+        "BOTH,"
+      ],
+      "text": "BOTH,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_ghosts",
+      "start": 22.42,
+      "end": 23.18,
+      "words": [
+        "LEAVING",
+        "ONLY",
+        "A"
+      ],
+      "text": "LEAVING ONLY A",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_ghosts",
+      "start": 23.18,
+      "end": 24.04,
+      "words": [
+        "BURN",
+        "SCAR",
+        "AND"
+      ],
+      "text": "BURN SCAR AND",
+      "highlight": [
+        "SCAR"
+      ]
+    },
+    {
+      "beat_id": "b07_ghosts",
+      "start": 24.04,
+      "end": 25.082,
+      "words": [
+        "HIS",
+        "SON'S",
+        "MASK."
+      ],
+      "text": "HIS SON'S MASK.",
+      "highlight": [
+        "MASK."
+      ]
+    },
+    {
+      "beat_id": "b08_forge",
+      "start": 25.22,
+      "end": 26.06,
+      "words": [
+        "SO",
+        "VICTOR",
+        "SEALED"
+      ],
+      "text": "SO VICTOR SEALED",
+      "highlight": [
+        "SEALED"
+      ]
+    },
+    {
+      "beat_id": "b08_forge",
+      "start": 26.06,
+      "end": 26.92,
+      "words": [
+        "HIS",
+        "GRIEF",
+        "BEHIND"
+      ],
+      "text": "HIS GRIEF BEHIND",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_forge",
+      "start": 27.34,
+      "end": 28.26,
+      "words": [
+        "COLD",
+        "IRON",
+        "AND"
+      ],
+      "text": "COLD IRON AND",
+      "highlight": [
+        "IRON"
+      ]
+    },
+    {
+      "beat_id": "b08_forge",
+      "start": 28.26,
+      "end": 29.21,
+      "words": [
+        "TORE",
+        "OPEN",
+        "SPACE."
+      ],
+      "text": "TORE OPEN SPACE.",
+      "highlight": [
+        "SPACE."
+      ]
+    },
+    {
+      "beat_id": "b09_cabin",
+      "start": 29.38,
+      "end": 30.08,
+      "words": [
+        "THROUGH",
+        "THE",
+        "PORTAL"
+      ],
+      "text": "THROUGH THE PORTAL",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_cabin",
+      "start": 30.08,
+      "end": 31.4,
+      "words": [
+        "STOOD",
+        "ANOTHER",
+        "TONY,"
+      ],
+      "text": "STOOD ANOTHER TONY,",
+      "highlight": [
+        "ANOTHER"
+      ]
+    },
+    {
+      "beat_id": "b09_cabin",
+      "start": 31.4,
+      "end": 31.76,
+      "words": [
+        "LAUGHING",
+        "WITH",
+        "A"
+      ],
+      "text": "LAUGHING WITH A",
+      "highlight": [
+        "LAUGHING"
+      ]
+    },
+    {
+      "beat_id": "b09_cabin",
+      "start": 31.76,
+      "end": 32.676,
+      "words": [
+        "HAPPY",
+        "LITTLE",
+        "DAUGHTER."
+      ],
+      "text": "HAPPY LITTLE DAUGHTER.",
+      "highlight": [
+        "DAUGHTER."
+      ]
+    },
+    {
+      "beat_id": "b10_rain",
+      "start": 32.746,
+      "end": 33.72,
+      "words": [
+        "OUTSIDE",
+        "IN",
+        "FREEZING"
+      ],
+      "text": "OUTSIDE IN FREEZING",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_rain",
+      "start": 33.72,
+      "end": 34.14,
+      "words": [
+        "RAIN,"
+      ],
+      "text": "RAIN,",
+      "highlight": [
+        "RAIN,"
+      ]
+    },
+    {
+      "beat_id": "b10_rain",
+      "start": 34.4,
+      "end": 35.12,
+      "words": [
+        "DOOM",
+        "REACHED",
+        "FOR"
+      ],
+      "text": "DOOM REACHED FOR",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_rain",
+      "start": 35.12,
+      "end": 35.82,
+      "words": [
+        "THE",
+        "WARM",
+        "GLASS,"
+      ],
+      "text": "THE WARM GLASS,",
+      "highlight": [
+        "GLASS,"
+      ]
+    },
+    {
+      "beat_id": "b10_rain",
+      "start": 35.82,
+      "end": 36.737,
+      "words": [
+        "AND",
+        "FROZE."
+      ],
+      "text": "AND FROZE.",
+      "highlight": [
+        "FROZE."
+      ]
+    },
+    {
+      "beat_id": "b11_reframe",
+      "start": 36.837,
+      "end": 37.58,
+      "words": [
+        "HE",
+        "WASN'T",
+        "HUNTING"
+      ],
+      "text": "HE WASN'T HUNTING",
+      "highlight": [
+        "HUNTING"
+      ]
+    },
+    {
+      "beat_id": "b11_reframe",
+      "start": 37.58,
+      "end": 38.12,
+      "words": [
+        "IRON",
+        "MAN."
+      ],
+      "text": "IRON MAN.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b11_reframe",
+      "start": 38.32,
+      "end": 38.82,
+      "words": [
+        "HE",
+        "WAS",
+        "HUNTING"
+      ],
+      "text": "HE WAS HUNTING",
+      "highlight": [
+        "HUNTING"
+      ]
+    },
+    {
+      "beat_id": "b11_reframe",
+      "start": 38.82,
+      "end": 39.44,
+      "words": [
+        "THE",
+        "LIFE",
+        "THEY"
+      ],
+      "text": "THE LIFE THEY",
+      "highlight": [
+        "LIFE"
+      ]
+    },
+    {
+      "beat_id": "b11_reframe",
+      "start": 39.44,
+      "end": 39.972,
+      "words": [
+        "STOLE."
+      ],
+      "text": "STOLE.",
+      "highlight": [
+        "STOLE."
+      ]
+    },
+    {
+      "beat_id": "b12_kick",
+      "start": 40.132,
+      "end": 41.3,
+      "words": [
+        "UNTIL",
+        "ONE",
+        "STORMY"
+      ],
+      "text": "UNTIL ONE STORMY",
+      "highlight": [
+        "STORMY"
+      ]
+    },
+    {
+      "beat_id": "b12_kick",
+      "start": 41.3,
+      "end": 41.54,
+      "words": [
+        "NIGHT,"
+      ],
+      "text": "NIGHT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_kick",
+      "start": 41.7,
+      "end": 42.62,
+      "words": [
+        "DOOM",
+        "KICKED",
+        "OPEN"
+      ],
+      "text": "DOOM KICKED OPEN",
+      "highlight": [
+        "KICKED"
+      ]
+    },
+    {
+      "beat_id": "b12_kick",
+      "start": 42.62,
+      "end": 43.961,
+      "words": [
+        "TONY'S",
+        "CABIN",
+        "DOOR!"
+      ],
+      "text": "TONY'S CABIN DOOR!",
+      "highlight": [
+        "DOOR!"
+      ]
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 44.031,
+      "end": 44.48,
+      "words": [
+        "BEFORE",
+        "HE",
+        "COULD"
+      ],
+      "text": "BEFORE HE COULD",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 44.48,
+      "end": 44.82,
+      "words": [
+        "STRIKE,"
+      ],
+      "text": "STRIKE,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 44.96,
+      "end": 45.6,
+      "words": [
+        "A",
+        "SLEEPY",
+        "LITTLE"
+      ],
+      "text": "A SLEEPY LITTLE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 45.6,
+      "end": 46.3,
+      "words": [
+        "GIRL",
+        "HUGGED",
+        "HIS"
+      ],
+      "text": "GIRL HUGGED HIS",
+      "highlight": [
+        "HUGGED"
+      ]
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 46.3,
+      "end": 46.52,
+      "words": [
+        "ARMOR,"
+      ],
+      "text": "ARMOR,",
+      "highlight": [
+        "ARMOR,"
+      ]
+    },
+    {
+      "beat_id": "b13_daddy",
+      "start": 46.64,
+      "end": 47.582,
+      "words": [
+        "WHISPERING,",
+        "'DADDY?'"
+      ],
+      "text": "WHISPERING, 'DADDY?'",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 47.96,
+      "end": 48.8,
+      "words": [
+        "DOOM",
+        "FROZE,"
+      ],
+      "text": "DOOM FROZE,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 48.8,
+      "end": 49.58,
+      "words": [
+        "PLACED",
+        "HIS",
+        "SON'S"
+      ],
+      "text": "PLACED HIS SON'S",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 49.58,
+      "end": 50.18,
+      "words": [
+        "WOODEN",
+        "MASK",
+        "IN"
+      ],
+      "text": "WOODEN MASK IN",
+      "highlight": [
+        "WOODEN"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 50.18,
+      "end": 50.56,
+      "words": [
+        "HER",
+        "HANDS,"
+      ],
+      "text": "HER HANDS,",
+      "highlight": [
+        "HANDS,"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 50.56,
+      "end": 51.52,
+      "words": [
+        "AND",
+        "VANISHED",
+        "INTO"
+      ],
+      "text": "AND VANISHED INTO",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 51.52,
+      "end": 52.06,
+      "words": [
+        "RAIN."
+      ],
+      "text": "RAIN.",
+      "highlight": [
+        "RAIN."
+      ]
+    }
+  ]
+}

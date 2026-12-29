@@ -1,0 +1,1999 @@
+{
+  "speaker": "aiden",
+  "master_wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/voiceover_master.wav",
+  "duration": 51.428,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "index": 0,
+      "text": "Doraemon has a time machine and gadgets that can fix anything on Earth.",
+      "emotion": "energetic playful curiosity, punchy Shorts hook",
+      "start": 0.0,
+      "speech_end": 3.526,
+      "end": 3.596,
+      "duration": 3.526,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "DORAEMON",
+        "GADGETS",
+        "ANYTHING"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/01_b01_hook.wav"
+    },
+    {
+      "id": "b02_mystery",
+      "index": 1,
+      "text": "Yet after mice chewed off his ears, he stayed earless forever.",
+      "emotion": "intrigued dramatic storytelling, sharp contrast on earless",
+      "start": 3.596,
+      "speech_end": 6.597,
+      "end": 6.677,
+      "duration": 3.001,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "MICE",
+        "EARS",
+        "EARLESS"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/02_b02_mystery.wav"
+    },
+    {
+      "id": "b03_question",
+      "index": 2,
+      "text": "Wait, why didn't a genius robot just fix his own head?",
+      "emotion": "curious urgent question, gripping hook",
+      "start": 6.677,
+      "speech_end": 9.409,
+      "end": 9.509,
+      "duration": 2.731,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "GENIUS",
+        "FIX",
+        "HEAD"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/03_b03_question.wav"
+    },
+    {
+      "id": "b04_pill",
+      "index": 3,
+      "text": "Actually, he almost did! On day one, he pulled out a Restore Pill.",
+      "emotion": "excited secret reveal, lively energetic storytelling",
+      "start": 9.509,
+      "speech_end": 13.929,
+      "end": 13.989,
+      "duration": 4.421,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "ALMOST",
+        "RESTORE",
+        "PILL"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/04_b04_pill.wav"
+    },
+    {
+      "id": "b05_glow",
+      "index": 4,
+      "text": "One swallow would bring his bright yellow ears back in a second.",
+      "emotion": "bright hopeful wonder, crisp delivery",
+      "start": 13.989,
+      "speech_end": 16.967,
+      "end": 17.037,
+      "duration": 2.978,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "YELLOW",
+        "EARS",
+        "SECOND"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/05_b05_glow.wav"
+    },
+    {
+      "id": "b06_park",
+      "index": 5,
+      "text": "Then he looked outside and saw little Nobita crying alone in the rain.",
+      "emotion": "sudden tender empathy, softening into sadness",
+      "start": 17.037,
+      "speech_end": 20.543,
+      "end": 20.613,
+      "duration": 3.506,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "NOBITA",
+        "CRYING",
+        "RAIN"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/06_b06_park.wav"
+    },
+    {
+      "id": "b07_teased",
+      "index": 6,
+      "text": "Kids laughed at his crooked glasses and waved his zero test paper.",
+      "emotion": "aching protective frustration, heartfelt sincerity",
+      "start": 20.613,
+      "speech_end": 23.954,
+      "end": 24.024,
+      "duration": 3.34,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "LAUGHED",
+        "GLASSES",
+        "ZERO"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/07_b07_teased.wav"
+    },
+    {
+      "id": "b08_whisper",
+      "index": 7,
+      "text": "Nobita wiped his tears, whispering, why am I the only broken one?",
+      "emotion": "fragile heartbreaking tenderness on the quote",
+      "start": 24.024,
+      "speech_end": 27.506,
+      "end": 27.596,
+      "duration": 3.482,
+      "pause_after": 0.09,
+      "highlight_words": [
+        "TEARS",
+        "ONLY",
+        "BROKEN"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/08_b08_whisper.wav"
+    },
+    {
+      "id": "b09_crush",
+      "index": 8,
+      "text": "Doraemon froze, stared at the glowing pill, and crushed it into dust.",
+      "emotion": "quiet decisive sacrifice, strong emotional beat on crushed it",
+      "start": 27.596,
+      "speech_end": 31.626,
+      "end": 31.716,
+      "duration": 4.03,
+      "pause_after": 0.09,
+      "highlight_words": [
+        "FROZE",
+        "CRUSHED",
+        "DUST"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/09_b09_crush.wav"
+    },
+    {
+      "id": "b10_reframe",
+      "index": 9,
+      "text": "He didn't forget to fix himself. He stayed imperfect so Nobita wasn't alone.",
+      "emotion": "powerful heartfelt realization, sincere warmth",
+      "start": 31.716,
+      "speech_end": 35.468,
+      "end": 35.628,
+      "duration": 3.752,
+      "pause_after": 0.16,
+      "highlight_words": [
+        "IMPERFECT",
+        "NOBITA",
+        "ALONE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/10_b10_reframe.wav"
+    },
+    {
+      "id": "b11_closet",
+      "index": 10,
+      "text": "Years later, Nobita cleaned the closet and found the empty pill box.",
+      "emotion": "curious quiet night-time discovery, building emotion",
+      "start": 35.628,
+      "speech_end": 39.36,
+      "end": 39.43,
+      "duration": 3.732,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "CLOSET",
+        "EMPTY",
+        "BOX"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/11_b11_closet.wav"
+    },
+    {
+      "id": "b12_realize",
+      "index": 11,
+      "text": "Reading the label on the box, tears suddenly flooded behind his glasses.",
+      "emotion": "stunned emotional wave, choked heartfelt realization",
+      "start": 39.43,
+      "speech_end": 43.006,
+      "end": 43.096,
+      "duration": 3.576,
+      "pause_after": 0.09,
+      "highlight_words": [
+        "LABEL",
+        "TEARS",
+        "GLASSES"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/12_b12_realize.wav"
+    },
+    {
+      "id": "b13_cut",
+      "index": 12,
+      "text": "That night, Nobita cut two clumsy yellow paper ears and taped them on.",
+      "emotion": "sweet tender determination, warm playful glow",
+      "start": 43.096,
+      "speech_end": 47.126,
+      "end": 47.216,
+      "duration": 4.03,
+      "pause_after": 0.09,
+      "highlight_words": [
+        "YELLOW",
+        "PAPER",
+        "TAPED"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/13_b13_cut.wav"
+    },
+    {
+      "id": "b14_payoff",
+      "index": 13,
+      "text": "He grinned at Doraemon, saying, now we match! And both burst out crying.",
+      "emotion": "overflowing joyful heartbreak, warm golden smile through tears",
+      "start": 47.216,
+      "speech_end": 51.368,
+      "end": 51.428,
+      "duration": 4.152,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "MATCH",
+        "BOTH",
+        "CRYING"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/011-why-doraemon-never-fixed-his-ears/audio/segments/14_b14_payoff.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Doraemon",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": "has",
+      "start": 0.42,
+      "end": 0.62
+    },
+    {
+      "word": "a",
+      "start": 0.62,
+      "end": 0.76
+    },
+    {
+      "word": "time",
+      "start": 0.76,
+      "end": 0.96
+    },
+    {
+      "word": "machine",
+      "start": 0.96,
+      "end": 1.3
+    },
+    {
+      "word": "and",
+      "start": 1.3,
+      "end": 1.52
+    },
+    {
+      "word": "gadgets",
+      "start": 1.52,
+      "end": 1.94
+    },
+    {
+      "word": "that",
+      "start": 1.94,
+      "end": 2.14
+    },
+    {
+      "word": "can",
+      "start": 2.14,
+      "end": 2.34
+    },
+    {
+      "word": "fix",
+      "start": 2.34,
+      "end": 2.6
+    },
+    {
+      "word": "anything",
+      "start": 2.6,
+      "end": 2.98
+    },
+    {
+      "word": "on",
+      "start": 2.98,
+      "end": 3.24
+    },
+    {
+      "word": "Earth.",
+      "start": 3.24,
+      "end": 3.46
+    },
+    {
+      "word": "Yet",
+      "start": 3.58,
+      "end": 3.7
+    },
+    {
+      "word": "after",
+      "start": 3.7,
+      "end": 3.9
+    },
+    {
+      "word": "mice",
+      "start": 3.9,
+      "end": 4.2
+    },
+    {
+      "word": "chewed",
+      "start": 4.2,
+      "end": 4.48
+    },
+    {
+      "word": "off",
+      "start": 4.48,
+      "end": 4.56
+    },
+    {
+      "word": "his",
+      "start": 4.56,
+      "end": 4.7
+    },
+    {
+      "word": "ears,",
+      "start": 4.7,
+      "end": 4.96
+    },
+    {
+      "word": "he",
+      "start": 5.12,
+      "end": 5.2
+    },
+    {
+      "word": "stayed",
+      "start": 5.2,
+      "end": 5.58
+    },
+    {
+      "word": "earless",
+      "start": 5.58,
+      "end": 6.08
+    },
+    {
+      "word": "forever.",
+      "start": 6.08,
+      "end": 6.4
+    },
+    {
+      "word": "Wait,",
+      "start": 6.64,
+      "end": 6.84
+    },
+    {
+      "word": "why",
+      "start": 6.96,
+      "end": 7.1
+    },
+    {
+      "word": "didn't",
+      "start": 7.1,
+      "end": 7.32
+    },
+    {
+      "word": "a",
+      "start": 7.32,
+      "end": 7.46
+    },
+    {
+      "word": "genius",
+      "start": 7.46,
+      "end": 7.78
+    },
+    {
+      "word": "robot",
+      "start": 7.78,
+      "end": 8.2
+    },
+    {
+      "word": "just",
+      "start": 8.2,
+      "end": 8.46
+    },
+    {
+      "word": "fix",
+      "start": 8.46,
+      "end": 8.76
+    },
+    {
+      "word": "his",
+      "start": 8.76,
+      "end": 8.9
+    },
+    {
+      "word": "own",
+      "start": 8.9,
+      "end": 9.04
+    },
+    {
+      "word": "head?",
+      "start": 9.04,
+      "end": 9.28
+    },
+    {
+      "word": "Actually,",
+      "start": 9.44,
+      "end": 9.88
+    },
+    {
+      "word": "he",
+      "start": 10.1,
+      "end": 10.3
+    },
+    {
+      "word": "almost",
+      "start": 10.3,
+      "end": 10.72
+    },
+    {
+      "word": "did.",
+      "start": 10.72,
+      "end": 11.06
+    },
+    {
+      "word": "On",
+      "start": 11.32,
+      "end": 11.48
+    },
+    {
+      "word": "day",
+      "start": 11.48,
+      "end": 11.64
+    },
+    {
+      "word": "one,",
+      "start": 11.64,
+      "end": 11.92
+    },
+    {
+      "word": "he",
+      "start": 12.12,
+      "end": 12.2
+    },
+    {
+      "word": "pulled",
+      "start": 12.2,
+      "end": 12.48
+    },
+    {
+      "word": "out",
+      "start": 12.48,
+      "end": 12.66
+    },
+    {
+      "word": "a",
+      "start": 12.66,
+      "end": 12.86
+    },
+    {
+      "word": "restore",
+      "start": 12.86,
+      "end": 13.4
+    },
+    {
+      "word": "pill.",
+      "start": 13.4,
+      "end": 13.78
+    },
+    {
+      "word": "One",
+      "start": 13.96,
+      "end": 14.16
+    },
+    {
+      "word": "swallow",
+      "start": 14.16,
+      "end": 14.5
+    },
+    {
+      "word": "would",
+      "start": 14.5,
+      "end": 14.74
+    },
+    {
+      "word": "bring",
+      "start": 14.74,
+      "end": 14.94
+    },
+    {
+      "word": "his",
+      "start": 14.94,
+      "end": 15.16
+    },
+    {
+      "word": "bright",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "yellow",
+      "start": 15.44,
+      "end": 15.74
+    },
+    {
+      "word": "ears",
+      "start": 15.74,
+      "end": 16.1
+    },
+    {
+      "word": "back",
+      "start": 16.1,
+      "end": 16.3
+    },
+    {
+      "word": "in",
+      "start": 16.3,
+      "end": 16.48
+    },
+    {
+      "word": "a",
+      "start": 16.48,
+      "end": 16.6
+    },
+    {
+      "word": "second.",
+      "start": 16.6,
+      "end": 16.86
+    },
+    {
+      "word": "Then",
+      "start": 17.06,
+      "end": 17.16
+    },
+    {
+      "word": "he",
+      "start": 17.16,
+      "end": 17.26
+    },
+    {
+      "word": "looked",
+      "start": 17.26,
+      "end": 17.48
+    },
+    {
+      "word": "outside",
+      "start": 17.48,
+      "end": 17.9
+    },
+    {
+      "word": "and",
+      "start": 17.9,
+      "end": 18.14
+    },
+    {
+      "word": "saw",
+      "start": 18.14,
+      "end": 18.46
+    },
+    {
+      "word": "little",
+      "start": 18.46,
+      "end": 18.8
+    },
+    {
+      "word": "Nobita",
+      "start": 18.8,
+      "end": 19.22
+    },
+    {
+      "word": "crying",
+      "start": 19.22,
+      "end": 19.6
+    },
+    {
+      "word": "alone",
+      "start": 19.6,
+      "end": 19.88
+    },
+    {
+      "word": "in",
+      "start": 19.88,
+      "end": 20.08
+    },
+    {
+      "word": "the",
+      "start": 20.08,
+      "end": 20.14
+    },
+    {
+      "word": "rain.",
+      "start": 20.14,
+      "end": 20.4
+    },
+    {
+      "word": "Kids",
+      "start": 20.64,
+      "end": 20.84
+    },
+    {
+      "word": "laughed",
+      "start": 20.84,
+      "end": 21.14
+    },
+    {
+      "word": "at",
+      "start": 21.14,
+      "end": 21.32
+    },
+    {
+      "word": "his",
+      "start": 21.32,
+      "end": 21.46
+    },
+    {
+      "word": "crooked",
+      "start": 21.46,
+      "end": 21.72
+    },
+    {
+      "word": "glasses",
+      "start": 21.72,
+      "end": 22.16
+    },
+    {
+      "word": "and",
+      "start": 22.16,
+      "end": 22.42
+    },
+    {
+      "word": "waved",
+      "start": 22.42,
+      "end": 22.76
+    },
+    {
+      "word": "his",
+      "start": 22.76,
+      "end": 22.96
+    },
+    {
+      "word": "zero",
+      "start": 22.96,
+      "end": 23.22
+    },
+    {
+      "word": "test",
+      "start": 23.22,
+      "end": 23.56
+    },
+    {
+      "word": "paper.",
+      "start": 23.56,
+      "end": 23.86
+    },
+    {
+      "word": "Nobita",
+      "start": 24.04,
+      "end": 24.48
+    },
+    {
+      "word": "wiped",
+      "start": 24.48,
+      "end": 24.78
+    },
+    {
+      "word": "his",
+      "start": 24.78,
+      "end": 24.98
+    },
+    {
+      "word": "tears,",
+      "start": 24.98,
+      "end": 25.32
+    },
+    {
+      "word": "whispering,",
+      "start": 25.48,
+      "end": 25.76
+    },
+    {
+      "word": "Why",
+      "start": 25.94,
+      "end": 26.18
+    },
+    {
+      "word": "am",
+      "start": 26.18,
+      "end": 26.38
+    },
+    {
+      "word": "I",
+      "start": 26.38,
+      "end": 26.48
+    },
+    {
+      "word": "the",
+      "start": 26.48,
+      "end": 26.6
+    },
+    {
+      "word": "only",
+      "start": 26.6,
+      "end": 26.8
+    },
+    {
+      "word": "broken",
+      "start": 26.8,
+      "end": 27.1
+    },
+    {
+      "word": "one?",
+      "start": 27.1,
+      "end": 27.38
+    },
+    {
+      "word": "Doraemon",
+      "start": 27.38,
+      "end": 28.02
+    },
+    {
+      "word": "froze,",
+      "start": 28.02,
+      "end": 28.44
+    },
+    {
+      "word": "stared",
+      "start": 28.76,
+      "end": 29.06
+    },
+    {
+      "word": "at",
+      "start": 29.06,
+      "end": 29.22
+    },
+    {
+      "word": "the",
+      "start": 29.22,
+      "end": 29.3
+    },
+    {
+      "word": "glowing",
+      "start": 29.3,
+      "end": 29.58
+    },
+    {
+      "word": "pill,",
+      "start": 29.58,
+      "end": 29.9
+    },
+    {
+      "word": "and",
+      "start": 30.08,
+      "end": 30.18
+    },
+    {
+      "word": "crushed",
+      "start": 30.18,
+      "end": 30.7
+    },
+    {
+      "word": "it",
+      "start": 30.7,
+      "end": 30.9
+    },
+    {
+      "word": "into",
+      "start": 30.9,
+      "end": 31.12
+    },
+    {
+      "word": "dust.",
+      "start": 31.12,
+      "end": 31.48
+    },
+    {
+      "word": "He",
+      "start": 31.68,
+      "end": 31.8
+    },
+    {
+      "word": "didn't",
+      "start": 31.8,
+      "end": 32.02
+    },
+    {
+      "word": "forget",
+      "start": 32.02,
+      "end": 32.24
+    },
+    {
+      "word": "to",
+      "start": 32.24,
+      "end": 32.44
+    },
+    {
+      "word": "fix",
+      "start": 32.44,
+      "end": 32.64
+    },
+    {
+      "word": "himself.",
+      "start": 32.64,
+      "end": 33.0
+    },
+    {
+      "word": "He",
+      "start": 33.12,
+      "end": 33.2
+    },
+    {
+      "word": "stayed",
+      "start": 33.2,
+      "end": 33.44
+    },
+    {
+      "word": "imperfect",
+      "start": 33.44,
+      "end": 33.9
+    },
+    {
+      "word": "so",
+      "start": 33.9,
+      "end": 34.2
+    },
+    {
+      "word": "Nobita",
+      "start": 34.2,
+      "end": 34.64
+    },
+    {
+      "word": "wasn't",
+      "start": 34.64,
+      "end": 35.0
+    },
+    {
+      "word": "alone.",
+      "start": 35.0,
+      "end": 35.26
+    },
+    {
+      "word": "Years",
+      "start": 35.64,
+      "end": 35.96
+    },
+    {
+      "word": "later,",
+      "start": 35.96,
+      "end": 36.3
+    },
+    {
+      "word": "Nobita",
+      "start": 36.5,
+      "end": 36.86
+    },
+    {
+      "word": "cleaned",
+      "start": 36.86,
+      "end": 37.2
+    },
+    {
+      "word": "the",
+      "start": 37.2,
+      "end": 37.32
+    },
+    {
+      "word": "closet",
+      "start": 37.32,
+      "end": 37.64
+    },
+    {
+      "word": "and",
+      "start": 37.64,
+      "end": 37.86
+    },
+    {
+      "word": "found",
+      "start": 37.86,
+      "end": 38.16
+    },
+    {
+      "word": "the",
+      "start": 38.16,
+      "end": 38.36
+    },
+    {
+      "word": "empty",
+      "start": 38.36,
+      "end": 38.64
+    },
+    {
+      "word": "pillbox.",
+      "start": 38.64,
+      "end": 39.22
+    },
+    {
+      "word": "Reading",
+      "start": 39.4,
+      "end": 39.66
+    },
+    {
+      "word": "the",
+      "start": 39.66,
+      "end": 39.84
+    },
+    {
+      "word": "label",
+      "start": 39.84,
+      "end": 40.08
+    },
+    {
+      "word": "on",
+      "start": 40.08,
+      "end": 40.24
+    },
+    {
+      "word": "the",
+      "start": 40.24,
+      "end": 40.32
+    },
+    {
+      "word": "box,",
+      "start": 40.32,
+      "end": 40.62
+    },
+    {
+      "word": "tears",
+      "start": 40.76,
+      "end": 41.08
+    },
+    {
+      "word": "suddenly",
+      "start": 41.08,
+      "end": 41.64
+    },
+    {
+      "word": "flooded",
+      "start": 41.64,
+      "end": 42.02
+    },
+    {
+      "word": "behind",
+      "start": 42.02,
+      "end": 42.24
+    },
+    {
+      "word": "his",
+      "start": 42.24,
+      "end": 42.46
+    },
+    {
+      "word": "glasses.",
+      "start": 42.46,
+      "end": 42.8
+    },
+    {
+      "word": "That",
+      "start": 43.08,
+      "end": 43.28
+    },
+    {
+      "word": "night,",
+      "start": 43.28,
+      "end": 43.54
+    },
+    {
+      "word": "Nobita",
+      "start": 43.7,
+      "end": 44.08
+    },
+    {
+      "word": "cut",
+      "start": 44.08,
+      "end": 44.36
+    },
+    {
+      "word": "two",
+      "start": 44.36,
+      "end": 44.6
+    },
+    {
+      "word": "clumsy",
+      "start": 44.6,
+      "end": 45.1
+    },
+    {
+      "word": "yellow",
+      "start": 45.1,
+      "end": 45.38
+    },
+    {
+      "word": "paper",
+      "start": 45.38,
+      "end": 45.7
+    },
+    {
+      "word": "ears",
+      "start": 45.7,
+      "end": 46.08
+    },
+    {
+      "word": "and",
+      "start": 46.08,
+      "end": 46.28
+    },
+    {
+      "word": "taped",
+      "start": 46.28,
+      "end": 46.52
+    },
+    {
+      "word": "them",
+      "start": 46.52,
+      "end": 46.7
+    },
+    {
+      "word": "on.",
+      "start": 46.7,
+      "end": 46.98
+    },
+    {
+      "word": "He",
+      "start": 47.1,
+      "end": 47.32
+    },
+    {
+      "word": "grinned",
+      "start": 47.32,
+      "end": 47.68
+    },
+    {
+      "word": "at",
+      "start": 47.68,
+      "end": 47.84
+    },
+    {
+      "word": "Doraemon,",
+      "start": 47.84,
+      "end": 48.34
+    },
+    {
+      "word": "saying,",
+      "start": 48.54,
+      "end": 48.8
+    },
+    {
+      "word": "Now",
+      "start": 48.96,
+      "end": 49.12
+    },
+    {
+      "word": "we",
+      "start": 49.12,
+      "end": 49.3
+    },
+    {
+      "word": "match!",
+      "start": 49.3,
+      "end": 49.64
+    },
+    {
+      "word": "And",
+      "start": 49.7,
+      "end": 49.86
+    },
+    {
+      "word": "both",
+      "start": 49.86,
+      "end": 50.1
+    },
+    {
+      "word": "burst",
+      "start": 50.1,
+      "end": 50.5
+    },
+    {
+      "word": "out",
+      "start": 50.5,
+      "end": 50.7
+    },
+    {
+      "word": "crying.",
+      "start": 50.7,
+      "end": 51.1
+    }
+  ],
+  "captions": [
+    {
+      "beat_id": "b01_hook",
+      "start": 0.0,
+      "end": 0.62,
+      "words": [
+        "DORAEMON",
+        "HAS",
+        "A"
+      ],
+      "text": "DORAEMON HAS A",
+      "highlight": [
+        "DORAEMON"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 0.76,
+      "end": 1.52,
+      "words": [
+        "TIME",
+        "MACHINE",
+        "AND"
+      ],
+      "text": "TIME MACHINE AND",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 1.52,
+      "end": 2.34,
+      "words": [
+        "GADGETS",
+        "THAT",
+        "CAN"
+      ],
+      "text": "GADGETS THAT CAN",
+      "highlight": [
+        "GADGETS"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.34,
+      "end": 3.46,
+      "words": [
+        "FIX",
+        "ANYTHING",
+        "ON"
+      ],
+      "text": "FIX ANYTHING ON",
+      "highlight": [
+        "ANYTHING"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 3.58,
+      "end": 3.7,
+      "words": [
+        "EARTH."
+      ],
+      "text": "EARTH.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_mystery",
+      "start": 3.596,
+      "end": 4.2,
+      "words": [
+        "YET",
+        "AFTER",
+        "MICE"
+      ],
+      "text": "YET AFTER MICE",
+      "highlight": [
+        "MICE"
+      ]
+    },
+    {
+      "beat_id": "b02_mystery",
+      "start": 4.2,
+      "end": 4.7,
+      "words": [
+        "CHEWED",
+        "OFF",
+        "HIS"
+      ],
+      "text": "CHEWED OFF HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_mystery",
+      "start": 4.7,
+      "end": 4.96,
+      "words": [
+        "EARS,"
+      ],
+      "text": "EARS,",
+      "highlight": [
+        "EARS,"
+      ]
+    },
+    {
+      "beat_id": "b02_mystery",
+      "start": 5.12,
+      "end": 6.08,
+      "words": [
+        "HE",
+        "STAYED",
+        "EARLESS"
+      ],
+      "text": "HE STAYED EARLESS",
+      "highlight": [
+        "EARLESS"
+      ]
+    },
+    {
+      "beat_id": "b02_mystery",
+      "start": 6.08,
+      "end": 6.597,
+      "words": [
+        "FOREVER."
+      ],
+      "text": "FOREVER.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 6.677,
+      "end": 6.84,
+      "words": [
+        "WAIT,"
+      ],
+      "text": "WAIT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 6.96,
+      "end": 7.46,
+      "words": [
+        "WHY",
+        "DIDN'T",
+        "A"
+      ],
+      "text": "WHY DIDN'T A",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 7.46,
+      "end": 8.46,
+      "words": [
+        "GENIUS",
+        "ROBOT",
+        "JUST"
+      ],
+      "text": "GENIUS ROBOT JUST",
+      "highlight": [
+        "GENIUS"
+      ]
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 8.46,
+      "end": 9.04,
+      "words": [
+        "FIX",
+        "HIS",
+        "OWN"
+      ],
+      "text": "FIX HIS OWN",
+      "highlight": [
+        "FIX"
+      ]
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 9.04,
+      "end": 9.409,
+      "words": [
+        "HEAD?"
+      ],
+      "text": "HEAD?",
+      "highlight": [
+        "HEAD?"
+      ]
+    },
+    {
+      "beat_id": "b04_pill",
+      "start": 9.509,
+      "end": 9.88,
+      "words": [
+        "ACTUALLY,"
+      ],
+      "text": "ACTUALLY,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_pill",
+      "start": 10.1,
+      "end": 11.06,
+      "words": [
+        "HE",
+        "ALMOST",
+        "DID!"
+      ],
+      "text": "HE ALMOST DID!",
+      "highlight": [
+        "ALMOST"
+      ]
+    },
+    {
+      "beat_id": "b04_pill",
+      "start": 11.32,
+      "end": 11.92,
+      "words": [
+        "ON",
+        "DAY",
+        "ONE,"
+      ],
+      "text": "ON DAY ONE,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_pill",
+      "start": 12.12,
+      "end": 12.66,
+      "words": [
+        "HE",
+        "PULLED",
+        "OUT"
+      ],
+      "text": "HE PULLED OUT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_pill",
+      "start": 12.66,
+      "end": 13.929,
+      "words": [
+        "A",
+        "RESTORE",
+        "PILL."
+      ],
+      "text": "A RESTORE PILL.",
+      "highlight": [
+        "RESTORE",
+        "PILL."
+      ]
+    },
+    {
+      "beat_id": "b05_glow",
+      "start": 13.989,
+      "end": 14.74,
+      "words": [
+        "ONE",
+        "SWALLOW",
+        "WOULD"
+      ],
+      "text": "ONE SWALLOW WOULD",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_glow",
+      "start": 14.74,
+      "end": 15.44,
+      "words": [
+        "BRING",
+        "HIS",
+        "BRIGHT"
+      ],
+      "text": "BRING HIS BRIGHT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_glow",
+      "start": 15.44,
+      "end": 16.3,
+      "words": [
+        "YELLOW",
+        "EARS",
+        "BACK"
+      ],
+      "text": "YELLOW EARS BACK",
+      "highlight": [
+        "YELLOW",
+        "EARS"
+      ]
+    },
+    {
+      "beat_id": "b05_glow",
+      "start": 16.3,
+      "end": 16.967,
+      "words": [
+        "IN",
+        "A",
+        "SECOND."
+      ],
+      "text": "IN A SECOND.",
+      "highlight": [
+        "SECOND."
+      ]
+    },
+    {
+      "beat_id": "b06_park",
+      "start": 17.06,
+      "end": 17.48,
+      "words": [
+        "THEN",
+        "HE",
+        "LOOKED"
+      ],
+      "text": "THEN HE LOOKED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_park",
+      "start": 17.48,
+      "end": 18.46,
+      "words": [
+        "OUTSIDE",
+        "AND",
+        "SAW"
+      ],
+      "text": "OUTSIDE AND SAW",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_park",
+      "start": 18.46,
+      "end": 19.6,
+      "words": [
+        "LITTLE",
+        "NOBITA",
+        "CRYING"
+      ],
+      "text": "LITTLE NOBITA CRYING",
+      "highlight": [
+        "NOBITA",
+        "CRYING"
+      ]
+    },
+    {
+      "beat_id": "b06_park",
+      "start": 19.6,
+      "end": 20.16,
+      "words": [
+        "ALONE",
+        "IN",
+        "THE"
+      ],
+      "text": "ALONE IN THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_park",
+      "start": 20.16,
+      "end": 20.543,
+      "words": [
+        "RAIN."
+      ],
+      "text": "RAIN.",
+      "highlight": [
+        "RAIN."
+      ]
+    },
+    {
+      "beat_id": "b07_teased",
+      "start": 20.64,
+      "end": 21.32,
+      "words": [
+        "KIDS",
+        "LAUGHED",
+        "AT"
+      ],
+      "text": "KIDS LAUGHED AT",
+      "highlight": [
+        "LAUGHED"
+      ]
+    },
+    {
+      "beat_id": "b07_teased",
+      "start": 21.32,
+      "end": 22.16,
+      "words": [
+        "HIS",
+        "CROOKED",
+        "GLASSES"
+      ],
+      "text": "HIS CROOKED GLASSES",
+      "highlight": [
+        "GLASSES"
+      ]
+    },
+    {
+      "beat_id": "b07_teased",
+      "start": 22.16,
+      "end": 22.96,
+      "words": [
+        "AND",
+        "WAVED",
+        "HIS"
+      ],
+      "text": "AND WAVED HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_teased",
+      "start": 22.96,
+      "end": 23.954,
+      "words": [
+        "ZERO",
+        "TEST",
+        "PAPER."
+      ],
+      "text": "ZERO TEST PAPER.",
+      "highlight": [
+        "ZERO"
+      ]
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 24.04,
+      "end": 24.98,
+      "words": [
+        "NOBITA",
+        "WIPED",
+        "HIS"
+      ],
+      "text": "NOBITA WIPED HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 24.98,
+      "end": 25.32,
+      "words": [
+        "TEARS,"
+      ],
+      "text": "TEARS,",
+      "highlight": [
+        "TEARS,"
+      ]
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 25.48,
+      "end": 25.76,
+      "words": [
+        "WHISPERING,"
+      ],
+      "text": "WHISPERING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 25.94,
+      "end": 26.48,
+      "words": [
+        "WHY",
+        "AM",
+        "I"
+      ],
+      "text": "WHY AM I",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 26.48,
+      "end": 27.1,
+      "words": [
+        "THE",
+        "ONLY",
+        "BROKEN"
+      ],
+      "text": "THE ONLY BROKEN",
+      "highlight": [
+        "ONLY",
+        "BROKEN"
+      ]
+    },
+    {
+      "beat_id": "b08_whisper",
+      "start": 27.1,
+      "end": 27.506,
+      "words": [
+        "ONE?"
+      ],
+      "text": "ONE?",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_crush",
+      "start": 28.02,
+      "end": 29.06,
+      "words": [
+        "DORAEMON",
+        "FROZE,"
+      ],
+      "text": "DORAEMON FROZE,",
+      "highlight": [
+        "FROZE,"
+      ]
+    },
+    {
+      "beat_id": "b09_crush",
+      "start": 29.06,
+      "end": 29.58,
+      "words": [
+        "STARED",
+        "AT",
+        "THE"
+      ],
+      "text": "STARED AT THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_crush",
+      "start": 29.58,
+      "end": 30.18,
+      "words": [
+        "GLOWING",
+        "PILL,"
+      ],
+      "text": "GLOWING PILL,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_crush",
+      "start": 30.18,
+      "end": 31.12,
+      "words": [
+        "AND",
+        "CRUSHED",
+        "IT"
+      ],
+      "text": "AND CRUSHED IT",
+      "highlight": [
+        "CRUSHED"
+      ]
+    },
+    {
+      "beat_id": "b09_crush",
+      "start": 31.12,
+      "end": 31.8,
+      "words": [
+        "INTO",
+        "DUST."
+      ],
+      "text": "INTO DUST.",
+      "highlight": [
+        "DUST."
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 31.716,
+      "end": 32.24,
+      "words": [
+        "HE",
+        "DIDN'T",
+        "FORGET"
+      ],
+      "text": "HE DIDN'T FORGET",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 32.24,
+      "end": 33.0,
+      "words": [
+        "TO",
+        "FIX",
+        "HIMSELF."
+      ],
+      "text": "TO FIX HIMSELF.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 33.12,
+      "end": 33.9,
+      "words": [
+        "HE",
+        "STAYED",
+        "IMPERFECT"
+      ],
+      "text": "HE STAYED IMPERFECT",
+      "highlight": [
+        "IMPERFECT"
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 33.9,
+      "end": 35.0,
+      "words": [
+        "SO",
+        "NOBITA",
+        "WASN'T"
+      ],
+      "text": "SO NOBITA WASN'T",
+      "highlight": [
+        "NOBITA"
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 35.0,
+      "end": 35.468,
+      "words": [
+        "ALONE."
+      ],
+      "text": "ALONE.",
+      "highlight": [
+        "ALONE."
+      ]
+    },
+    {
+      "beat_id": "b11_closet",
+      "start": 35.64,
+      "end": 36.3,
+      "words": [
+        "YEARS",
+        "LATER,"
+      ],
+      "text": "YEARS LATER,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b11_closet",
+      "start": 36.5,
+      "end": 37.32,
+      "words": [
+        "NOBITA",
+        "CLEANED",
+        "THE"
+      ],
+      "text": "NOBITA CLEANED THE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b11_closet",
+      "start": 37.32,
+      "end": 37.86,
+      "words": [
+        "CLOSET",
+        "AND",
+        "FOUND"
+      ],
+      "text": "CLOSET AND FOUND",
+      "highlight": [
+        "CLOSET"
+      ]
+    },
+    {
+      "beat_id": "b11_closet",
+      "start": 37.86,
+      "end": 38.64,
+      "words": [
+        "THE",
+        "EMPTY",
+        "PILL"
+      ],
+      "text": "THE EMPTY PILL",
+      "highlight": [
+        "EMPTY"
+      ]
+    },
+    {
+      "beat_id": "b11_closet",
+      "start": 38.64,
+      "end": 39.36,
+      "words": [
+        "BOX."
+      ],
+      "text": "BOX.",
+      "highlight": [
+        "BOX."
+      ]
+    },
+    {
+      "beat_id": "b12_realize",
+      "start": 39.43,
+      "end": 40.08,
+      "words": [
+        "READING",
+        "THE",
+        "LABEL"
+      ],
+      "text": "READING THE LABEL",
+      "highlight": [
+        "LABEL"
+      ]
+    },
+    {
+      "beat_id": "b12_realize",
+      "start": 40.08,
+      "end": 40.62,
+      "words": [
+        "ON",
+        "THE",
+        "BOX,"
+      ],
+      "text": "ON THE BOX,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_realize",
+      "start": 40.76,
+      "end": 41.64,
+      "words": [
+        "TEARS",
+        "SUDDENLY"
+      ],
+      "text": "TEARS SUDDENLY",
+      "highlight": [
+        "TEARS"
+      ]
+    },
+    {
+      "beat_id": "b12_realize",
+      "start": 41.64,
+      "end": 42.46,
+      "words": [
+        "FLOODED",
+        "BEHIND",
+        "HIS"
+      ],
+      "text": "FLOODED BEHIND HIS",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_realize",
+      "start": 42.46,
+      "end": 43.006,
+      "words": [
+        "GLASSES."
+      ],
+      "text": "GLASSES.",
+      "highlight": [
+        "GLASSES."
+      ]
+    },
+    {
+      "beat_id": "b13_cut",
+      "start": 43.096,
+      "end": 43.54,
+      "words": [
+        "THAT",
+        "NIGHT,"
+      ],
+      "text": "THAT NIGHT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_cut",
+      "start": 43.7,
+      "end": 44.6,
+      "words": [
+        "NOBITA",
+        "CUT",
+        "TWO"
+      ],
+      "text": "NOBITA CUT TWO",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_cut",
+      "start": 44.6,
+      "end": 45.7,
+      "words": [
+        "CLUMSY",
+        "YELLOW",
+        "PAPER"
+      ],
+      "text": "CLUMSY YELLOW PAPER",
+      "highlight": [
+        "YELLOW",
+        "PAPER"
+      ]
+    },
+    {
+      "beat_id": "b13_cut",
+      "start": 45.7,
+      "end": 46.52,
+      "words": [
+        "EARS",
+        "AND",
+        "TAPED"
+      ],
+      "text": "EARS AND TAPED",
+      "highlight": [
+        "TAPED"
+      ]
+    },
+    {
+      "beat_id": "b13_cut",
+      "start": 46.52,
+      "end": 47.126,
+      "words": [
+        "THEM",
+        "ON."
+      ],
+      "text": "THEM ON.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 47.216,
+      "end": 47.84,
+      "words": [
+        "HE",
+        "GRINNED",
+        "AT"
+      ],
+      "text": "HE GRINNED AT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 47.84,
+      "end": 48.34,
+      "words": [
+        "DORAEMON,"
+      ],
+      "text": "DORAEMON,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 48.54,
+      "end": 48.8,
+      "words": [
+        "SAYING,"
+      ],
+      "text": "SAYING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 48.96,
+      "end": 49.64,
+      "words": [
+        "NOW",
+        "WE",
+        "MATCH!"
+      ],
+      "text": "NOW WE MATCH!",
+      "highlight": [
+        "MATCH!"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 49.7,
+      "end": 50.5,
+      "words": [
+        "AND",
+        "BOTH",
+        "BURST"
+      ],
+      "text": "AND BOTH BURST",
+      "highlight": [
+        "BOTH"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 50.5,
+      "end": 51.368,
+      "words": [
+        "OUT",
+        "CRYING."
+      ],
+      "text": "OUT CRYING.",
+      "highlight": [
+        "CRYING."
+      ]
+    }
+  ]
+}

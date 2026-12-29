@@ -1,0 +1,1975 @@
+{
+  "speaker": "aiden",
+  "master_wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/voiceover_master.wav",
+  "duration": 53.83,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "index": 0,
+      "text": "Everyone laughed when Ash's Pikachu slapped his Pokeball away on day one.",
+      "emotion": "energetic playful curiosity, brisk viral Shorts hook",
+      "start": 0.0,
+      "speech_end": 3.872,
+      "end": 3.942,
+      "duration": 3.872,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "PIKACHU",
+        "SLAPPED",
+        "POKEBALL"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/01_b01_hook.wav"
+    },
+    {
+      "id": "b02_stubborn",
+      "index": 1,
+      "text": "Even in brutal storms, Pikachu flat-out refused to ever step inside.",
+      "emotion": "urgent intrigued storytelling, punchy emphasis on refused",
+      "start": 3.942,
+      "speech_end": 8.262,
+      "end": 8.342,
+      "duration": 4.32,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "STORMS",
+        "REFUSED",
+        "INSIDE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/02_b02_stubborn.wav"
+    },
+    {
+      "id": "b03_question",
+      "index": 2,
+      "text": "Wait, why would a tiny Pokemon fear his own home?",
+      "emotion": "sharp curious question, engaging mystery",
+      "start": 8.342,
+      "speech_end": 10.799,
+      "end": 10.899,
+      "duration": 2.457,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "FEAR",
+        "OWN",
+        "HOME"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/03_b03_question.wav"
+    },
+    {
+      "id": "b04_flashback",
+      "index": 3,
+      "text": "Before Ash, baby Pikachu lived with a sick boy in a quiet room.",
+      "emotion": "warm gentle nostalgia, soft tender storytelling",
+      "start": 10.899,
+      "speech_end": 14.168,
+      "end": 14.228,
+      "duration": 3.269,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "BABY",
+        "SICK",
+        "BOY"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/04_b04_flashback.wav"
+    },
+    {
+      "id": "b05_taped_ball",
+      "index": 4,
+      "text": "The boy patched a cracked Pokeball with tape, smiling softly every day.",
+      "emotion": "fond heartfelt warmth, sweet memory",
+      "start": 14.228,
+      "speech_end": 18.15,
+      "end": 18.22,
+      "duration": 3.922,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "CRACKED",
+        "TAPE",
+        "SMILING"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/05_b05_taped_ball.wav"
+    },
+    {
+      "id": "b06_promise",
+      "index": 5,
+      "text": "One rainy night, the boy whispered, stay inside buddy, see you tomorrow.",
+      "emotion": "tender fragile warmth, gentle loving whisper on stay inside",
+      "start": 18.22,
+      "speech_end": 21.604,
+      "end": 21.674,
+      "duration": 3.384,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "RAINY",
+        "INSIDE",
+        "TOMORROW"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/06_b06_promise.wav"
+    },
+    {
+      "id": "b07_clicked",
+      "index": 6,
+      "text": "Pikachu hopped inside happily, and the little red button clicked shut.",
+      "emotion": "innocent hopeful trust turning suddenly poignant on clicked shut",
+      "start": 21.674,
+      "speech_end": 24.862,
+      "end": 24.942,
+      "duration": 3.188,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "HOPPED",
+        "BUTTON",
+        "SHUT"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/07_b07_clicked.wav"
+    },
+    {
+      "id": "b08_waiting",
+      "index": 7,
+      "text": "Tomorrow became weeks in darkness, until the silent ball rolled under the bed.",
+      "emotion": "sudden aching heartbreak, tight gripping emotion",
+      "start": 24.942,
+      "speech_end": 29.032,
+      "end": 29.112,
+      "duration": 4.09,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "WEEKS",
+        "DARKNESS",
+        "SILENT"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/08_b08_waiting.wav"
+    },
+    {
+      "id": "b09_alone",
+      "index": 8,
+      "text": "When Professor Oak opened it years later, the hospital room stood empty.",
+      "emotion": "gut-punch quiet grief, sincere heartbreak",
+      "start": 29.112,
+      "speech_end": 32.622,
+      "end": 32.722,
+      "duration": 3.51,
+      "pause_after": 0.1,
+      "highlight_words": [
+        "YEARS",
+        "HOSPITAL",
+        "EMPTY"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/09_b09_alone.wav"
+    },
+    {
+      "id": "b10_reframe",
+      "index": 9,
+      "text": "To Pikachu, a closed Pokeball wasn't safety. It meant losing someone forever.",
+      "emotion": "deep resonant realization, clear emotional punch",
+      "start": 32.722,
+      "speech_end": 36.863,
+      "end": 37.023,
+      "duration": 4.14,
+      "pause_after": 0.16,
+      "highlight_words": [
+        "CLOSED",
+        "LOSING",
+        "FOREVER"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/10_b10_reframe.wav"
+    },
+    {
+      "id": "b11_storm",
+      "index": 10,
+      "text": "Then one freezing storm trapped an injured Ash down in the mud.",
+      "emotion": "sudden tense action urgency, dramatic momentum",
+      "start": 37.023,
+      "speech_end": 40.581,
+      "end": 40.651,
+      "duration": 3.559,
+      "pause_after": 0.07,
+      "highlight_words": [
+        "FREEZING",
+        "INJURED",
+        "MUD"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/11_b11_storm.wav"
+    },
+    {
+      "id": "b12_beg",
+      "index": 11,
+      "text": "Shivering, Ash held out the Pokeball, begging, get inside Pikachu, stay safe!",
+      "emotion": "desperate protective pleading, high emotional tension",
+      "start": 40.651,
+      "speech_end": 45.499,
+      "end": 45.579,
+      "duration": 4.848,
+      "pause_after": 0.08,
+      "highlight_words": [
+        "HELD",
+        "BEGGING",
+        "SAFE"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/12_b12_beg.wav"
+    },
+    {
+      "id": "b13_push",
+      "index": 12,
+      "text": "Pikachu stared at the red button, then gently pushed it shut in Ash's palm.",
+      "emotion": "melting tender resolve, heartfelt warmth",
+      "start": 45.579,
+      "speech_end": 49.656,
+      "end": 49.776,
+      "duration": 4.077,
+      "pause_after": 0.12,
+      "highlight_words": [
+        "PUSHED",
+        "SHUT",
+        "PALM"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/13_b13_push.wav"
+    },
+    {
+      "id": "b14_payoff",
+      "index": 13,
+      "text": "He climbed onto Ash's shoulder, glowing bright gold through the storm, never leaving.",
+      "emotion": "uplifting heartwarming triumph, tearful proud warmth",
+      "start": 49.776,
+      "speech_end": 53.77,
+      "end": 53.83,
+      "duration": 3.994,
+      "pause_after": 0.06,
+      "highlight_words": [
+        "SHOULDER",
+        "GOLD",
+        "LEAVING"
+      ],
+      "speaker_role": "narrator",
+      "wav": "episodes/010-why-pikachu-hated-his-pokeball/audio/segments/14_b14_payoff.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Everyone",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "laughed",
+      "start": 0.36,
+      "end": 0.72
+    },
+    {
+      "word": "when",
+      "start": 0.72,
+      "end": 0.94
+    },
+    {
+      "word": "Ash's",
+      "start": 0.94,
+      "end": 1.38
+    },
+    {
+      "word": "Pikachu",
+      "start": 1.38,
+      "end": 1.72
+    },
+    {
+      "word": "slapped",
+      "start": 1.72,
+      "end": 2.22
+    },
+    {
+      "word": "his",
+      "start": 2.22,
+      "end": 2.38
+    },
+    {
+      "word": "Pokeball",
+      "start": 2.38,
+      "end": 2.78
+    },
+    {
+      "word": "away",
+      "start": 2.78,
+      "end": 3.08
+    },
+    {
+      "word": "on",
+      "start": 3.08,
+      "end": 3.26
+    },
+    {
+      "word": "day",
+      "start": 3.26,
+      "end": 3.46
+    },
+    {
+      "word": "one.",
+      "start": 3.46,
+      "end": 3.74
+    },
+    {
+      "word": "Even",
+      "start": 3.92,
+      "end": 4.16
+    },
+    {
+      "word": "in",
+      "start": 4.16,
+      "end": 4.34
+    },
+    {
+      "word": "brutal",
+      "start": 4.34,
+      "end": 4.68
+    },
+    {
+      "word": "storms,",
+      "start": 4.68,
+      "end": 5.26
+    },
+    {
+      "word": "Pikachu",
+      "start": 5.42,
+      "end": 5.7
+    },
+    {
+      "word": "flat",
+      "start": 5.7,
+      "end": 6.02
+    },
+    {
+      "word": "out",
+      "start": 6.02,
+      "end": 6.18
+    },
+    {
+      "word": "refused",
+      "start": 6.18,
+      "end": 6.62
+    },
+    {
+      "word": "to",
+      "start": 6.62,
+      "end": 6.94
+    },
+    {
+      "word": "ever",
+      "start": 6.94,
+      "end": 7.16
+    },
+    {
+      "word": "step",
+      "start": 7.16,
+      "end": 7.48
+    },
+    {
+      "word": "inside.",
+      "start": 7.48,
+      "end": 7.9
+    },
+    {
+      "word": "Wait,",
+      "start": 8.32,
+      "end": 8.52
+    },
+    {
+      "word": "why",
+      "start": 8.62,
+      "end": 8.76
+    },
+    {
+      "word": "would",
+      "start": 8.76,
+      "end": 8.92
+    },
+    {
+      "word": "a",
+      "start": 8.92,
+      "end": 9.02
+    },
+    {
+      "word": "tiny",
+      "start": 9.02,
+      "end": 9.28
+    },
+    {
+      "word": "Pokemon",
+      "start": 9.28,
+      "end": 9.66
+    },
+    {
+      "word": "fear",
+      "start": 9.66,
+      "end": 10.0
+    },
+    {
+      "word": "his",
+      "start": 10.0,
+      "end": 10.2
+    },
+    {
+      "word": "own",
+      "start": 10.2,
+      "end": 10.38
+    },
+    {
+      "word": "home?",
+      "start": 10.38,
+      "end": 10.64
+    },
+    {
+      "word": "Before",
+      "start": 10.84,
+      "end": 11.16
+    },
+    {
+      "word": "Ash,",
+      "start": 11.16,
+      "end": 11.5
+    },
+    {
+      "word": "baby",
+      "start": 11.62,
+      "end": 11.8
+    },
+    {
+      "word": "Pikachu",
+      "start": 11.8,
+      "end": 12.18
+    },
+    {
+      "word": "lived",
+      "start": 12.18,
+      "end": 12.54
+    },
+    {
+      "word": "with",
+      "start": 12.54,
+      "end": 12.68
+    },
+    {
+      "word": "a",
+      "start": 12.68,
+      "end": 12.82
+    },
+    {
+      "word": "sick",
+      "start": 12.82,
+      "end": 13.0
+    },
+    {
+      "word": "boy",
+      "start": 13.0,
+      "end": 13.24
+    },
+    {
+      "word": "in",
+      "start": 13.24,
+      "end": 13.42
+    },
+    {
+      "word": "a",
+      "start": 13.42,
+      "end": 13.52
+    },
+    {
+      "word": "quiet",
+      "start": 13.52,
+      "end": 13.74
+    },
+    {
+      "word": "room.",
+      "start": 13.74,
+      "end": 14.04
+    },
+    {
+      "word": "The",
+      "start": 14.18,
+      "end": 14.3
+    },
+    {
+      "word": "boy",
+      "start": 14.3,
+      "end": 14.48
+    },
+    {
+      "word": "patched",
+      "start": 14.48,
+      "end": 14.92
+    },
+    {
+      "word": "a",
+      "start": 14.92,
+      "end": 15.0
+    },
+    {
+      "word": "cracked",
+      "start": 15.0,
+      "end": 15.24
+    },
+    {
+      "word": "Pokeball",
+      "start": 15.24,
+      "end": 15.7
+    },
+    {
+      "word": "with",
+      "start": 15.7,
+      "end": 15.88
+    },
+    {
+      "word": "tape,",
+      "start": 15.88,
+      "end": 16.16
+    },
+    {
+      "word": "smiling",
+      "start": 16.36,
+      "end": 16.76
+    },
+    {
+      "word": "softly",
+      "start": 16.76,
+      "end": 17.3
+    },
+    {
+      "word": "every",
+      "start": 17.3,
+      "end": 17.68
+    },
+    {
+      "word": "day.",
+      "start": 17.68,
+      "end": 17.98
+    },
+    {
+      "word": "One",
+      "start": 18.18,
+      "end": 18.42
+    },
+    {
+      "word": "rainy",
+      "start": 18.42,
+      "end": 18.72
+    },
+    {
+      "word": "night,",
+      "start": 18.72,
+      "end": 19.02
+    },
+    {
+      "word": "the",
+      "start": 19.14,
+      "end": 19.2
+    },
+    {
+      "word": "boy",
+      "start": 19.2,
+      "end": 19.36
+    },
+    {
+      "word": "whispered,",
+      "start": 19.36,
+      "end": 19.84
+    },
+    {
+      "word": "Stay",
+      "start": 19.9,
+      "end": 20.12
+    },
+    {
+      "word": "inside,",
+      "start": 20.12,
+      "end": 20.52
+    },
+    {
+      "word": "buddy.",
+      "start": 20.6,
+      "end": 20.78
+    },
+    {
+      "word": "See",
+      "start": 20.9,
+      "end": 21.04
+    },
+    {
+      "word": "you",
+      "start": 21.04,
+      "end": 21.12
+    },
+    {
+      "word": "tomorrow.",
+      "start": 21.12,
+      "end": 21.4
+    },
+    {
+      "word": "Pikachu",
+      "start": 21.64,
+      "end": 22.02
+    },
+    {
+      "word": "hopped",
+      "start": 22.02,
+      "end": 22.42
+    },
+    {
+      "word": "inside",
+      "start": 22.42,
+      "end": 22.68
+    },
+    {
+      "word": "happily,",
+      "start": 22.68,
+      "end": 23.14
+    },
+    {
+      "word": "and",
+      "start": 23.38,
+      "end": 23.46
+    },
+    {
+      "word": "the",
+      "start": 23.46,
+      "end": 23.56
+    },
+    {
+      "word": "little",
+      "start": 23.56,
+      "end": 23.72
+    },
+    {
+      "word": "red",
+      "start": 23.72,
+      "end": 23.92
+    },
+    {
+      "word": "button",
+      "start": 23.92,
+      "end": 24.22
+    },
+    {
+      "word": "clicked",
+      "start": 24.22,
+      "end": 24.52
+    },
+    {
+      "word": "shut.",
+      "start": 24.52,
+      "end": 24.8
+    },
+    {
+      "word": "Tomorrow",
+      "start": 24.96,
+      "end": 25.2
+    },
+    {
+      "word": "became",
+      "start": 25.2,
+      "end": 25.56
+    },
+    {
+      "word": "weeks",
+      "start": 25.56,
+      "end": 26.04
+    },
+    {
+      "word": "in",
+      "start": 26.04,
+      "end": 26.24
+    },
+    {
+      "word": "darkness,",
+      "start": 26.24,
+      "end": 26.64
+    },
+    {
+      "word": "until",
+      "start": 26.76,
+      "end": 27.02
+    },
+    {
+      "word": "the",
+      "start": 27.02,
+      "end": 27.22
+    },
+    {
+      "word": "silent",
+      "start": 27.22,
+      "end": 27.58
+    },
+    {
+      "word": "ball",
+      "start": 27.58,
+      "end": 27.9
+    },
+    {
+      "word": "rolled",
+      "start": 27.9,
+      "end": 28.3
+    },
+    {
+      "word": "under",
+      "start": 28.3,
+      "end": 28.54
+    },
+    {
+      "word": "the",
+      "start": 28.54,
+      "end": 28.64
+    },
+    {
+      "word": "bed.",
+      "start": 28.64,
+      "end": 28.92
+    },
+    {
+      "word": "When",
+      "start": 28.92,
+      "end": 29.24
+    },
+    {
+      "word": "Professor",
+      "start": 29.24,
+      "end": 29.6
+    },
+    {
+      "word": "Oak",
+      "start": 29.6,
+      "end": 29.92
+    },
+    {
+      "word": "opened",
+      "start": 29.92,
+      "end": 30.26
+    },
+    {
+      "word": "it",
+      "start": 30.26,
+      "end": 30.4
+    },
+    {
+      "word": "years",
+      "start": 30.4,
+      "end": 30.64
+    },
+    {
+      "word": "later,",
+      "start": 30.64,
+      "end": 30.94
+    },
+    {
+      "word": "the",
+      "start": 31.12,
+      "end": 31.18
+    },
+    {
+      "word": "hospital",
+      "start": 31.18,
+      "end": 31.52
+    },
+    {
+      "word": "room",
+      "start": 31.52,
+      "end": 31.84
+    },
+    {
+      "word": "stood",
+      "start": 31.84,
+      "end": 32.12
+    },
+    {
+      "word": "empty.",
+      "start": 32.12,
+      "end": 32.5
+    },
+    {
+      "word": "To",
+      "start": 32.66,
+      "end": 32.8
+    },
+    {
+      "word": "Pikachu,",
+      "start": 32.8,
+      "end": 33.08
+    },
+    {
+      "word": "a",
+      "start": 33.34,
+      "end": 33.42
+    },
+    {
+      "word": "closed",
+      "start": 33.42,
+      "end": 33.76
+    },
+    {
+      "word": "Pokeball",
+      "start": 33.76,
+      "end": 34.24
+    },
+    {
+      "word": "wasn't",
+      "start": 34.24,
+      "end": 34.66
+    },
+    {
+      "word": "safety.",
+      "start": 34.66,
+      "end": 35.02
+    },
+    {
+      "word": "It",
+      "start": 35.22,
+      "end": 35.3
+    },
+    {
+      "word": "meant",
+      "start": 35.3,
+      "end": 35.48
+    },
+    {
+      "word": "losing",
+      "start": 35.48,
+      "end": 35.84
+    },
+    {
+      "word": "someone",
+      "start": 35.84,
+      "end": 36.3
+    },
+    {
+      "word": "forever.",
+      "start": 36.3,
+      "end": 36.7
+    },
+    {
+      "word": "Then",
+      "start": 36.96,
+      "end": 37.18
+    },
+    {
+      "word": "one",
+      "start": 37.18,
+      "end": 37.5
+    },
+    {
+      "word": "freezing",
+      "start": 37.5,
+      "end": 37.9
+    },
+    {
+      "word": "storm",
+      "start": 37.9,
+      "end": 38.4
+    },
+    {
+      "word": "trapped",
+      "start": 38.4,
+      "end": 38.84
+    },
+    {
+      "word": "an",
+      "start": 38.84,
+      "end": 39.04
+    },
+    {
+      "word": "injured",
+      "start": 39.04,
+      "end": 39.42
+    },
+    {
+      "word": "Ash",
+      "start": 39.42,
+      "end": 39.74
+    },
+    {
+      "word": "down",
+      "start": 39.74,
+      "end": 40.02
+    },
+    {
+      "word": "in",
+      "start": 40.02,
+      "end": 40.18
+    },
+    {
+      "word": "the",
+      "start": 40.18,
+      "end": 40.26
+    },
+    {
+      "word": "mud.",
+      "start": 40.26,
+      "end": 40.5
+    },
+    {
+      "word": "Shivering,",
+      "start": 40.64,
+      "end": 41.1
+    },
+    {
+      "word": "Ash",
+      "start": 41.34,
+      "end": 41.66
+    },
+    {
+      "word": "held",
+      "start": 41.66,
+      "end": 41.9
+    },
+    {
+      "word": "out",
+      "start": 41.9,
+      "end": 42.06
+    },
+    {
+      "word": "the",
+      "start": 42.06,
+      "end": 42.2
+    },
+    {
+      "word": "Pokeball,",
+      "start": 42.2,
+      "end": 42.7
+    },
+    {
+      "word": "begging,",
+      "start": 42.84,
+      "end": 43.18
+    },
+    {
+      "word": "Get",
+      "start": 43.36,
+      "end": 43.5
+    },
+    {
+      "word": "inside,",
+      "start": 43.5,
+      "end": 43.9
+    },
+    {
+      "word": "Pikachu!",
+      "start": 44.04,
+      "end": 44.36
+    },
+    {
+      "word": "Stay",
+      "start": 44.64,
+      "end": 44.98
+    },
+    {
+      "word": "safe!",
+      "start": 44.98,
+      "end": 45.36
+    },
+    {
+      "word": "Pikachu",
+      "start": 45.54,
+      "end": 46.06
+    },
+    {
+      "word": "stared",
+      "start": 46.06,
+      "end": 46.48
+    },
+    {
+      "word": "at",
+      "start": 46.48,
+      "end": 46.68
+    },
+    {
+      "word": "the",
+      "start": 46.68,
+      "end": 46.76
+    },
+    {
+      "word": "red",
+      "start": 46.76,
+      "end": 46.92
+    },
+    {
+      "word": "button,",
+      "start": 46.92,
+      "end": 47.22
+    },
+    {
+      "word": "then",
+      "start": 47.36,
+      "end": 47.5
+    },
+    {
+      "word": "gently",
+      "start": 47.5,
+      "end": 47.9
+    },
+    {
+      "word": "pushed",
+      "start": 47.9,
+      "end": 48.22
+    },
+    {
+      "word": "it",
+      "start": 48.22,
+      "end": 48.36
+    },
+    {
+      "word": "shut",
+      "start": 48.36,
+      "end": 48.66
+    },
+    {
+      "word": "in",
+      "start": 48.66,
+      "end": 48.86
+    },
+    {
+      "word": "Ash's",
+      "start": 48.86,
+      "end": 49.22
+    },
+    {
+      "word": "palm.",
+      "start": 49.22,
+      "end": 49.48
+    },
+    {
+      "word": "He",
+      "start": 49.68,
+      "end": 49.86
+    },
+    {
+      "word": "climbed",
+      "start": 49.86,
+      "end": 50.16
+    },
+    {
+      "word": "onto",
+      "start": 50.16,
+      "end": 50.36
+    },
+    {
+      "word": "Ash's",
+      "start": 50.36,
+      "end": 50.8
+    },
+    {
+      "word": "shoulder,",
+      "start": 50.8,
+      "end": 51.06
+    },
+    {
+      "word": "glowing",
+      "start": 51.24,
+      "end": 51.52
+    },
+    {
+      "word": "bright",
+      "start": 51.52,
+      "end": 51.82
+    },
+    {
+      "word": "gold",
+      "start": 51.82,
+      "end": 52.18
+    },
+    {
+      "word": "through",
+      "start": 52.18,
+      "end": 52.38
+    },
+    {
+      "word": "the",
+      "start": 52.38,
+      "end": 52.52
+    },
+    {
+      "word": "storm,",
+      "start": 52.52,
+      "end": 52.84
+    },
+    {
+      "word": "never",
+      "start": 53.0,
+      "end": 53.28
+    },
+    {
+      "word": "leaving.",
+      "start": 53.28,
+      "end": 53.6
+    }
+  ],
+  "captions": [
+    {
+      "beat_id": "b01_hook",
+      "start": 0.0,
+      "end": 0.72,
+      "words": [
+        "EVERYONE",
+        "LAUGHED"
+      ],
+      "text": "EVERYONE LAUGHED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 0.72,
+      "end": 1.72,
+      "words": [
+        "WHEN",
+        "ASH'S",
+        "PIKACHU"
+      ],
+      "text": "WHEN ASH'S PIKACHU",
+      "highlight": [
+        "PIKACHU"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 1.72,
+      "end": 2.78,
+      "words": [
+        "SLAPPED",
+        "HIS",
+        "POKEBALL"
+      ],
+      "text": "SLAPPED HIS POKEBALL",
+      "highlight": [
+        "SLAPPED",
+        "POKEBALL"
+      ]
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 2.78,
+      "end": 3.46,
+      "words": [
+        "AWAY",
+        "ON",
+        "DAY"
+      ],
+      "text": "AWAY ON DAY",
+      "highlight": []
+    },
+    {
+      "beat_id": "b01_hook",
+      "start": 3.46,
+      "end": 3.872,
+      "words": [
+        "ONE."
+      ],
+      "text": "ONE.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_stubborn",
+      "start": 3.942,
+      "end": 4.68,
+      "words": [
+        "EVEN",
+        "IN",
+        "BRUTAL"
+      ],
+      "text": "EVEN IN BRUTAL",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_stubborn",
+      "start": 4.68,
+      "end": 5.26,
+      "words": [
+        "STORMS,"
+      ],
+      "text": "STORMS,",
+      "highlight": [
+        "STORMS,"
+      ]
+    },
+    {
+      "beat_id": "b02_stubborn",
+      "start": 5.42,
+      "end": 6.18,
+      "words": [
+        "PIKACHU",
+        "FLAT-OUT"
+      ],
+      "text": "PIKACHU FLAT-OUT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b02_stubborn",
+      "start": 6.18,
+      "end": 7.16,
+      "words": [
+        "REFUSED",
+        "TO",
+        "EVER"
+      ],
+      "text": "REFUSED TO EVER",
+      "highlight": [
+        "REFUSED"
+      ]
+    },
+    {
+      "beat_id": "b02_stubborn",
+      "start": 7.16,
+      "end": 8.262,
+      "words": [
+        "STEP",
+        "INSIDE."
+      ],
+      "text": "STEP INSIDE.",
+      "highlight": [
+        "INSIDE."
+      ]
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 8.342,
+      "end": 8.52,
+      "words": [
+        "WAIT,"
+      ],
+      "text": "WAIT,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 8.62,
+      "end": 9.02,
+      "words": [
+        "WHY",
+        "WOULD",
+        "A"
+      ],
+      "text": "WHY WOULD A",
+      "highlight": []
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 9.02,
+      "end": 10.0,
+      "words": [
+        "TINY",
+        "POKEMON",
+        "FEAR"
+      ],
+      "text": "TINY POKEMON FEAR",
+      "highlight": [
+        "FEAR"
+      ]
+    },
+    {
+      "beat_id": "b03_question",
+      "start": 10.0,
+      "end": 10.799,
+      "words": [
+        "HIS",
+        "OWN",
+        "HOME?"
+      ],
+      "text": "HIS OWN HOME?",
+      "highlight": [
+        "OWN",
+        "HOME?"
+      ]
+    },
+    {
+      "beat_id": "b04_flashback",
+      "start": 10.899,
+      "end": 11.5,
+      "words": [
+        "BEFORE",
+        "ASH,"
+      ],
+      "text": "BEFORE ASH,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b04_flashback",
+      "start": 11.62,
+      "end": 12.54,
+      "words": [
+        "BABY",
+        "PIKACHU",
+        "LIVED"
+      ],
+      "text": "BABY PIKACHU LIVED",
+      "highlight": [
+        "BABY"
+      ]
+    },
+    {
+      "beat_id": "b04_flashback",
+      "start": 12.54,
+      "end": 13.24,
+      "words": [
+        "WITH",
+        "A",
+        "SICK"
+      ],
+      "text": "WITH A SICK",
+      "highlight": [
+        "SICK"
+      ]
+    },
+    {
+      "beat_id": "b04_flashback",
+      "start": 13.24,
+      "end": 13.74,
+      "words": [
+        "BOY",
+        "IN",
+        "A"
+      ],
+      "text": "BOY IN A",
+      "highlight": [
+        "BOY"
+      ]
+    },
+    {
+      "beat_id": "b04_flashback",
+      "start": 13.74,
+      "end": 14.3,
+      "words": [
+        "QUIET",
+        "ROOM."
+      ],
+      "text": "QUIET ROOM.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_taped_ball",
+      "start": 14.228,
+      "end": 14.92,
+      "words": [
+        "THE",
+        "BOY",
+        "PATCHED"
+      ],
+      "text": "THE BOY PATCHED",
+      "highlight": []
+    },
+    {
+      "beat_id": "b05_taped_ball",
+      "start": 14.92,
+      "end": 15.7,
+      "words": [
+        "A",
+        "CRACKED",
+        "POKEBALL"
+      ],
+      "text": "A CRACKED POKEBALL",
+      "highlight": [
+        "CRACKED"
+      ]
+    },
+    {
+      "beat_id": "b05_taped_ball",
+      "start": 15.7,
+      "end": 16.16,
+      "words": [
+        "WITH",
+        "TAPE,"
+      ],
+      "text": "WITH TAPE,",
+      "highlight": [
+        "TAPE,"
+      ]
+    },
+    {
+      "beat_id": "b05_taped_ball",
+      "start": 16.36,
+      "end": 17.68,
+      "words": [
+        "SMILING",
+        "SOFTLY",
+        "EVERY"
+      ],
+      "text": "SMILING SOFTLY EVERY",
+      "highlight": [
+        "SMILING"
+      ]
+    },
+    {
+      "beat_id": "b05_taped_ball",
+      "start": 17.68,
+      "end": 18.15,
+      "words": [
+        "DAY."
+      ],
+      "text": "DAY.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_promise",
+      "start": 18.22,
+      "end": 19.02,
+      "words": [
+        "ONE",
+        "RAINY",
+        "NIGHT,"
+      ],
+      "text": "ONE RAINY NIGHT,",
+      "highlight": [
+        "RAINY"
+      ]
+    },
+    {
+      "beat_id": "b06_promise",
+      "start": 19.14,
+      "end": 19.84,
+      "words": [
+        "THE",
+        "BOY",
+        "WHISPERED,"
+      ],
+      "text": "THE BOY WHISPERED,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b06_promise",
+      "start": 19.9,
+      "end": 20.78,
+      "words": [
+        "STAY",
+        "INSIDE",
+        "BUDDY,"
+      ],
+      "text": "STAY INSIDE BUDDY,",
+      "highlight": [
+        "INSIDE"
+      ]
+    },
+    {
+      "beat_id": "b06_promise",
+      "start": 20.9,
+      "end": 21.604,
+      "words": [
+        "SEE",
+        "YOU",
+        "TOMORROW."
+      ],
+      "text": "SEE YOU TOMORROW.",
+      "highlight": [
+        "TOMORROW."
+      ]
+    },
+    {
+      "beat_id": "b07_clicked",
+      "start": 21.674,
+      "end": 22.42,
+      "words": [
+        "PIKACHU",
+        "HOPPED"
+      ],
+      "text": "PIKACHU HOPPED",
+      "highlight": [
+        "HOPPED"
+      ]
+    },
+    {
+      "beat_id": "b07_clicked",
+      "start": 22.42,
+      "end": 23.14,
+      "words": [
+        "INSIDE",
+        "HAPPILY,"
+      ],
+      "text": "INSIDE HAPPILY,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_clicked",
+      "start": 23.38,
+      "end": 23.72,
+      "words": [
+        "AND",
+        "THE",
+        "LITTLE"
+      ],
+      "text": "AND THE LITTLE",
+      "highlight": []
+    },
+    {
+      "beat_id": "b07_clicked",
+      "start": 23.72,
+      "end": 24.52,
+      "words": [
+        "RED",
+        "BUTTON",
+        "CLICKED"
+      ],
+      "text": "RED BUTTON CLICKED",
+      "highlight": [
+        "BUTTON"
+      ]
+    },
+    {
+      "beat_id": "b07_clicked",
+      "start": 24.52,
+      "end": 24.862,
+      "words": [
+        "SHUT."
+      ],
+      "text": "SHUT.",
+      "highlight": [
+        "SHUT."
+      ]
+    },
+    {
+      "beat_id": "b08_waiting",
+      "start": 24.96,
+      "end": 25.56,
+      "words": [
+        "TOMORROW",
+        "BECAME"
+      ],
+      "text": "TOMORROW BECAME",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_waiting",
+      "start": 25.56,
+      "end": 26.64,
+      "words": [
+        "WEEKS",
+        "IN",
+        "DARKNESS,"
+      ],
+      "text": "WEEKS IN DARKNESS,",
+      "highlight": [
+        "WEEKS",
+        "DARKNESS,"
+      ]
+    },
+    {
+      "beat_id": "b08_waiting",
+      "start": 26.76,
+      "end": 27.58,
+      "words": [
+        "UNTIL",
+        "THE",
+        "SILENT"
+      ],
+      "text": "UNTIL THE SILENT",
+      "highlight": [
+        "SILENT"
+      ]
+    },
+    {
+      "beat_id": "b08_waiting",
+      "start": 27.58,
+      "end": 28.54,
+      "words": [
+        "BALL",
+        "ROLLED",
+        "UNDER"
+      ],
+      "text": "BALL ROLLED UNDER",
+      "highlight": []
+    },
+    {
+      "beat_id": "b08_waiting",
+      "start": 28.54,
+      "end": 29.032,
+      "words": [
+        "THE",
+        "BED."
+      ],
+      "text": "THE BED.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_alone",
+      "start": 29.24,
+      "end": 30.26,
+      "words": [
+        "WHEN",
+        "PROFESSOR",
+        "OAK"
+      ],
+      "text": "WHEN PROFESSOR OAK",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_alone",
+      "start": 30.26,
+      "end": 30.94,
+      "words": [
+        "OPENED",
+        "IT",
+        "YEARS"
+      ],
+      "text": "OPENED IT YEARS",
+      "highlight": [
+        "YEARS"
+      ]
+    },
+    {
+      "beat_id": "b09_alone",
+      "start": 31.12,
+      "end": 31.2,
+      "words": [
+        "LATER,"
+      ],
+      "text": "LATER,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b09_alone",
+      "start": 31.2,
+      "end": 32.12,
+      "words": [
+        "THE",
+        "HOSPITAL",
+        "ROOM"
+      ],
+      "text": "THE HOSPITAL ROOM",
+      "highlight": [
+        "HOSPITAL"
+      ]
+    },
+    {
+      "beat_id": "b09_alone",
+      "start": 32.12,
+      "end": 32.78,
+      "words": [
+        "STOOD",
+        "EMPTY."
+      ],
+      "text": "STOOD EMPTY.",
+      "highlight": [
+        "EMPTY."
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 32.722,
+      "end": 33.08,
+      "words": [
+        "TO",
+        "PIKACHU,"
+      ],
+      "text": "TO PIKACHU,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 33.34,
+      "end": 34.24,
+      "words": [
+        "A",
+        "CLOSED",
+        "POKEBALL"
+      ],
+      "text": "A CLOSED POKEBALL",
+      "highlight": [
+        "CLOSED"
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 34.24,
+      "end": 35.02,
+      "words": [
+        "WASN'T",
+        "SAFETY."
+      ],
+      "text": "WASN'T SAFETY.",
+      "highlight": []
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 35.22,
+      "end": 35.84,
+      "words": [
+        "IT",
+        "MEANT",
+        "LOSING"
+      ],
+      "text": "IT MEANT LOSING",
+      "highlight": [
+        "LOSING"
+      ]
+    },
+    {
+      "beat_id": "b10_reframe",
+      "start": 35.84,
+      "end": 36.863,
+      "words": [
+        "SOMEONE",
+        "FOREVER."
+      ],
+      "text": "SOMEONE FOREVER.",
+      "highlight": [
+        "FOREVER."
+      ]
+    },
+    {
+      "beat_id": "b11_storm",
+      "start": 37.023,
+      "end": 37.9,
+      "words": [
+        "THEN",
+        "ONE",
+        "FREEZING"
+      ],
+      "text": "THEN ONE FREEZING",
+      "highlight": [
+        "FREEZING"
+      ]
+    },
+    {
+      "beat_id": "b11_storm",
+      "start": 37.9,
+      "end": 39.04,
+      "words": [
+        "STORM",
+        "TRAPPED",
+        "AN"
+      ],
+      "text": "STORM TRAPPED AN",
+      "highlight": []
+    },
+    {
+      "beat_id": "b11_storm",
+      "start": 39.04,
+      "end": 40.02,
+      "words": [
+        "INJURED",
+        "ASH",
+        "DOWN"
+      ],
+      "text": "INJURED ASH DOWN",
+      "highlight": [
+        "INJURED"
+      ]
+    },
+    {
+      "beat_id": "b11_storm",
+      "start": 40.02,
+      "end": 40.581,
+      "words": [
+        "IN",
+        "THE",
+        "MUD."
+      ],
+      "text": "IN THE MUD.",
+      "highlight": [
+        "MUD."
+      ]
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 40.651,
+      "end": 41.1,
+      "words": [
+        "SHIVERING,"
+      ],
+      "text": "SHIVERING,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 41.34,
+      "end": 42.06,
+      "words": [
+        "ASH",
+        "HELD",
+        "OUT"
+      ],
+      "text": "ASH HELD OUT",
+      "highlight": [
+        "HELD"
+      ]
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 42.06,
+      "end": 42.7,
+      "words": [
+        "THE",
+        "POKEBALL,"
+      ],
+      "text": "THE POKEBALL,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 42.84,
+      "end": 43.18,
+      "words": [
+        "BEGGING,"
+      ],
+      "text": "BEGGING,",
+      "highlight": [
+        "BEGGING,"
+      ]
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 43.36,
+      "end": 44.36,
+      "words": [
+        "GET",
+        "INSIDE",
+        "PIKACHU,"
+      ],
+      "text": "GET INSIDE PIKACHU,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b12_beg",
+      "start": 44.64,
+      "end": 45.499,
+      "words": [
+        "STAY",
+        "SAFE!"
+      ],
+      "text": "STAY SAFE!",
+      "highlight": [
+        "SAFE!"
+      ]
+    },
+    {
+      "beat_id": "b13_push",
+      "start": 45.579,
+      "end": 46.68,
+      "words": [
+        "PIKACHU",
+        "STARED",
+        "AT"
+      ],
+      "text": "PIKACHU STARED AT",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_push",
+      "start": 46.68,
+      "end": 47.22,
+      "words": [
+        "THE",
+        "RED",
+        "BUTTON,"
+      ],
+      "text": "THE RED BUTTON,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b13_push",
+      "start": 47.36,
+      "end": 48.22,
+      "words": [
+        "THEN",
+        "GENTLY",
+        "PUSHED"
+      ],
+      "text": "THEN GENTLY PUSHED",
+      "highlight": [
+        "PUSHED"
+      ]
+    },
+    {
+      "beat_id": "b13_push",
+      "start": 48.22,
+      "end": 48.86,
+      "words": [
+        "IT",
+        "SHUT",
+        "IN"
+      ],
+      "text": "IT SHUT IN",
+      "highlight": [
+        "SHUT"
+      ]
+    },
+    {
+      "beat_id": "b13_push",
+      "start": 48.86,
+      "end": 49.656,
+      "words": [
+        "ASH'S",
+        "PALM."
+      ],
+      "text": "ASH'S PALM.",
+      "highlight": [
+        "PALM."
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 49.776,
+      "end": 50.36,
+      "words": [
+        "HE",
+        "CLIMBED",
+        "ONTO"
+      ],
+      "text": "HE CLIMBED ONTO",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 50.36,
+      "end": 51.06,
+      "words": [
+        "ASH'S",
+        "SHOULDER,"
+      ],
+      "text": "ASH'S SHOULDER,",
+      "highlight": [
+        "SHOULDER,"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 51.24,
+      "end": 52.18,
+      "words": [
+        "GLOWING",
+        "BRIGHT",
+        "GOLD"
+      ],
+      "text": "GLOWING BRIGHT GOLD",
+      "highlight": [
+        "GOLD"
+      ]
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 52.18,
+      "end": 52.84,
+      "words": [
+        "THROUGH",
+        "THE",
+        "STORM,"
+      ],
+      "text": "THROUGH THE STORM,",
+      "highlight": []
+    },
+    {
+      "beat_id": "b14_payoff",
+      "start": 53.0,
+      "end": 53.77,
+      "words": [
+        "NEVER",
+        "LEAVING."
+      ],
+      "text": "NEVER LEAVING.",
+      "highlight": [
+        "LEAVING."
+      ]
+    }
+  ]
+}

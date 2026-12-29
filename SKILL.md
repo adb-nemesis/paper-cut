@@ -10,10 +10,10 @@ description: >-
   English voiceover + editing SFX only (no BGM) so trending music can be added in-app.
 ---
 
-# English 2D Paper-Cut Story Studio (`paper-cut-story`) — v2.2 (LOCKED)
+# English 2D Paper-Cut Story Studio (`paper-cut-story`) — v3.1 (LOCKED)
 
-The user approved the v2 look and acting ("THIS IS WHAT I WAS EXPECTING"). **Episode 006 is the visual gold standard**, and **Episode 009** is the emotional headcanon story benchmark.
-Every new episode must match this pipeline. Do not improvise a different art style, sprite workflow, or finish.
+The user approved **v3.1** (clean v2 cel look + snappy ~190–200 WPM Aiden VO + smooth 30fps Naman-grade pacing across Episodes 009 v3, 010 Pikachu, 011 Doraemon, and 012 Spider-Man). **Episode 006** remains the locked v2 golden-regression anchor (`engine/toon_regress.py`, `look="v2"`), while all new episodes use **`look="v3"` + `"pacing": "snappy"`** via `templates/episode_template/`.
+Every new episode must match this pipeline. Do not improvise a different art style, heavy emboss texture, or sprite workflow.
 
 ## Studio Root & Commands (Portable Across Devices)
 - **Studio Root**: read `~/.gemini/config/skills/paper-cut-story/studio_root.txt` if present (written automatically by `./setup.sh`), otherwise use the active workspace root (`paper-cut` / `animation_reel`).
@@ -75,17 +75,19 @@ Stop and wait for the pick, then run Stages 2–7 end to end.
 4. Print the staging table: `./bin/render.sh engine/toon_words.py episodes/<ep>` — **check the final words for Whisper end-of-file silence hallucinations** and trim any zero-duration tail tokens past the last spoken word before staging!
 
 ## Stage 3: cast and sets (procedural, reusable)
-- Existing rigs (`engine/toon_cast.py` + `engine/cast/`): `Doraemon`, `Nobita`, `Tom`, `Jerry`, `OwnerLegs`, `MrBean`, `Teddy`, `DrDoom`, `TonyVictor`, `DoomWife`, `DoomSon`, `YoungVictor`, `LatveriaChild`. For a new character, add a franchise file in `engine/cast/` subclassing `Biped` and register it in `engine/cast/__init__.py` (keep `Doraemon`/`Nobita` untouched so 006 regression stays green):
+- Existing rigs (`engine/toon_cast.py` + `engine/cast/`):
+  - Core: `Doraemon`, `Nobita` (keep untouched so 006 regression stays green!)
+  - Franchise casts: `tom_jerry.py` (`Tom`, `Jerry`, `OwnerLegs`), `mr_bean.py` (`MrBean`, `Teddy`), `dr_doom.py` (`DrDoom`, `TonyVictor`, `DoomWife`, `DoomSon`, `YoungVictor`, `LatveriaChild`), `pokemon.py` (`Ash`, `Pikachu`, `YoungTrainer`, `ProfOak`), `doraemon_extras.py` (`DoraemonEp11`, `NobitaEp11`, `BullyKid`), `spiderman.py` (`SpiderMan`, `UncleBen`, `ScaredKid`, `VillainBrute`).
+  - For a new character, add a standalone franchise file in `engine/cast/<franchise>.py` subclassing `Biped` and auto-registering props via `PROPS.update(...)`:
   palette + geometry (`hip_y`, `sit_drop`, `shoulder`, `l_upper`, `l_fore`, `arm_w`, `neck`, `hand_r_px`),
   `draw_legs` / `draw_torso` / `draw_head` (`_eyes` and `_mouth` must honour every shared expression param), optional `draw_over_head`, `draw_hand`, `draw_lying`,
   and a `poses` dict built on IK targets or explicit FK angles (`arm_l_sh`/`arm_l_el`).
   **Faithful likeness is non-negotiable.** Crop 3–4 official frames of the character and match silhouette, proportions, outfit colours, and face construction.
 - Shared expressions: `neutral smile happy laugh joy_closed shy sad sad_smile teary cry wail shock surprised nervous determined eat sleep talk_soft lost`
   (params: `eyes, eye_open, pupil_x/y/s, lid, brow, mouth, tears, blush, sweat, shine, sob`; `pupil_x` and `head_turn` are in screen terms).
-- Props: add drawers to `PROPS` in `engine/cast/<franchise>.py` and export via `EXTRA_PROPS`.
-- **Validate** every new rig/pose/prop with a pose sheet (`engine/toon_pose_sheet.py`) and inspect with `read_file`. Fix floating necks, elbow kinks, hidden props, and off-model faces before staging.
-- Sets: `engine/toon_sets.py` (`room`) and `engine/toon_sets_extra.py` (`kitchen`, `bean_flat`, `london_street`, `doom_throne`, `latveria_snow`, `doom_wasteland`, `doom_mirrors`, `tony_cabin`). Keep ONE layout across `day/sunset/night`, leave an empty floor in the bottom ~45%, and register in `EXTRA_SETS` + `render_extra_foreground`.
-  Pre-painted plates are allowed only in clean flat cel style: `register_plate("street", {"day": path, "night": path})`.
+- Props: add drawers to `PROPS` in `engine/cast/<franchise>.py` (`PROPS.update(...)`).
+- **Validate** every new rig/pose/prop with a pose sheet (`engine/toon_pose_sheet.py` or a standalone QA sheet) and inspect with `read_file`. Fix floating necks, elbow kinks, hidden props, and off-model faces before staging.
+- Sets: `engine/toon_sets.py` (`room`), `engine/toon_sets_extra.py` (`kitchen`, `bean_flat`, `london_street`, `doom_throne`, `latveria_snow`, `doom_wasteland`, `doom_mirrors`, `tony_cabin`), plus standalone registered set modules (`sets_pokemon.py`: `poke_road`, `poke_hospital`; `sets_doraemon_park.py`: `dora_park`; `sets_spiderman.py`: `ny_street_fight`, `ny_alley`). Add new sets cleanly in standalone `engine/sets_<franchise>.py` using `from toon_sets import register_set` (`register_set(name, draw_fn, fg_fn)`). Keep ONE layout across `day/sunset/night`, leave an empty floor in the bottom ~45%.
 
 ## Stage 4: staging and acting (`episodes/<ep>/render_episode.py`)
 The template already imports everything. Key API:
@@ -136,7 +138,7 @@ Use `audio_master.mix_dual_masters(custom_bgm_path=…)` only if the user explic
 Any edit to `engine/toon_*.py` or `engine/cast/*.py` → `./bin/render.sh engine/toon_regress.py` must PASS (renders 10 frames of 006 and diffs them against `assets/golden/006`).
 New reusable helpers go into `toon_fx.py` / `engine/cast/` / `toon_sets_extra.py`, then re-run regression.
 
-## v3 "Naman-grade" Snappy 30fps Pipeline (CANDIDATE — opt-in until user approves as new lock)
+## v3.1 "Naman-grade" Snappy 30fps Pipeline (LOCKED DEFAULT for all new episodes)
 Forensic measurement against 6 real `@iamnamang` Shorts (`_HCt6xQemTk`, `-LhBqMOrmoY`, `1LMe8lTgAsM`, `M7glvE8k7Hc`) showed the real gap was **NOT** heavy paper texture (keep the clean v2 `toon_finish.finish` cel look — **never** use `finish_v3` heavy emboss!), but **pacing, voiceover tempo, and 30fps continuous motion**:
 - **Voiceover pacing (`script.json` + `voice_studio.py`)**: `@iamnamang` runs **~180–210 WPM**, **92–98% speech duty**, **ZERO pauses ≥ 0.50 s** (max gap ~0.35 s). Set `"pacing": "snappy"`, `"tempo": 1.10`, `"max_internal_gap": 0.11` in `script.json` (same English `aiden` voice, auto jump-cut internal silence compression + pitch-preserving 1.10× tempo + tight `0.06–0.10 s` beat pauses, 14–16 punchy short beats, **155–180 words in ~48–54 s**, NO `...` ellipses or `"slow/lingering"` emotion tags).
 - **Smooth 30fps animation + dynamic camera (`Director(..., look="v3", audio_dir=...)`)**:
@@ -175,7 +177,7 @@ v3 staging rules (in addition to Stage 4):
 - Template: `templates/episode_template/` · Reused: `voice_studio.py`, `audio_master.py`, `paper_transitions.py`, captions/hook in `watercolor_paper_studio.py`, `cutout_studio.FFmpegVideoWriter`
 
 ## Changelog
-- **v3.1-candidate (2026-12-29)**: removed rejected embossed paper texture (`look="v3"` now uses the clean v2 `toon_finish.finish` cel look + clean non-textured stable captions) and fixed the true pacing/animation gap measured from 10fps strips & Whisper alignment of `@iamnamang`: added `voice_studio.py` `"pacing": "snappy"` mode (jump-cut internal silence compression + pitch-preserving 1.10× tempo + tight 0.06–0.10 s beat pauses -> ~195 WPM, 0 pauses ≥ 0.5 s); upgraded `look="v3"` to smooth 30 fps `alive` character animation, dynamic camera travel + `ease="whip"` zoom-ins, snappy 0.26–0.30 s transitions + hard cuts, vibrant `emerald`/`violet` wasteland moods, and animated FX (`reveal_flash`, `storm_lightning`, `glass_shards`, `portal_vortex`, `unroll_banner`, `anger_vein`, ghost alpha fades). Proof cut: `episodes/009-…/render_episode_v3.py` + `script_v3.json` (52.1 s, 194.6 WPM, 29.5 active fps, 6.5% static frames vs 54.9% previously). Ep 006 v2 golden regression passes 10/10 at 0.0 diff.
+- **v3.1 (LOCKED, 2026-12-29)**: user approved clean v2 cel look + snappy ~190–200 WPM Aiden VO + smooth 30fps Naman pacing across Episodes `009 v3`, `010` (Pikachu Pokéball), `011` (Doraemon Missing Ears), and `012` (Spider-Man Never Stops Talking). Locked `look="v3"` + `"pacing": "snappy"` in `templates/episode_template/`; added `register_set` hook + 3 new franchise cast/set suites (`pokemon`, `doraemon_extras`+`dora_park`, `spiderman`). Ep 006 v2 golden regression stays 10/10 at `0.0` diff.
 - **v3.0-candidate (2026-12-29)**: initial forensic pass against 6 real @iamnamang Shorts (contact shadows, wide-strip pans, parallax fg layers, dissolve/whip/zig-zag transitions, PiP/sign/citation/shock/drop-bounce/litter FX, diegetic foley; embossed texture superseded by v3.1).
 - **v2.2 (2026-12-25)**: locked the **"Canon Hook, Invented Heart"** storytelling rule (modeled on `_HCt6xQemTk` + `1LMe8lTgAsM`); rewrote Dr. Doom (009) around Tony's face / lost family / wooden toy mask / rainy cabin window / "Daddy?" twist; added portable wrappers (`bin/render.sh`, `bin/voice.sh`, `setup.sh`) for clean multi-device setup.
 - **v2.1 (2026-12-25)**: added modular procedural casts (`engine/cast/`: Tom & Jerry, Mr. Bean & Teddy, Dr. Doom) and 5 recurring procedural sets (`engine/toon_sets_extra.py`) for episodes 007–009.
