@@ -42,18 +42,29 @@ class Cam:
     ease: str = "inout"
 
 
-def beat_cams(segs, t_end: float, drift: float = 1.035) -> List["Cam"]:
-    """v3 pacing helper. segs = [(t, zoom, fx, fy[, drift]), ...] visual beats. Each beat is an INSTANT cut
-    to a new framing that then slowly pushes in (zoom *= drift) until the next beat. Reference cadence:
-    a fresh framing every ~1.0-2.2 s."""
+def beat_cams(segs, t_end: float, drift: float = 1.12) -> List["Cam"]:
+    """Dynamic Naman-style visual beat camera helper.
+    Each segment can be:
+      - (t, zoom, fx, fy)                    -> cuts to (zoom, fx, fy), smoothly pushes to zoom * drift
+      - (t, zoom, fx, fy, drift_mult)        -> cuts to (zoom, fx, fy), smoothly pushes to zoom * drift_mult
+      - (t, z0, fx0, fy0, z1, fx1, fy1)      -> continuous eased pan+zoom travel across the beat
+      - (t, z0, fx0, fy0, z1, fx1, fy1, ease)-> continuous travel with custom easing ("inout"|"cubic"|"whip"|"linear")
+    """
     cams: List[Cam] = []
     segs = sorted(segs, key=lambda s: s[0])
     for i, sg in enumerate(segs):
-        t, z, fx, fy = sg[:4]
-        d = sg[4] if len(sg) > 4 else drift
         t_next = segs[i + 1][0] if i + 1 < len(segs) else t_end
-        cams.append(Cam(t, z, fx, fy, "linear"))
-        cams.append(Cam(max(t + 0.01, t_next - 0.002), z * d, fx, fy, "linear"))
+        t_last = max(sg[0] + 0.01, t_next - 0.002)
+        if len(sg) >= 7:
+            t, z0, fx0, fy0, z1, fx1, fy1 = sg[:7]
+            ease = sg[7] if len(sg) > 7 else "inout"
+            cams.append(Cam(t, z0, fx0, fy0, "linear"))
+            cams.append(Cam(t_last, z1, fx1, fy1, ease))
+        else:
+            t, z, fx, fy = sg[:4]
+            d = sg[4] if len(sg) > 4 else drift
+            cams.append(Cam(t, z, fx, fy, "linear"))
+            cams.append(Cam(t_last, z * d, fx, fy, "inout"))
     return cams
 
 
@@ -72,7 +83,7 @@ class Shot:
     screen_fx: List[Callable] = field(default_factory=list)              # fn(pil_rgba, t) after finish
     shakes: List[Tuple[float, float]] = field(default_factory=list)      # (t, amp)
     trans_in: Optional[str] = "tear_slide_lr"
-    trans_dur: float = 0.42
+    trans_dur: Optional[float] = None
     flashback: float = 0.0
     fg: bool = True
     # ---- v3 (ignored by look="v2" except where noted) ----
@@ -82,6 +93,8 @@ class Shot:
     fg_layers: List[Tuple[float, Callable]] = field(default_factory=list) # (parallax, fn(ctx, t)) after actors
     shade: Optional[float] = None                                         # override character key-light shading
     finish_kw: Dict[str, Any] = field(default_factory=dict)               # per-shot finish overrides
+    cam_float: float = 1.0                                                # subtle organic 30fps camera life in v3
+    alive: float = 1.0                                                    # continuous 30fps character life in v3
 
     @property
     def stage_w(self) -> float:
@@ -90,14 +103,15 @@ class Shot:
 
 class Director:
     def __init__(self, ep_dir: str, hook_text: str = "", slug: str = "episode", look: str = "v2",
-                 hook_tag: str = ""):
+                 hook_tag: str = "", audio_dir: str = "audio"):
         self.ep_dir = ep_dir
         self.slug = slug
         self.hook_text = hook_text
         self.hook_tag = hook_tag
         self.look = look
         self.v3 = look == "v3"
-        with open(os.path.join(ep_dir, "audio", "voice_timing.json"), "r", encoding="utf-8") as f:
+        ad = os.path.join(ep_dir, audio_dir) if not os.path.isabs(audio_dir) else audio_dir
+        with open(os.path.join(ad, "voice_timing.json"), "r", encoding="utf-8") as f:
             self.vt = json.load(f)
         self.words = self.vt["words"]
         self.duration = float(self.vt["duration"])
@@ -105,7 +119,7 @@ class Director:
         self.shots: List[Shot] = []
         self.sfx: List[Dict] = []
         raw_wav = self.vt.get("master_wav", "")
-        local_wav = os.path.join(self.ep_dir, "audio", "voiceover_master.wav")
+        local_wav = os.path.join(ad, "voiceover_master.wav")
         self.master_wav = raw_wav if (raw_wav and os.path.exists(raw_wav)) else local_wav
         self._env = self._build_env(self.master_wav)
 
@@ -150,7 +164,17 @@ class Director:
         for a, b in zip(cams, cams[1:]):
             if a.t <= t < b.t:
                 u = (t - a.t) / max(1e-3, b.t - a.t)
-                u = ease_in_out(u) if b.ease == "inout" else clamp(u) if b.ease == "linear" else 1 - (1 - clamp(u)) ** 3
+                if b.ease == "inout":
+                    u = ease_in_out(u)
+                elif b.ease == "linear":
+                    u = clamp(u)
+                elif b.ease == "whip":
+                    u = 1.0 - (1.0 - clamp(u)) ** 4
+                elif b.ease == "back":
+                    uu = clamp(u) - 1.0
+                    u = 1.0 + 2.1 * uu ** 3 + 1.1 * uu ** 2
+                else:
+                    u = 1 - (1 - clamp(u)) ** 3
                 return a.zoom + (b.zoom - a.zoom) * u, a.fx + (b.fx - a.fx) * u, a.fy + (b.fy - a.fy) * u
         c = cams[-1]
         return c.zoom, c.fx, c.fy
@@ -168,6 +192,10 @@ class Director:
         fx = min(max(fx, hw), SW - hw)
         fy = min(max(fy, hh), H - hh)
         sx = sy = 0.0
+        if self.v3 and shot.cam_float > 0.01:
+            # Subtle organic camera breathing (keeps even held frames alive at 30fps without wobble)
+            sx += math.sin(t * 1.45) * 3.0 * shot.cam_float
+            sy += math.cos(t * 1.05 + 0.7) * 2.2 * shot.cam_float
         for ts, amp in shot.shakes:
             age = t - ts
             if 0 <= age < 0.4:
@@ -191,11 +219,12 @@ class Director:
         if self.v3:
             for fn in shot.bg_layers:
                 fn(ctx, t)
-        shade = (shot.shade if shot.shade is not None else 0.7) if self.v3 else 0.0
+        shade = (shot.shade if shot.shade is not None else 0.0) if self.v3 else 0.0
         items: List[Tuple[int, int, Callable]] = []
         for i, a in enumerate(shot.actors):
             if self.v3:
-                items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env, shadow=True, shade=shade))))
+                items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env, shadow=True, shade=shade,
+                                                          smooth=True, alive=shot.alive))))
             else:
                 items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env))))
         for j, (z, fn) in enumerate(shot.props):
@@ -223,8 +252,9 @@ class Director:
             layer = Image.new("RGBA", (ow, oh), (0, 0, 0, 0))
             layer.paste(fg, (-off, 0), fg)
             arr = np.asarray(Image.alpha_composite(base, layer).convert("RGB"))
-        if self.v3:
-            out = finish_v3(arr, tod=shot.tod, flashback=shot.flashback, t=t, **shot.finish_kw)
+        # Clean cel v2 picture finish for BOTH v2 and v3 (user rejected embossed paper relief)
+        if self.v3 and shot.finish_kw:
+            out = finish(arr, tod=shot.tod, flashback=shot.flashback, t=t, **shot.finish_kw)
         else:
             out = finish(arr, tod=shot.tod, flashback=shot.flashback, t=t)
         img = Image.fromarray(out, "RGB")
@@ -247,9 +277,10 @@ class Director:
         shot = self.shots[si]
         img = self.render_shot(shot, t, scale)
         lt = t - shot.t0
-        if si > 0 and shot.trans_in and lt < shot.trans_dur:
+        tdur = shot.trans_dur if shot.trans_dur is not None else (0.30 if self.v3 else 0.42)
+        if si > 0 and shot.trans_in and lt < tdur:
             prev = self.render_shot(self.shots[si - 1], t, scale)
-            img = pt.composite_torn_transition(prev, img, lt / shot.trans_dur, mode=shot.trans_in, seed=31 + si * 17)
+            img = pt.composite_torn_transition(prev, img, lt / tdur, mode=shot.trans_in, seed=31 + si * 17)
         if not captions:
             return img
         rgba = img.convert("RGBA")

@@ -1,0 +1,109 @@
+{
+  "episode_id": "009-why-doom-never-removed-his-mask",
+  "title": "Why Doctor Doom Had Tony Stark's Face",
+  "hook_tape": "WHY DOOM HAD TONY'S FACE?",
+  "speaker": "aiden",
+  "pacing": "snappy",
+  "tempo": 1.10,
+  "max_internal_gap": 0.11,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "text": "Doctor Doom hunted Iron Man across a thousand worlds, crushing every helmet.",
+      "emotion": "urgent gripping hook, energetic dramatic storytelling, brisk punchy pace",
+      "pause_after": 0.07,
+      "highlight_words": ["DOOM", "THOUSAND", "CRUSHING"]
+    },
+    {
+      "id": "b02_unmask",
+      "text": "Yet when he ripped off his iron mask, underneath was Tony Stark!",
+      "emotion": "sharp surprised reveal, punchy intrigue building onto Tony Stark",
+      "pause_after": 0.08,
+      "highlight_words": ["RIPPED", "MASK", "TONY"]
+    },
+    {
+      "id": "b03_mirror",
+      "text": "Wait, why would a man smash his own face a thousand times?",
+      "emotion": "intense curious question, fast engaging hook energy",
+      "pause_after": 0.10,
+      "highlight_words": ["SMASH", "OWN", "THOUSAND"]
+    },
+    {
+      "id": "b04_happy_lab",
+      "text": "Before the iron, Victor had a smiling wife and a little son.",
+      "emotion": "bright warm nostalgic storytelling, fond cheerful smile in the voice",
+      "pause_after": 0.06,
+      "highlight_words": ["VICTOR", "WIFE", "SON"]
+    },
+    {
+      "id": "b05_wood_mask",
+      "text": "Every day, the boy wore a tiny wooden mask just like dad.",
+      "emotion": "playful affectionate warmth, lively endearing memory",
+      "pause_after": 0.07,
+      "highlight_words": ["TINY", "WOODEN", "MASK"]
+    },
+    {
+      "id": "b06_blast",
+      "text": "Then one lab explosion tore through the room in a second.",
+      "emotion": "sudden sharp shock, tense urgent delivery",
+      "pause_after": 0.08,
+      "highlight_words": ["EXPLOSION", "TORE", "SECOND"]
+    },
+    {
+      "id": "b07_ghosts",
+      "text": "It stole them both, leaving only a burn scar and his son's mask.",
+      "emotion": "raw aching heartbreak, sincere emotional gravity without dragging",
+      "pause_after": 0.10,
+      "highlight_words": ["STOLE", "SCAR", "MASK"]
+    },
+    {
+      "id": "b08_forge",
+      "text": "So Victor sealed his grief behind cold iron and tore open space.",
+      "emotion": "fierce grim determination, driving intense momentum",
+      "pause_after": 0.07,
+      "highlight_words": ["SEALED", "IRON", "SPACE"]
+    },
+    {
+      "id": "b09_cabin",
+      "text": "Through the portal stood another Tony, laughing with a happy little daughter.",
+      "emotion": "warm bittersweet wonder, vivid tender contrast",
+      "pause_after": 0.07,
+      "highlight_words": ["ANOTHER", "LAUGHING", "DAUGHTER"]
+    },
+    {
+      "id": "b10_rain",
+      "text": "Outside in freezing rain, Doom reached for the warm glass, and froze.",
+      "emotion": "quiet aching longing, intimate heartfelt delivery, crisp ending on froze",
+      "pause_after": 0.10,
+      "highlight_words": ["RAIN", "GLASS", "FROZE"]
+    },
+    {
+      "id": "b11_reframe",
+      "text": "He wasn't hunting Iron Man. He was hunting the life they stole.",
+      "emotion": "powerful emotional realization, clear resonant sincerity",
+      "pause_after": 0.16,
+      "highlight_words": ["HUNTING", "LIFE", "STOLE"]
+    },
+    {
+      "id": "b12_kick",
+      "text": "Until one stormy night, Doom kicked open Tony's cabin door!",
+      "emotion": "sudden tense action burst, dramatic punch on kicked open",
+      "pause_after": 0.07,
+      "highlight_words": ["STORMY", "KICKED", "DOOR"]
+    },
+    {
+      "id": "b13_daddy",
+      "text": "Before he could strike, a sleepy little girl hugged his armor, whispering, 'Daddy?'",
+      "emotion": "urgent tension melting suddenly into stunned gentle warmth on Daddy",
+      "pause_after": 0.16,
+      "highlight_words": ["HUGGED", "ARMOR", "DADDY"]
+    },
+    {
+      "id": "b14_payoff",
+      "text": "Doom froze, placed his son's wooden mask in her hands, and vanished into rain.",
+      "emotion": "tender heartbreaking grace, warm emotional resolution, steady sincere finish",
+      "pause_after": 0.06,
+      "highlight_words": ["WOODEN", "HANDS", "RAIN"]
+    }
+  ]
+}

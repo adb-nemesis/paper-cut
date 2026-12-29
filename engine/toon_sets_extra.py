@@ -630,16 +630,41 @@ def draw_doom_wasteland(ctx, tod: str = "night", mood: str = "storm"):
     ink = hexc("#181422")
     if mood == "crimson":
         _vgrad(ctx, 0, 0, W, 1090, hexc("#763654"), hexc("#B55B6A"))
+    elif mood == "emerald":
+        # Luminous emerald-teal storm sky (high-contrast cel look matching Naman's Doom hook!)
+        _vgrad(ctx, 0, 0, W, 1090, hexc("#165A58"), hexc("#46AD8E"))
+    elif mood == "violet":
+        # Electric storm-violet sky for the dramatic unmask reveal!
+        _vgrad(ctx, 0, 0, W, 1090, hexc("#3F2E72"), hexc("#7E62B4"))
     else:
         _vgrad(ctx, 0, 0, W, 1090, hexc("#1F3042"), hexc("#395E68"))
-    # eerie pale crescent/full moon
-    ellipse(ctx, 210, 420, 62, 62)
-    fill_only(ctx, hexc("#FAF0CC"), 0.92)
+    # billowing storm clouds on vibrant moods
+    if mood in ("emerald", "violet"):
+        cc = hexc("#2B8072") if mood == "emerald" else hexc("#5B4490")
+        for cx, cy, rx, ry in ((140, 260, 220, 72), (560, 210, 280, 80), (940, 290, 230, 74),
+                               (320, 460, 260, 66), (780, 490, 250, 68)):
+            ellipse(ctx, cx, cy, rx, ry)
+            fill_only(ctx, cc, 0.45)
+    # eerie glowing moon (extra halo on emerald/violet!)
+    mx_m, my_m = (150, 880) if mood in ("emerald", "violet") else (210, 420)
+    if mood in ("emerald", "violet"):
+        g = cairo.RadialGradient(mx_m, my_m, 40, mx_m, my_m, 260)
+        g.add_color_stop_rgba(0, 1.0, 0.96, 0.78, 0.55)
+        g.add_color_stop_rgba(1, 1.0, 0.96, 0.78, 0.0)
+        ctx.set_source(g)
+        ctx.arc(mx_m, my_m, 260, 0, 2 * math.pi)
+        ctx.fill()
+    ellipse(ctx, mx_m, my_m, 88 if mood in ("emerald", "violet") else 62,
+            88 if mood in ("emerald", "violet") else 62)
+    fill_only(ctx, hexc("#FFF6D6"), 0.96)
     if mood == "crimson":
         ellipse(ctx, 232, 408, 52, 52)
         fill_only(ctx, hexc("#8D445E"))
     # distant dark gothic castle silhouette on the right
-    ccol = hexc("#2A243A") if mood == "crimson" else hexc("#223244")
+    ccol = (hexc("#2A243A") if mood == "crimson"
+            else hexc("#1D4A50") if mood == "emerald"
+            else hexc("#2D2450") if mood == "violet"
+            else hexc("#223244"))
     ctx.move_to(-20, 1090)
     ctx.line_to(160, 760)
     ctx.line_to(380, 920)
@@ -660,17 +685,33 @@ def draw_doom_wasteland(ctx, tod: str = "night", mood: str = "storm"):
         fill_ink(ctx, ccol, lw=2.8, ink=ink)
         for wy in (sy + 48, sy + 108):
             ctx.rectangle(sx + sw * 0.35, wy, sw * 0.3, 28)
-            fill_only(ctx, hexc("#F6D66E"), 0.85)
+            fill_only(ctx, hexc("#FFE070"), 0.92)
     # desolate cratered ground
-    g0 = hexc("#6B3A42") if mood == "crimson" else hexc("#46424A")
-    g1 = hexc("#4A262E") if mood == "crimson" else hexc("#2F2B34")
+    g0 = (hexc("#6B3A42") if mood == "crimson"
+          else hexc("#3E4A4C") if mood == "emerald"
+          else hexc("#4A3E5E") if mood == "violet"
+          else hexc("#46424A"))
+    g1 = (hexc("#4A262E") if mood == "crimson"
+          else hexc("#283034") if mood == "emerald"
+          else hexc("#2F2640") if mood == "violet"
+          else hexc("#2F2B34"))
     _vgrad(ctx, 0, 1090, W, H - 1090, g0, g1)
     # carpet of shattered red-and-gold Iron Man helmets along the floor!
-    helmets = [
-        (95, 1480, 1.05, -24), (220, 1525, 1.15, 18), (345, 1468, 0.95, -14),
-        (730, 1472, 1.0, 26), (860, 1525, 1.18, -22), (985, 1478, 1.05, 15),
-        (140, 1615, 1.25, 32), (310, 1640, 1.2, -28), (775, 1635, 1.22, 22), (935, 1605, 1.2, -16),
-    ]
+    if mood in ("emerald", "violet"):
+        helmets = [
+            (70, 1490, 1.25, -24), (195, 1515, 1.32, 18), (335, 1485, 1.18, -14), (470, 1525, 1.22, 12),
+            (610, 1520, 1.20, -18), (745, 1490, 1.28, 26), (885, 1518, 1.32, -22), (1010, 1488, 1.22, 15),
+            (40, 1620, 1.42, 32), (175, 1645, 1.48, -28), (325, 1615, 1.38, 20), (475, 1655, 1.45, -16),
+            (625, 1640, 1.40, 24), (775, 1620, 1.46, -20), (925, 1645, 1.42, 16), (1045, 1610, 1.35, -30),
+            (110, 1775, 1.58, -18), (275, 1790, 1.62, 26), (455, 1775, 1.55, -24), (635, 1795, 1.60, 18),
+            (815, 1775, 1.58, -14), (975, 1785, 1.55, 28),
+        ]
+    else:
+        helmets = [
+            (95, 1480, 1.05, -24), (220, 1525, 1.15, 18), (345, 1468, 0.95, -14),
+            (730, 1472, 1.0, 26), (860, 1525, 1.18, -22), (985, 1478, 1.05, 15),
+            (140, 1615, 1.25, 32), (310, 1640, 1.2, -28), (775, 1635, 1.22, 22), (935, 1605, 1.2, -16),
+        ]
     for hx, hy, hs, hrot in helmets:
         ctx.save()
         ctx.translate(hx, hy)

@@ -136,29 +136,32 @@ Use `audio_master.mix_dual_masters(custom_bgm_path=…)` only if the user explic
 Any edit to `engine/toon_*.py` or `engine/cast/*.py` → `./bin/render.sh engine/toon_regress.py` must PASS (renders 10 frames of 006 and diffs them against `assets/golden/006`).
 New reusable helpers go into `toon_fx.py` / `engine/cast/` / `toon_sets_extra.py`, then re-run regression.
 
-## v3 "Naman-grade" pipeline (CANDIDATE — opt-in until the user approves it as the new lock)
-Measured gaps vs @iamnamang (6 Shorts): they cut to a fresh framing every **~1.0–2.2 s** (24–53 beats per ~55 s; our v2 009 had 10 shots), their paper relief is **~3× stronger** and fixed to the screen, every actor has a **floor contact shadow**, floors are dressed with small litter, scenes carry **in-world signs**, and memories pop up as **PiP polaroid cards**. Enable everything with one flag:
+## v3 "Naman-grade" Snappy 30fps Pipeline (CANDIDATE — opt-in until user approves as new lock)
+Forensic measurement against 6 real `@iamnamang` Shorts (`_HCt6xQemTk`, `-LhBqMOrmoY`, `1LMe8lTgAsM`, `M7glvE8k7Hc`) showed the real gap was **NOT** heavy paper texture (keep the clean v2 `toon_finish.finish` cel look — **never** use `finish_v3` heavy emboss!), but **pacing, voiceover tempo, and 30fps continuous motion**:
+- **Voiceover pacing (`script.json` + `voice_studio.py`)**: `@iamnamang` runs **~180–210 WPM**, **92–98% speech duty**, **ZERO pauses ≥ 0.50 s** (max gap ~0.35 s). Set `"pacing": "snappy"`, `"tempo": 1.10`, `"max_internal_gap": 0.11` in `script.json` (same English `aiden` voice, auto jump-cut internal silence compression + pitch-preserving 1.10× tempo + tight `0.06–0.10 s` beat pauses, 14–16 punchy short beats, **155–180 words in ~48–54 s**, NO `...` ellipses or `"slow/lingering"` emotion tags).
+- **Smooth 30fps animation + dynamic camera (`Director(..., look="v3", audio_dir=...)`)**:
+  - Uses clean v2 `toon_finish.finish` (no gritty emboss!), soft floor contact shadows, clean stable non-buzzing torn-paper captions (`draw_karaoke_caption_v3`), optional red category tag (`hook_tag`), and NO per-caption `paper_rustle` spam.
+  - Characters animate at **full smooth 30 fps** (`smooth=True`, `alive=1.0`) with subtle continuous breathing/sway, spring pop bounce on `ease="back"`/`"cubic"` keys, livelier walk cycles, and animated `alpha` ghost fades.
+  - Camera uses real continuous travel + fast **`ease="whip"`** zoom-ins on reveals (never frozen holds or invisible `1.035` drifts!), fast hook pull-out (`1.72 -> 1.00` over ~1.8 s), snappy **`0.26–0.30 s`** tear/whip transitions, and **hard cuts (`trans_in=None`)** on warm-vs-cold contrasts.
 ```python
-D = Director(EP_DIR, hook_text="WHY …?", slug="…", look="v3", hook_tag="MARVEL HEADCANON")
-from toon_director import beat_cams
-Shot(..., cams=beat_cams([(t, zoom, fx, fy[, drift]), ...], t_end),   # instant re-framings + slow push
-     bg_blur=2.5,                       # background depth-of-field on close-ups
-     bg_layers=[sign_plate("KAZAMA", x, y), floor_litter(kind="paper"|"pebble"|"leaf"|"toys"), sun_disk(), plane_cross()],
+D = Director(EP_DIR, hook_text="WHY …?", slug="…", look="v3", hook_tag="MARVEL HEADCANON", audio_dir="audio_v3")
+from toon_director import beat_cams, Cam
+Shot(...,
+     cams=[Cam(t0, 1.12, 540, 1150, "linear"), Cam(t_reveal, 2.38, 540, face_y, "whip"), ...],
+     bg_layers=[sign_plate("…", x, y), floor_litter(kind="paper"|"pebble"|"leaf"|"toys"),
+                storm_lightning([t1, t2]), portal_vortex(cx, cy, t0), unroll_banner([...], x, y, ...)],
+     overlays=[reveal_flash(t0), glass_shards(x, y, t0), anger_vein(x, y, t0), polaroid_card(mini_scene(...), ...)],
      fg_layers=[(1.3, fg_doorframe("left"|"right", t_from=…)), (1.25, fg_plant()), (1.2, fg_railing())],
-     strip=[("london_street", {}), ("bean_flat", {})],   # wide stage -> real horizontal tracking pans (fx up to 2160)
-                                        # seams between sets are hard cuts: hide them behind fg_doorframe(x=1080-60)
-     trans_in="whip_lr"|"whip_rl"|"dissolve"|"zigzag_split"|"tb"|"bt"|"tear_slide_lr"|"iris_portal"|"split")
-K(t, "kneel", ..., ease="dissolve", dur=0.2)   # pose cross-dissolve for big stance changes (stand -> kneel)
+     trans_in="whip_lr"|"whip_rl"|"tear_slide_lr"|"tear_slide_rl"|"zigzag_split"|"iris_portal"|"split"|None,
+     trans_dur=0.28)
 ```
 v3 staging rules (in addition to Stage 4):
-- **Beat cadence**: a new framing every 1.2–2.2 s (target 26–36 beats per 55 s). Inside one location, cut between wide / medium / close / insert with `beat_cams` instead of holding one wide.
-- **Every scene gets at least one insert** (hero prop, hands, face, window, sign) and the twist gets an extreme close-up (zoom 2.2–2.4 on the face, `shock_ticks`).
-- **Ground everything**: contact shadows are automatic; add `floor_litter` to every floor set and `sign_plate`/`citation_tag` where a label tells the story faster than words.
-- **Callbacks** use `polaroid_card(mini_scene(char, pose, expr), …)` popped over the live scene, not a new full shot.
-- **One in-world line** per episode may use `speech_bubble("Daddy?", …)`; shouts stay `callout`.
-- **Foreground occluders** (`fg_doorframe`, `fg_plant`, `fg_railing`) for peeking / exit shots; show them only in the beat that needs them (`t_from`).
-- **Foley over rustle**: v3 drops the per-caption rustle; schedule action foley on the word: `doorbell knock door_creak glass_crack thunder step riser sparkle` (+ v2 `pop thump boom heartbeat chime whoosh paper_rustle`). Transition sounds are automatic (rip / whoosh / glass crack).
-- QA: same gates; additionally run `--strip` across every insert and the twist, and compare one frame side by side with a real reference frame (`ffmpeg -ss T -i ref.mp4 -frames:v 1`), never from memory.
+- **True visual density (14–18 distinct staged beats per ~52 s, ~1.8–3.0 s/beat)**: give every sentence a NEW visible physical action (walking, lunging, flash-masked unmasking, shattering glass, fading translucent ghosts `alpha=0.56->0.0`, spinning vortex, door kick, hug) rather than cropping one static standing pose.
+- **No dead frames**: target `p50_diff_mid ≥ 3.5`, `static_pct ≤ 15%`, `active_fps ≥ 29.0`, `wpm_overall ~185–205`, `gaps ≥ 0.50 s = 0`.
+- **Bright high-contrast sets**: use vibrant night skies (`doom_wasteland` `mood="emerald"` / `"violet"`, glowing moons, dense props) and cream-white `shock_ticks(col="#FFF6D6")` on dark skies.
+- **One in-world speech bubble** (`speech_bubble("Daddy?", …)`) timed to clear BEFORE a whip-zoom onto another character's face; shouts stay `callout`.
+- **Foley over rustle**: no per-caption rustle; schedule crisp action foley on the word (`doorbell knock door_creak glass_crack thunder step riser sparkle pop thump boom heartbeat chime whoosh`). Transition SFX are automatic.
+- QA: run `--check` (30 frames) + `--strip` across hook, reveal, ghost/insert, and twist; verify `toon_regress.py` PASSES.
 
 ## Engine map
 - `engine/toon_rig.py`: cairo primitives, tears and blush, 2-bone IK, `Key` / `ActorTrack` (hold-and-snap, 12 fps stepping, blink, breath, talk, walk, sob)
@@ -172,7 +175,8 @@ v3 staging rules (in addition to Stage 4):
 - Template: `templates/episode_template/` · Reused: `voice_studio.py`, `audio_master.py`, `paper_transitions.py`, captions/hook in `watercolor_paper_studio.py`, `cutout_studio.FFmpegVideoWriter`
 
 ## Changelog
-- **v3.0-candidate (2026-12-29)**: forensic comparison against 6 real @iamnamang Shorts (frames extracted with ffmpeg, side-by-side with our 006 on the same night-room scene). Added the opt-in `look="v3"` pipeline (cold-press emboss finish, contact shadows, key-light shading, background DOF, stable textured captions, masking-tape hook + tag, wide-strip pans + parallax fg layers, dissolve/whip/zig-zag transitions, PiP/sign/citation/shock/sound-ring/drop-bounce/plane/litter/light-shaft FX, diegetic foley) and `beat_cams()` pacing. Proof cut: `episodes/009-…/render_episode_v3.py` (~32 beats vs 10). v2 regression still PASSES; goldens untouched pending approval.
+- **v3.1-candidate (2026-12-29)**: removed rejected embossed paper texture (`look="v3"` now uses the clean v2 `toon_finish.finish` cel look + clean non-textured stable captions) and fixed the true pacing/animation gap measured from 10fps strips & Whisper alignment of `@iamnamang`: added `voice_studio.py` `"pacing": "snappy"` mode (jump-cut internal silence compression + pitch-preserving 1.10× tempo + tight 0.06–0.10 s beat pauses -> ~195 WPM, 0 pauses ≥ 0.5 s); upgraded `look="v3"` to smooth 30 fps `alive` character animation, dynamic camera travel + `ease="whip"` zoom-ins, snappy 0.26–0.30 s transitions + hard cuts, vibrant `emerald`/`violet` wasteland moods, and animated FX (`reveal_flash`, `storm_lightning`, `glass_shards`, `portal_vortex`, `unroll_banner`, `anger_vein`, ghost alpha fades). Proof cut: `episodes/009-…/render_episode_v3.py` + `script_v3.json` (52.1 s, 194.6 WPM, 29.5 active fps, 6.5% static frames vs 54.9% previously). Ep 006 v2 golden regression passes 10/10 at 0.0 diff.
+- **v3.0-candidate (2026-12-29)**: initial forensic pass against 6 real @iamnamang Shorts (contact shadows, wide-strip pans, parallax fg layers, dissolve/whip/zig-zag transitions, PiP/sign/citation/shock/drop-bounce/litter FX, diegetic foley; embossed texture superseded by v3.1).
 - **v2.2 (2026-12-25)**: locked the **"Canon Hook, Invented Heart"** storytelling rule (modeled on `_HCt6xQemTk` + `1LMe8lTgAsM`); rewrote Dr. Doom (009) around Tony's face / lost family / wooden toy mask / rainy cabin window / "Daddy?" twist; added portable wrappers (`bin/render.sh`, `bin/voice.sh`, `setup.sh`) for clean multi-device setup.
 - **v2.1 (2026-12-25)**: added modular procedural casts (`engine/cast/`: Tom & Jerry, Mr. Bean & Teddy, Dr. Doom) and 5 recurring procedural sets (`engine/toon_sets_extra.py`) for episodes 007–009.
 - **v2 (2026-12-25)**: procedural rigs + word-synced acting + light finish. Episode 006 approved as visual gold standard.

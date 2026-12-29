@@ -318,8 +318,9 @@ class ActorTrack:
             return ease_out_cubic(u)
         return ease_in_out(u)
 
-    def state_at(self, t_raw: float, env: Optional[Callable[[float], float]] = None) -> Dict[str, Any]:
-        t = step_time(t_raw) if self.stepped else t_raw
+    def state_at(self, t_raw: float, env: Optional[Callable[[float], float]] = None,
+                 smooth: bool = False, alive: float = 0.0) -> Dict[str, Any]:
+        t = t_raw if (smooth or not self.stepped) else step_time(t_raw)
         ks = self.keys
         idx = 0
         for i, k in enumerate(ks):
@@ -333,14 +334,27 @@ class ActorTrack:
             st = blend_state(self._full[idx - 1], self._full[idx], self._ease(k, u))
             if k.gait == "walk":
                 walking = u
+            elif alive > 0.01 and k.ease in ("back", "cubic") and k.dur <= 0.35:
+                # Lively cutout pop arc on snap/back keys (subtle vertical bounce + micro tilt)
+                arc = math.sin(clamp(u) * math.pi)
+                st["bob"] = st.get("bob", 0.0) - arc * (12.0 if k.ease == "back" else 6.0) * alive
         # ---- idle life ----
         ph = self.seed * 1.7
-        st["breath"] = math.sin(2 * math.pi * 0.33 * t + ph)
+        st["breath"] = math.sin(2 * math.pi * (0.45 if alive > 0.01 else 0.33) * t + ph)
+        if alive > 0.01 and st.get("lie", 0) <= 0.5:
+            # Continuous subtle 30fps cutout life so characters never read as dead frozen statues
+            sway = math.sin(2 * math.pi * 0.42 * t + ph)
+            nod = math.sin(2 * math.pi * 0.84 * t + ph * 1.3)
+            st["bob"] = st.get("bob", 0.0) + sway * 3.2 * alive
+            st["head_tilt"] = st.get("head_tilt", 0.0) + nod * 1.35 * alive
+            st["lean"] = st.get("lean", 0.0) + sway * 0.9 * alive
         # blink schedule
         blink = 1.0
         if st.get("eyes", "open") == "open" and st.get("can_blink", True):
             period_t = t + hash01(self.seed, "b") * 3.0
-            cyc = 3.1 + hash01(self.seed, int(period_t / 3.1)) * 1.6
+            cyc = 2.6 + hash01(self.seed, int(period_t / 2.6)) * 1.4 if alive > 0.01 else (
+                3.1 + hash01(self.seed, int(period_t / 3.1)) * 1.6
+            )
             local = period_t % cyc
             if local < 1.0 / STEP_FPS:
                 blink = 0.35
@@ -353,30 +367,46 @@ class ActorTrack:
         talking = any(a <= t_raw <= b for a, b in self.talk)
         if talking and env is not None:
             st["talk"] = clamp(env(t) * 1.0)
+            if alive > 0.01:
+                st["head_tilt"] = st.get("head_tilt", 0.0) + st["talk"] * 2.2 * math.sin(t * 14.0) * alive
+                st["bob"] = st.get("bob", 0.0) - st["talk"] * 3.5 * alive
         else:
             st["talk"] = 0.0
         # walk cycle
         if walking is not None:
             cyc = walking * max(1.0, abs(st.get("walk_steps") or 4))
             sw = math.sin(cyc * math.pi * 2)
-            st["leg_l_hip"] = st.get("leg_l_hip", 0) + sw * 22
-            st["leg_r_hip"] = st.get("leg_r_hip", 0) - sw * 22
-            st["leg_l_knee"] = st.get("leg_l_knee", 0) + max(0, sw) * 20
-            st["leg_r_knee"] = st.get("leg_r_knee", 0) + max(0, -sw) * 20
-            st["arm_l_sh"] = st.get("arm_l_sh", 0) - sw * 16
-            st["arm_r_sh"] = st.get("arm_r_sh", 0) + sw * 16
-            st["bob"] = st.get("bob", 0) - abs(sw) * 10
+            if alive > 0.01:
+                st["leg_l_hip"] = st.get("leg_l_hip", 0) + sw * 27
+                st["leg_r_hip"] = st.get("leg_r_hip", 0) - sw * 27
+                st["leg_l_knee"] = st.get("leg_l_knee", 0) + max(0, sw) * 24
+                st["leg_r_knee"] = st.get("leg_r_knee", 0) + max(0, -sw) * 24
+                st["arm_l_sh"] = st.get("arm_l_sh", 0) - sw * 22
+                st["arm_r_sh"] = st.get("arm_r_sh", 0) + sw * 22
+                st["bob"] = st.get("bob", 0) - abs(sw) * 16
+            else:
+                st["leg_l_hip"] = st.get("leg_l_hip", 0) + sw * 22
+                st["leg_r_hip"] = st.get("leg_r_hip", 0) - sw * 22
+                st["leg_l_knee"] = st.get("leg_l_knee", 0) + max(0, sw) * 20
+                st["leg_r_knee"] = st.get("leg_r_knee", 0) + max(0, -sw) * 20
+                st["arm_l_sh"] = st.get("arm_l_sh", 0) - sw * 16
+                st["arm_r_sh"] = st.get("arm_r_sh", 0) + sw * 16
+                st["bob"] = st.get("bob", 0) - abs(sw) * 10
         # sob shake
         if st.get("sob", 0) > 0.01:
-            st["bob"] = st.get("bob", 0) + math.sin(t * 2 * math.pi * 3.0) * 5 * st["sob"]
-            st["head_tilt"] = st.get("head_tilt", 0) + math.sin(t * 2 * math.pi * 3.0 + 1) * 1.5 * st["sob"]
+            if alive > 0.01:
+                st["bob"] = st.get("bob", 0) + math.sin(t * 2 * math.pi * 3.2) * 6 * st["sob"]
+                st["head_tilt"] = st.get("head_tilt", 0) + math.sin(t * 2 * math.pi * 3.2 + 1) * 2.0 * st["sob"]
+            else:
+                st["bob"] = st.get("bob", 0) + math.sin(t * 2 * math.pi * 3.0) * 5 * st["sob"]
+                st["head_tilt"] = st.get("head_tilt", 0) + math.sin(t * 2 * math.pi * 3.0 + 1) * 1.5 * st["sob"]
         st["t"] = t
         return st
 
     # ---- v3 helpers -------------------------------------------------------
-    def _dissolve(self, t_raw: float):
+    def _dissolve(self, t_raw: float, smooth: bool = False):
         """(prev_state_idx, u) when inside a Key(ease='dissolve') window, else None."""
-        t = step_time(t_raw) if self.stepped else t_raw
+        t = t_raw if (smooth or not self.stepped) else step_time(t_raw)
         idx = 0
         for i, k in enumerate(self.keys):
             if t >= k.t:
@@ -434,15 +464,16 @@ class ActorTrack:
         ctx.pop_group_to_source()
         ctx.paint()
 
-    def draw(self, ctx, t: float, env=None, shadow: bool = False, shade: float = 0.0):
+    def draw(self, ctx, t: float, env=None, shadow: bool = False, shade: float = 0.0,
+             smooth: bool = False, alive: float = 0.0):
         if not (self.visible[0] <= t < self.visible[1]):
             return
-        st = self.state_at(t, env)
+        st = self.state_at(t, env, smooth=smooth, alive=alive)
         if st.get("alpha", 1.0) <= 0.01:
             return
         if shadow and st.get("shadow", True):
             self.draw_shadow(ctx, st)
-        dz = self._dissolve(t)
+        dz = self._dissolve(t, smooth=smooth)
         if dz is None:
             self._draw_shaded(ctx, st, shade)
             return

@@ -702,11 +702,11 @@ def draw_karaoke_caption_v3(
     ImageDraw.Draw(sh).polygon([(px + 5, py + 9) for px, py in pts], fill=(20, 12, 6, 150))
     layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(radius=7)))
     paper = Image.new("RGBA", (lw_c, lh_c), (0, 0, 0, 0))
-    paper = _texture_paper_layer(paper, pts, seed=cue_index % 7 + 3)
+    ImageDraw.Draw(paper).polygon(pts, fill=(252, 250, 245, 255))
     layer.alpha_composite(paper)
     d = ImageDraw.Draw(layer)
-    # faint fibrous inner edge
-    d.line(pts + [pts[0]], fill=(214, 206, 192, 150), width=2)
+    # clean subtle paper rim (no gritty bumpy noise)
+    d.line(pts + [pts[0]], fill=(224, 218, 208, 140), width=2)
     sp_w = dummy.textlength(" ", font=font)
     total_w = sum(dummy.textlength(wd, font=font) for wd in words) + sp_w * max(0, len(words) - 1)
     cur_x = x0 + (box_w - total_w) * 0.5
@@ -718,12 +718,12 @@ def draw_karaoke_caption_v3(
     tilt = rng.uniform(-1.4, 1.4)
     layer = layer.rotate(tilt, resample=Image.BICUBIC, expand=True)
     age = max(0.0, t - cue_start)
-    if age < 0.14:
-        u = age / 0.14
-        sc = 0.84 + 0.16 * spring_pop(u)
+    if age < 0.10:
+        u = age / 0.10
+        sc = 0.80 + 0.20 * spring_pop(u)
         layer = layer.resize((max(10, int(layer.width * sc)), max(10, int(layer.height * sc))), Image.Resampling.BILINEAR)
         a = np.asarray(layer).copy()
-        a[:, :, 3] = (a[:, :, 3].astype(np.float32) * min(1.0, 0.35 + u)).astype(np.uint8)
+        a[:, :, 3] = (a[:, :, 3].astype(np.float32) * min(1.0, 0.45 + u)).astype(np.uint8)
         layer = Image.fromarray(a, "RGBA")
     canvas.alpha_composite(layer, dest=((w - layer.width) // 2, cy - layer.height // 2))
 
@@ -760,7 +760,8 @@ def draw_hook_tape_v3(canvas: Image.Image, text: str, t: float = 0.0, alpha: flo
     sh = Image.new("RGBA", layer.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).polygon([(px + 4, py + 7) for px, py in pts], fill=(24, 16, 8, int(110 * alpha)))
     layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
-    tape = _texture_paper_layer(Image.new("RGBA", layer.size, (0, 0, 0, 0)), pts, base=(247, 214, 70), strength=14.0, seed=9)
+    tape = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    ImageDraw.Draw(tape).polygon(pts, fill=(249, 217, 68, 252))
     layer.alpha_composite(tape)
     d = ImageDraw.Draw(layer)
     d.text((ox + (bw - tw) // 2 - tb[0], oy + (bh - th) // 2 - tb[1]), text, font=font, fill=(20, 16, 18, 255))
@@ -787,7 +788,7 @@ def draw_speech_bubble(canvas: Image.Image, text: str, cx: float, cy: float, age
         return
     fade = 1.0 if age < duration - 0.2 else max(0.0, (duration - age) / 0.2)
     sc = 0.4 + 0.6 * spring_pop(min(1.0, age / 0.2))
-    font = load_font(54, style="comic")
+    font = load_font(68, style="comic")
     dummy = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     tb = dummy.textbbox((0, 0), text, font=font)
     tw, th = tb[2] - tb[0], tb[3] - tb[1]

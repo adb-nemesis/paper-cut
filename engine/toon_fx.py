@@ -775,3 +775,188 @@ def ambient_dust(n=16, seed=3, strength=0.5, region=(0, 200, 1080, 1500)):
             ctx.set_source_rgba(1.0, 0.96, 0.82, strength * (0.6 + 0.4 * math.sin(t * 1.7 + ph)))
             ctx.fill()
     return fn
+
+
+def reveal_flash(t0: float, dur: float = 0.28, col=(1.0, 1.0, 1.0), peak: float = 0.92):
+    """Snappy peak-and-fade white/colored flash that masks a physical reveal (mask pull, shatter, portal)."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0.0 <= age < dur):
+            return
+        rise = dur * 0.28
+        if age < rise:
+            a = peak * (age / max(1e-4, rise))
+        else:
+            u = (age - rise) / max(1e-4, dur - rise)
+            a = peak * ((1.0 - u) ** 1.6)
+        ctx.save()
+        ctx.set_source_rgba(col[0], col[1], col[2], clamp(a))
+        ctx.paint()
+        ctx.restore()
+    return fn
+
+
+def storm_lightning(times: Sequence[float], dur: float = 0.22, seed: int = 19):
+    """Sky lightning bolts + brief soft sky flash synced to storm beats (bg_layer or overlay)."""
+    ts = list(times)
+
+    def fn(ctx, t):
+        for idx, t0 in enumerate(ts):
+            age = t - t0
+            if not (0.0 <= age < dur):
+                continue
+            u = age / dur
+            a = (1.0 - u) ** 1.2
+            rnd = random.Random(seed + idx * 31)
+            x = rnd.uniform(180, 900)
+            pts = [(x, -20.0)]
+            y = -20.0
+            for step in range(6):
+                y += rnd.uniform(110, 175)
+                x += rnd.uniform(-75, 75)
+                pts.append((x, y))
+            ctx.save()
+            # subtle bright sky flash
+            ctx.set_source_rgba(0.92, 0.94, 1.0, 0.22 * a)
+            ctx.rectangle(0, 0, 1080, 1090)
+            ctx.fill()
+            ctx.move_to(*pts[0])
+            for p in pts[1:]:
+                ctx.line_to(*p)
+            ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.set_source_rgba(0.84, 0.88, 1.0, 0.55 * a)
+            ctx.set_line_width(18)
+            ctx.stroke_preserve()
+            ctx.set_source_rgba(1.0, 1.0, 1.0, 0.98 * a)
+            ctx.set_line_width(6)
+            ctx.stroke()
+            ctx.restore()
+    return fn
+
+
+def glass_shards(x: float, y: float, t0: float, dur: float = 0.72, n: int = 16, seed: int = 7):
+    """Reflective angular glass shards bursting outward on mirror shatter."""
+    rnd = random.Random(seed)
+    shards = [
+        (rnd.uniform(-420, 420), rnd.uniform(-460, 120), rnd.uniform(12, 30),
+         rnd.uniform(0, 6.28), rnd.uniform(-9, 9))
+        for _ in range(n)
+    ]
+
+    def fn(ctx, t):
+        age = t - t0
+        if not (0.0 <= age < dur):
+            return
+        u = age / dur
+        a = clamp((1.0 - u) * 1.4)
+        for vx, vy, sz, r0, vr in shards:
+            px = x + vx * age
+            py = y + vy * age + 980 * age * age
+            ctx.save()
+            ctx.translate(px, py)
+            ctx.rotate(r0 + vr * age)
+            ctx.move_to(-sz * 0.6, -sz * 0.4)
+            ctx.line_to(sz * 0.7, -sz * 0.1)
+            ctx.line_to(sz * 0.1, sz * 0.65)
+            ctx.close_path()
+            fill_ink(ctx, (0.86, 0.95, 1.0), lw=2.0, alpha=0.88 * a)
+            ctx.restore()
+    return fn
+
+
+def portal_vortex(cx: float, cy: float, t0: float, dur: float = 6.0, r_max: float = 225.0,
+                  col_outer: str = "#22C462", col_inner: str = "#B8FFE0"):
+    """Smooth 30fps swirling multiverse portal opening and spinning behind actors."""
+    co = hexc(col_outer)
+    ci = hexc(col_inner)
+
+    def fn(ctx, t):
+        age = t - t0
+        if not (0.0 <= age < dur):
+            return
+        open_k = ease_out_back(clamp(age / 0.35)) if age < 0.35 else 1.0
+        r = r_max * open_k * (0.97 + 0.03 * math.sin(age * 6.0))
+        ctx.save()
+        ctx.translate(cx, cy)
+        # outer radial aura
+        g = cairo.RadialGradient(0, 0, r * 0.2, 0, 0, r * 1.6)
+        g.add_color_stop_rgba(0.0, ci[0], ci[1], ci[2], 0.85)
+        g.add_color_stop_rgba(0.55, co[0], co[1], co[2], 0.55)
+        g.add_color_stop_rgba(1.0, co[0], co[1], co[2], 0.0)
+        ctx.set_operator(cairo.OPERATOR_SCREEN)
+        ctx.set_source(g)
+        ctx.arc(0, 0, r * 1.6, 0, 2 * math.pi)
+        ctx.fill()
+        ctx.set_operator(cairo.OPERATOR_OVER)
+        # dark swirling core
+        ellipse(ctx, 0, 0, r * 0.88, r * 0.88)
+        fill_ink(ctx, (0.08, 0.24, 0.22), lw=4.0, ink=co)
+        # rotating spiral rings
+        for ring in range(4):
+            rr = r * (0.30 + 0.18 * ring)
+            ang0 = age * (3.8 - ring * 0.6) + ring * 1.5
+            ctx.new_sub_path()
+            ctx.arc(0, 0, rr, ang0, ang0 + 4.3)
+            stroke(ctx, lw=8.0 - ring * 1.2, col=ci if ring % 2 == 0 else co, alpha=0.88)
+        # crackling sparks orbiting rim
+        for k in range(8):
+            a = age * 4.5 + k * (math.pi / 4.0)
+            sx = math.cos(a) * (r * 0.98)
+            sy = math.sin(a) * (r * 0.98)
+            ellipse(ctx, sx, sy, 8, 8)
+            fill_ink(ctx, (1.0, 0.98, 0.82), lw=1.8, ink=co)
+        ctx.restore()
+    return fn
+
+
+def unroll_banner(lines: Sequence[str], x: float, y: float, w: float = 340, h: float = 460,
+                  t0: float = 0.0, word_times: Optional[Sequence[float]] = None, dur: float = 0.34,
+                  bg: str = "#228B44", border: str = "#DFB23B", text_col=(255, 248, 224)):
+    """Animated hanging scroll/banner that smoothly unrolls downward while lines pop in sequentially."""
+    wt = list(word_times) if word_times else [t0 + dur * (0.5 + 0.45 * i) for i in range(len(lines))]
+
+    def fn(ctx, t):
+        if t < t0 - 0.5:
+            return
+        u = clamp((t - t0) / max(1e-3, dur))
+        cur_h = 26.0 + (h - 26.0) * (1.0 - (1.0 - u) ** 3)
+        ctx.save()
+        # hanging rod
+        ctx.rectangle(x - w * 0.56, y - 16, w * 1.12, 22)
+        fill_ink(ctx, hexc(border), lw=3.0)
+        # unrolling cloth body
+        ctx.rectangle(x - w * 0.5, y + 4, w, cur_h)
+        fill_ink(ctx, hexc(bg), lw=3.6)
+        ctx.rectangle(x - w * 0.5 + 14, y + 14, w - 28, max(4.0, cur_h - 20))
+        stroke(ctx, lw=3.0, col=hexc(border), alpha=0.85)
+        ctx.restore()
+        # sequential text pops
+        if lines and u > 0.35:
+            step_y = min(92.0, (h - 70) / max(1, len(lines)))
+            for i, ln in enumerate(lines):
+                ti = wt[min(i, len(wt) - 1)]
+                if t >= ti:
+                    pop_k = _pop(t - ti, 0.16)
+                    sz = max(12, int(52 * pop_k))
+                    draw_text(ctx, ln, x, y + 72 + i * step_y, size=sz, col=text_col, style="banner")
+    return fn
+
+
+def anger_vein(x: float, y: float, t0: float, dur: float = 1.2, size: float = 1.0):
+    """Pulsing cartoon red anger-vein mark popping beside a frustrated character's head."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0.0 <= age < dur):
+            return
+        k = _pop(age, 0.14) * size * (1.0 + 0.08 * math.sin(age * 20.0))
+        a = clamp((dur - age) / 0.18)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(k, k)
+        for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            ctx.move_to(dx * 24, dy * 6)
+            ctx.curve_to(dx * 8, dy * 8, dx * 8, dy * 8, dx * 6, dy * 24)
+            stroke(ctx, lw=5.5, col=hexc("#E2322A"), alpha=a)
+        ctx.restore()
+    return fn
