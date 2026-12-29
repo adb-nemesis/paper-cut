@@ -136,6 +136,30 @@ Use `audio_master.mix_dual_masters(custom_bgm_path=…)` only if the user explic
 Any edit to `engine/toon_*.py` or `engine/cast/*.py` → `./bin/render.sh engine/toon_regress.py` must PASS (renders 10 frames of 006 and diffs them against `assets/golden/006`).
 New reusable helpers go into `toon_fx.py` / `engine/cast/` / `toon_sets_extra.py`, then re-run regression.
 
+## v3 "Naman-grade" pipeline (CANDIDATE — opt-in until the user approves it as the new lock)
+Measured gaps vs @iamnamang (6 Shorts): they cut to a fresh framing every **~1.0–2.2 s** (24–53 beats per ~55 s; our v2 009 had 10 shots), their paper relief is **~3× stronger** and fixed to the screen, every actor has a **floor contact shadow**, floors are dressed with small litter, scenes carry **in-world signs**, and memories pop up as **PiP polaroid cards**. Enable everything with one flag:
+```python
+D = Director(EP_DIR, hook_text="WHY …?", slug="…", look="v3", hook_tag="MARVEL HEADCANON")
+from toon_director import beat_cams
+Shot(..., cams=beat_cams([(t, zoom, fx, fy[, drift]), ...], t_end),   # instant re-framings + slow push
+     bg_blur=2.5,                       # background depth-of-field on close-ups
+     bg_layers=[sign_plate("KAZAMA", x, y), floor_litter(kind="paper"|"pebble"|"leaf"|"toys"), sun_disk(), plane_cross()],
+     fg_layers=[(1.3, fg_doorframe("left"|"right", t_from=…)), (1.25, fg_plant()), (1.2, fg_railing())],
+     strip=[("london_street", {}), ("bean_flat", {})],   # wide stage -> real horizontal tracking pans (fx up to 2160)
+                                        # seams between sets are hard cuts: hide them behind fg_doorframe(x=1080-60)
+     trans_in="whip_lr"|"whip_rl"|"dissolve"|"zigzag_split"|"tb"|"bt"|"tear_slide_lr"|"iris_portal"|"split")
+K(t, "kneel", ..., ease="dissolve", dur=0.2)   # pose cross-dissolve for big stance changes (stand -> kneel)
+```
+v3 staging rules (in addition to Stage 4):
+- **Beat cadence**: a new framing every 1.2–2.2 s (target 26–36 beats per 55 s). Inside one location, cut between wide / medium / close / insert with `beat_cams` instead of holding one wide.
+- **Every scene gets at least one insert** (hero prop, hands, face, window, sign) and the twist gets an extreme close-up (zoom 2.2–2.4 on the face, `shock_ticks`).
+- **Ground everything**: contact shadows are automatic; add `floor_litter` to every floor set and `sign_plate`/`citation_tag` where a label tells the story faster than words.
+- **Callbacks** use `polaroid_card(mini_scene(char, pose, expr), …)` popped over the live scene, not a new full shot.
+- **One in-world line** per episode may use `speech_bubble("Daddy?", …)`; shouts stay `callout`.
+- **Foreground occluders** (`fg_doorframe`, `fg_plant`, `fg_railing`) for peeking / exit shots; show them only in the beat that needs them (`t_from`).
+- **Foley over rustle**: v3 drops the per-caption rustle; schedule action foley on the word: `doorbell knock door_creak glass_crack thunder step riser sparkle` (+ v2 `pop thump boom heartbeat chime whoosh paper_rustle`). Transition sounds are automatic (rip / whoosh / glass crack).
+- QA: same gates; additionally run `--strip` across every insert and the twist, and compare one frame side by side with a real reference frame (`ffmpeg -ss T -i ref.mp4 -frames:v 1`), never from memory.
+
 ## Engine map
 - `engine/toon_rig.py`: cairo primitives, tears and blush, 2-bone IK, `Key` / `ActorTrack` (hold-and-snap, 12 fps stepping, blink, breath, talk, walk, sob)
 - `engine/toon_cast.py` + `engine/cast/`: `Biped`, `Doraemon`, `Nobita`, `Tom`, `Jerry`, `OwnerLegs`, `MrBean`, `Teddy`, `DrDoom`, `TonyVictor`, `DoomWife`, `DoomSon`, `YoungVictor`, `LatveriaChild`, `PROPS`, `CAST`
@@ -148,6 +172,7 @@ New reusable helpers go into `toon_fx.py` / `engine/cast/` / `toon_sets_extra.py
 - Template: `templates/episode_template/` · Reused: `voice_studio.py`, `audio_master.py`, `paper_transitions.py`, captions/hook in `watercolor_paper_studio.py`, `cutout_studio.FFmpegVideoWriter`
 
 ## Changelog
+- **v3.0-candidate (2026-12-29)**: forensic comparison against 6 real @iamnamang Shorts (frames extracted with ffmpeg, side-by-side with our 006 on the same night-room scene). Added the opt-in `look="v3"` pipeline (cold-press emboss finish, contact shadows, key-light shading, background DOF, stable textured captions, masking-tape hook + tag, wide-strip pans + parallax fg layers, dissolve/whip/zig-zag transitions, PiP/sign/citation/shock/sound-ring/drop-bounce/plane/litter/light-shaft FX, diegetic foley) and `beat_cams()` pacing. Proof cut: `episodes/009-…/render_episode_v3.py` (~32 beats vs 10). v2 regression still PASSES; goldens untouched pending approval.
 - **v2.2 (2026-12-25)**: locked the **"Canon Hook, Invented Heart"** storytelling rule (modeled on `_HCt6xQemTk` + `1LMe8lTgAsM`); rewrote Dr. Doom (009) around Tony's face / lost family / wooden toy mask / rainy cabin window / "Daddy?" twist; added portable wrappers (`bin/render.sh`, `bin/voice.sh`, `setup.sh`) for clean multi-device setup.
 - **v2.1 (2026-12-25)**: added modular procedural casts (`engine/cast/`: Tom & Jerry, Mr. Bean & Teddy, Dr. Doom) and 5 recurring procedural sets (`engine/toon_sets_extra.py`) for episodes 007–009.
 - **v2 (2026-12-25)**: procedural rigs + word-synced acting + light finish. Episode 006 approved as visual gold standard.

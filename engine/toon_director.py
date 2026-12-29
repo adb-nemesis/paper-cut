@@ -26,9 +26,9 @@ import audio_master as am  # noqa: E402
 import cutout_studio as cs  # noqa: E402
 import paper_transitions as pt  # noqa: E402
 import watercolor_paper_studio as wps  # noqa: E402
-from toon_finish import finish  # noqa: E402
+from toon_finish import finish, finish_v3  # noqa: E402
 from toon_rig import ActorTrack, cairo, clamp, ease_in_out  # noqa: E402
-from toon_sets import paint_set, render_foreground, render_set  # noqa: E402
+from toon_sets import paint_set, render_foreground, render_set, render_set_blurred  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 
@@ -40,6 +40,21 @@ class Cam:
     fx: float = 540.0     # focus point in stage px
     fy: float = 960.0
     ease: str = "inout"
+
+
+def beat_cams(segs, t_end: float, drift: float = 1.035) -> List["Cam"]:
+    """v3 pacing helper. segs = [(t, zoom, fx, fy[, drift]), ...] visual beats. Each beat is an INSTANT cut
+    to a new framing that then slowly pushes in (zoom *= drift) until the next beat. Reference cadence:
+    a fresh framing every ~1.0-2.2 s."""
+    cams: List[Cam] = []
+    segs = sorted(segs, key=lambda s: s[0])
+    for i, sg in enumerate(segs):
+        t, z, fx, fy = sg[:4]
+        d = sg[4] if len(sg) > 4 else drift
+        t_next = segs[i + 1][0] if i + 1 < len(segs) else t_end
+        cams.append(Cam(t, z, fx, fy, "linear"))
+        cams.append(Cam(max(t + 0.01, t_next - 0.002), z * d, fx, fy, "linear"))
+    return cams
 
 
 @dataclass
@@ -60,13 +75,28 @@ class Shot:
     trans_dur: float = 0.42
     flashback: float = 0.0
     fg: bool = True
+    # ---- v3 (ignored by look="v2" except where noted) ----
+    bg_blur: float = 0.0                                                  # background depth-of-field (stage px)
+    strip: Optional[List[Tuple[str, Dict[str, Any]]]] = None              # wide panning stage: [(set, kw), ...]
+    bg_layers: List[Callable] = field(default_factory=list)               # fn(ctx, t) after set, before actors
+    fg_layers: List[Tuple[float, Callable]] = field(default_factory=list) # (parallax, fn(ctx, t)) after actors
+    shade: Optional[float] = None                                         # override character key-light shading
+    finish_kw: Dict[str, Any] = field(default_factory=dict)               # per-shot finish overrides
+
+    @property
+    def stage_w(self) -> float:
+        return W * len(self.strip) if self.strip else W
 
 
 class Director:
-    def __init__(self, ep_dir: str, hook_text: str = "", slug: str = "episode"):
+    def __init__(self, ep_dir: str, hook_text: str = "", slug: str = "episode", look: str = "v2",
+                 hook_tag: str = ""):
         self.ep_dir = ep_dir
         self.slug = slug
         self.hook_text = hook_text
+        self.hook_tag = hook_tag
+        self.look = look
+        self.v3 = look == "v3"
         with open(os.path.join(ep_dir, "audio", "voice_timing.json"), "r", encoding="utf-8") as f:
             self.vt = json.load(f)
         self.words = self.vt["words"]
@@ -134,7 +164,8 @@ class Director:
         zoom, fx, fy = self.cam_at(shot, t)
         zoom = max(1.0, zoom)
         hw, hh = W / 2 / zoom, H / 2 / zoom
-        fx = min(max(fx, hw), W - hw)
+        SW = shot.stage_w if self.v3 else W
+        fx = min(max(fx, hw), SW - hw)
         fy = min(max(fy, hh), H - hh)
         sx = sy = 0.0
         for ts, amp in shot.shakes:
@@ -147,20 +178,43 @@ class Director:
         ctx.translate(W / 2 + sx, H / 2 + sy)
         ctx.scale(zoom, zoom)
         ctx.translate(-fx, -fy)
-        paint_set(ctx, render_set(shot.set, shot.tod, **shot.set_kw))
+        if self.v3 and shot.strip:
+            for i, (nm, kw) in enumerate(shot.strip):
+                ctx.save()
+                ctx.translate(i * W, 0)
+                paint_set(ctx, render_set_blurred(nm, shot.tod, shot.bg_blur, **kw))
+                ctx.restore()
+        elif self.v3 and shot.bg_blur > 0.05:
+            paint_set(ctx, render_set_blurred(shot.set, shot.tod, shot.bg_blur, **shot.set_kw))
+        else:
+            paint_set(ctx, render_set(shot.set, shot.tod, **shot.set_kw))
+        if self.v3:
+            for fn in shot.bg_layers:
+                fn(ctx, t)
+        shade = (shot.shade if shot.shade is not None else 0.7) if self.v3 else 0.0
         items: List[Tuple[int, int, Callable]] = []
         for i, a in enumerate(shot.actors):
-            items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env))))
+            if self.v3:
+                items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env, shadow=True, shade=shade))))
+            else:
+                items.append((a.z, i, (lambda a=a: a.draw(ctx, t, self._env))))
         for j, (z, fn) in enumerate(shot.props):
             items.append((z, 1000 + j, (lambda fn=fn: fn(ctx, t))))
         for _, _, fn in sorted(items, key=lambda x: (x[0], x[1])):
             fn()
         for fn in shot.overlays:
             fn(ctx, t)
+        if self.v3 and shot.fg_layers:
+            c0 = sorted(shot.cams, key=lambda c: c.t)[0] if shot.cams else Cam(shot.t0)
+            for p, fn in shot.fg_layers:
+                ctx.save()
+                ctx.translate(-(fx - c0.fx) * (p - 1.0), -(fy - c0.fy) * (p - 1.0) * 0.5)
+                fn(ctx, t)
+                ctx.restore()
         ctx.restore()
         surf.flush()
         arr = np.frombuffer(surf.get_data(), dtype=np.uint8).reshape(oh, ow, 4)[:, :, [2, 1, 0]].copy()
-        if shot.fg:
+        if shot.fg and not (self.v3 and shot.strip):
             fg = render_foreground(shot.tod, shot.set)
             if scale != 1.0:
                 fg = fg.resize((ow, oh), Image.BILINEAR)
@@ -169,7 +223,10 @@ class Director:
             layer = Image.new("RGBA", (ow, oh), (0, 0, 0, 0))
             layer.paste(fg, (-off, 0), fg)
             arr = np.asarray(Image.alpha_composite(base, layer).convert("RGB"))
-        out = finish(arr, tod=shot.tod, flashback=shot.flashback, t=t)
+        if self.v3:
+            out = finish_v3(arr, tod=shot.tod, flashback=shot.flashback, t=t, **shot.finish_kw)
+        else:
+            out = finish(arr, tod=shot.tod, flashback=shot.flashback, t=t)
         img = Image.fromarray(out, "RGB")
         if shot.screen_fx:
             rgba = img.convert("RGBA")
@@ -199,21 +256,33 @@ class Director:
         hook_end = self.shots[0].t1 + 0.3
         if self.hook_text and t < hook_end:
             a = 1.0 if t < hook_end - 0.3 else max(0.0, (hook_end - t) / 0.3)
-            wps.draw_naman_hook_tape(rgba, self.hook_text, t=t, alpha=a)
+            if self.v3:
+                wps.draw_hook_tape_v3(rgba, self.hook_text, t=t, alpha=a, tag=self.hook_tag)
+            else:
+                wps.draw_naman_hook_tape(rgba, self.hook_text, t=t, alpha=a)
         for ci, c in enumerate(self.cues):
             if c["start"] - 0.04 <= t <= c["display_end"]:
-                wps.draw_karaoke_naman_caption(rgba, items=c["items"], t=t, cue_start=c["start"], cue_index=ci, y_ratio=0.748)
+                if self.v3:
+                    wps.draw_karaoke_caption_v3(rgba, items=c["items"], t=t, cue_start=c["start"], cue_index=ci)
+                else:
+                    wps.draw_karaoke_naman_caption(rgba, items=c["items"], t=t, cue_start=c["start"], cue_index=ci,
+                                                   y_ratio=0.748)
                 break
         return rgba.convert("RGB")
 
     # ---- audio ----
+    TRANS_SFX = {"dissolve": ("whoosh", 0.35), "whip_lr": ("whoosh", 0.7), "whip_rl": ("whoosh", 0.7),
+                 "zigzag_split": ("glass_crack", 0.55), "tb": ("paper_rip", 0.7), "bt": ("paper_rip", 0.7)}
+
     def build_sfx(self) -> List[Dict]:
         ev = list(self.sfx)
         for i, s in enumerate(self.shots):
             if i > 0 and s.trans_in:
-                ev.append({"time": max(0.0, s.t0 - 0.03), "type": "paper_rip", "gain": 0.7})
-        for c in self.cues:
-            ev.append({"time": c["start"], "type": "paper_rustle", "gain": 0.16})
+                kind, gain = self.TRANS_SFX.get(s.trans_in, ("paper_rip", 0.7)) if self.v3 else ("paper_rip", 0.7)
+                ev.append({"time": max(0.0, s.t0 - 0.03), "type": kind, "gain": gain})
+        if not self.v3:   # v3: no per-caption rustle spam (reference keeps the bed clean for VO + foley)
+            for c in self.cues:
+                ev.append({"time": c["start"], "type": "paper_rustle", "gain": 0.16})
         return ev
 
     # ---- outputs ----

@@ -328,7 +328,7 @@ class ActorTrack:
         st = dict(self._full[idx])
         walking = None
         k = ks[idx]
-        if idx > 0 and k.t <= t < k.t + k.dur:
+        if idx > 0 and k.t <= t < k.t + k.dur and k.ease != "dissolve":
             u = (t - k.t) / max(1e-3, k.dur)
             st = blend_state(self._full[idx - 1], self._full[idx], self._ease(k, u))
             if k.gait == "walk":
@@ -373,10 +373,91 @@ class ActorTrack:
         st["t"] = t
         return st
 
-    def draw(self, ctx, t: float, env=None):
+    # ---- v3 helpers -------------------------------------------------------
+    def _dissolve(self, t_raw: float):
+        """(prev_state_idx, u) when inside a Key(ease='dissolve') window, else None."""
+        t = step_time(t_raw) if self.stepped else t_raw
+        idx = 0
+        for i, k in enumerate(self.keys):
+            if t >= k.t:
+                idx = i
+        k = self.keys[idx]
+        if idx > 0 and k.ease == "dissolve" and k.t <= t < k.t + k.dur:
+            return idx, clamp((t - k.t) / max(1e-3, k.dur))
+        return None
+
+    def _char_height(self) -> float:
+        return abs(getattr(self.char, "neck", (0, -480))[1]) * 1.45
+
+    def draw_shadow(self, ctx, st: Dict[str, Any]):
+        """Soft oval contact shadow on the floor under the feet (reference: every actor/prop is grounded)."""
+        s = st.get("s", 1.0)
+        base = getattr(self.char, "shadow_rx", None) or max(70.0, abs(self.char.shoulder[0]) * 1.65)
+        rx = base * s * (2.3 if st.get("lie", 0) > 0.5 else 1.0) * (1.15 if st.get("sit", 0) > 0.5 else 1.0)
+        lift = max(0.0, -st.get("bob", 0.0)) * s
+        k = max(0.45, 1.0 - lift / 240.0)
+        rx *= k
+        ry = rx * 0.20
+        a = 0.30 * st.get("alpha", 1.0) * k
+        x, y = st["x"], st["y"] + 4 * s
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(rx, ry)
+        g = cairo.RadialGradient(0, 0, 0.0, 0, 0, 1.0)
+        g.add_color_stop_rgba(0.0, 0.16, 0.09, 0.06, a)
+        g.add_color_stop_rgba(0.6, 0.16, 0.09, 0.06, a * 0.75)
+        g.add_color_stop_rgba(1.0, 0.16, 0.09, 0.06, 0.0)
+        ctx.set_source(g)
+        ctx.arc(0, 0, 1.0, 0, 2 * math.pi)
+        ctx.fill()
+        ctx.restore()
+
+    def _draw_shaded(self, ctx, st: Dict[str, Any], shade: float):
+        """Draw the character with a soft key-light pass clipped to its own pixels (OPERATOR_ATOP)."""
+        if shade <= 0.01:
+            self.char.draw(ctx, st)
+            return
+        s = st.get("s", 1.0)
+        hgt = self._char_height() * s
+        x, y = st["x"], st["y"]
+        ctx.push_group()
+        self.char.draw(ctx, st)
+        ctx.set_operator(cairo.OPERATOR_ATOP)
+        # key light from screen top-left (window side): warm highlight up top, cool-warm shade at the feet
+        g = cairo.LinearGradient(x - hgt * 0.35, y - hgt, x + hgt * 0.25, y)
+        g.add_color_stop_rgba(0.0, 1.0, 0.93, 0.78, 0.10 * shade)
+        g.add_color_stop_rgba(0.45, 1.0, 0.93, 0.78, 0.0)
+        g.add_color_stop_rgba(0.62, 0.22, 0.12, 0.16, 0.0)
+        g.add_color_stop_rgba(1.0, 0.22, 0.12, 0.16, 0.20 * shade)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.pop_group_to_source()
+        ctx.paint()
+
+    def draw(self, ctx, t: float, env=None, shadow: bool = False, shade: float = 0.0):
         if not (self.visible[0] <= t < self.visible[1]):
             return
         st = self.state_at(t, env)
         if st.get("alpha", 1.0) <= 0.01:
             return
-        self.char.draw(ctx, st)
+        if shadow and st.get("shadow", True):
+            self.draw_shadow(ctx, st)
+        dz = self._dissolve(t)
+        if dz is None:
+            self._draw_shaded(ctx, st, shade)
+            return
+        # pose cross-dissolve (reference uses ~0.2 s dissolves for big stance changes: stand -> kneel)
+        idx, u = dz
+        prev = dict(self._full[idx - 1])
+        for kk in ("breath", "eye_open", "talk", "t"):
+            if kk in st:
+                prev[kk] = st[kk]
+        new = dict(self._full[idx])
+        for kk in ("breath", "eye_open", "talk", "t"):
+            if kk in st:
+                new[kk] = st[kk]
+        for state, a in ((prev, 1.0 - u), (new, u)):
+            ctx.push_group()
+            self._draw_shaded(ctx, state, shade)
+            ctx.pop_group_to_source()
+            ctx.paint_with_alpha(a)

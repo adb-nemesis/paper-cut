@@ -609,6 +609,206 @@ def draw_karaoke_naman_caption(
     canvas.alpha_composite(layer, dest=((w - layer.width) // 2, cy - layer.height // 2))
 
 
+# ---------------------------------------------------------------------------
+# v3 captions + hook tape (opt-in via Director(look="v3")). Calibrated against @iamnamang frames:
+#   - torn strip is STABLE per cue (no 8 fps edge buzz), slight per-cue tilt, real paper tooth
+#   - sits at ~75.6% Y, soft drop shadow, scale+fade pop on entry
+#   - hook = textured masking tape with optional small red category tag ("SPOILER: DOOMSDAY")
+# ---------------------------------------------------------------------------
+_PAPER_TILE: Dict[Tuple[int, int], np.ndarray] = {}
+
+
+def _paper_tile(w: int, h: int, seed: int = 5) -> np.ndarray:
+    key = (w, h, seed)
+    if key not in _PAPER_TILE:
+        rng = np.random.default_rng(seed)
+        a = cv2.resize(rng.normal(0, 1, (max(4, h // 3), max(4, w // 3))).astype(np.float32), (w, h))
+        b = cv2.resize(rng.normal(0, 1, (max(4, h // 9), max(4, w // 9))).astype(np.float32), (w, h))
+        n = 0.6 * a + 0.4 * b
+        gx = cv2.Sobel(n, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(n, cv2.CV_32F, 0, 1, ksize=3)
+        rel = -(gx + gy)
+        _PAPER_TILE[key] = np.clip(rel / (np.std(rel) * 3 + 1e-6), -1, 1).astype(np.float32)
+    return _PAPER_TILE[key]
+
+
+def _torn_poly(x0, y0, box_w, box_h, rng, amp_tb=3.4, amp_lr=6.5):
+    x1, y1 = x0 + box_w, y0 + box_h
+    pts = []
+    n_top = max(18, box_w // 14)
+    for i in range(n_top + 1):
+        pts.append((x0 + box_w * i / float(n_top), y0 + rng.uniform(-amp_tb, amp_tb)))
+    n_side = max(7, box_h // 10)
+    for i in range(1, n_side):
+        pts.append((x1 + rng.uniform(-amp_lr, amp_lr * 0.8), y0 + box_h * i / float(n_side)))
+    for i in range(n_top, -1, -1):
+        pts.append((x0 + box_w * i / float(n_top), y1 + rng.uniform(-amp_tb, amp_tb)))
+    for i in range(n_side - 1, 0, -1):
+        pts.append((x0 + rng.uniform(-amp_lr * 0.8, amp_lr), y0 + box_h * i / float(n_side)))
+    return pts
+
+
+def _texture_paper_layer(layer: Image.Image, mask_poly, base=(250, 247, 240), strength=10.0, seed=5):
+    arr = np.asarray(layer).astype(np.float32)
+    m = Image.new("L", layer.size, 0)
+    ImageDraw.Draw(m).polygon(mask_poly, fill=255)
+    m = np.asarray(m).astype(np.float32) / 255.0
+    tile = _paper_tile(layer.width, layer.height, seed)
+    for c in range(3):
+        arr[:, :, c] = np.where(m > 0, base[c] + tile * strength, arr[:, :, c])
+    arr[:, :, 3] = np.maximum(arr[:, :, 3], m * 255)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def draw_karaoke_caption_v3(
+    canvas: Image.Image,
+    items: List[Dict],
+    t: float,
+    cue_start: float,
+    cue_index: int = 0,
+    y_ratio: float = 0.756,
+):
+    if not items:
+        return
+    w, h = canvas.size
+    cy = int(h * y_ratio)
+    words = [it["text"] for it in items]
+    text = " ".join(words)
+    active_wi = 0
+    for idx, it in enumerate(items):
+        if t >= it["start"] - 0.03:
+            active_wi = idx
+    single = len(words) == 1
+    max_text_w = int(w * 0.70)
+    f_size = int(w * (0.080 if single else 0.070))
+    font = load_font(f_size, style="caption")
+    dummy = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    while f_size >= 34:
+        tb = dummy.textbbox((0, 0), text, font=font)
+        if (tb[2] - tb[0]) <= max_text_w:
+            break
+        f_size -= 3
+        font = load_font(f_size, style="caption")
+    tb = dummy.textbbox((0, 0), text, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    pad_x, pad_y = int(w * 0.036), int(f_size * 0.30)
+    box_w, box_h = min(int(w * 0.86), tw + pad_x * 2), th + pad_y * 2
+    lw_c, lh_c = box_w + 80, box_h + 80
+    x0, y0 = 40, 36
+    rng = random.Random(cue_index * 7919 + 13)          # stable per cue: no edge buzz
+    pts = _torn_poly(x0, y0, box_w, box_h, rng)
+    layer = Image.new("RGBA", (lw_c, lh_c), (0, 0, 0, 0))
+    sh = Image.new("RGBA", (lw_c, lh_c), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).polygon([(px + 5, py + 9) for px, py in pts], fill=(20, 12, 6, 150))
+    layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(radius=7)))
+    paper = Image.new("RGBA", (lw_c, lh_c), (0, 0, 0, 0))
+    paper = _texture_paper_layer(paper, pts, seed=cue_index % 7 + 3)
+    layer.alpha_composite(paper)
+    d = ImageDraw.Draw(layer)
+    # faint fibrous inner edge
+    d.line(pts + [pts[0]], fill=(214, 206, 192, 150), width=2)
+    sp_w = dummy.textlength(" ", font=font)
+    total_w = sum(dummy.textlength(wd, font=font) for wd in words) + sp_w * max(0, len(words) - 1)
+    cur_x = x0 + (box_w - total_w) * 0.5
+    ty = y0 + (box_h - th) * 0.5 - tb[1]
+    for wi, wd in enumerate(words):
+        col = (226, 24, 24, 255) if wi == active_wi else (18, 16, 18, 255)
+        d.text((cur_x, ty), wd, font=font, fill=col)
+        cur_x += dummy.textlength(wd, font=font) + sp_w
+    tilt = rng.uniform(-1.4, 1.4)
+    layer = layer.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    age = max(0.0, t - cue_start)
+    if age < 0.14:
+        u = age / 0.14
+        sc = 0.84 + 0.16 * spring_pop(u)
+        layer = layer.resize((max(10, int(layer.width * sc)), max(10, int(layer.height * sc))), Image.Resampling.BILINEAR)
+        a = np.asarray(layer).copy()
+        a[:, :, 3] = (a[:, :, 3].astype(np.float32) * min(1.0, 0.35 + u)).astype(np.uint8)
+        layer = Image.fromarray(a, "RGBA")
+    canvas.alpha_composite(layer, dest=((w - layer.width) // 2, cy - layer.height // 2))
+
+
+def draw_hook_tape_v3(canvas: Image.Image, text: str, t: float = 0.0, alpha: float = 1.0, tag: str = ""):
+    if not text or alpha <= 0.02:
+        return
+    w, h = canvas.size
+    cy = int(h * 0.118)
+    sc_in = spring_pop(min(1.0, t / 0.26)) if t < 0.26 else 1.0
+    f_size = int(w * 0.060)
+    font = load_font(f_size, style="banner")
+    dummy = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    while f_size > 28:
+        tb = dummy.textbbox((0, 0), text, font=font)
+        if (tb[2] - tb[0]) <= int(w * 0.74):
+            break
+        f_size -= 3
+        font = load_font(f_size, style="banner")
+    tb = dummy.textbbox((0, 0), text, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    pad_x, pad_y = int(w * 0.040), int(th * 0.42)
+    bw, bh = tw + pad_x * 2, th + pad_y * 2
+    tag_h = 0
+    tfont = None
+    if tag:
+        tfont = load_font(int(w * 0.024), style="banner")
+        ttb = dummy.textbbox((0, 0), tag, font=tfont)
+        tag_w, tag_h = (ttb[2] - ttb[0]) + 28, (ttb[3] - ttb[1]) + 16
+    layer = Image.new("RGBA", (bw + 80, bh + tag_h + 90), (0, 0, 0, 0))
+    ox, oy = 40, 40 + tag_h
+    rng = random.Random(77)
+    pts = _torn_poly(ox, oy, bw, bh, rng, amp_tb=1.6, amp_lr=7.0)
+    sh = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).polygon([(px + 4, py + 7) for px, py in pts], fill=(24, 16, 8, int(110 * alpha)))
+    layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
+    tape = _texture_paper_layer(Image.new("RGBA", layer.size, (0, 0, 0, 0)), pts, base=(247, 214, 70), strength=14.0, seed=9)
+    layer.alpha_composite(tape)
+    d = ImageDraw.Draw(layer)
+    d.text((ox + (bw - tw) // 2 - tb[0], oy + (bh - th) // 2 - tb[1]), text, font=font, fill=(20, 16, 18, 255))
+    if tag and tfont is not None:
+        tx0 = ox + (bw - tag_w) // 2
+        ty0 = oy - tag_h + 6
+        d.rectangle((tx0, ty0, tx0 + tag_w, ty0 + tag_h - 4), fill=(206, 38, 34, 255))
+        ttb = dummy.textbbox((0, 0), tag, font=tfont)
+        d.text((tx0 + 14 - ttb[0], ty0 + 6 - ttb[1]), tag, font=tfont, fill=(255, 246, 232, 255))
+    if alpha < 0.999:
+        a = np.asarray(layer).copy()
+        a[:, :, 3] = (a[:, :, 3].astype(np.float32) * alpha).astype(np.uint8)
+        layer = Image.fromarray(a, "RGBA")
+    layer = layer.rotate(-1.6, resample=Image.BICUBIC, expand=True)
+    if abs(sc_in - 1.0) > 0.01:
+        layer = layer.resize((max(10, int(layer.width * sc_in)), max(10, int(layer.height * sc_in))), Image.Resampling.BILINEAR)
+    canvas.alpha_composite(layer, dest=((w - layer.width) // 2, cy - layer.height // 2))
+
+
+def draw_speech_bubble(canvas: Image.Image, text: str, cx: float, cy: float, age: float, duration: float = 1.2,
+                       tail=(-40, 70)):
+    """Small white comic speech bubble with tail ('CHHEE!', 'Daddy?') - pops in, holds, fades."""
+    if age < 0.0 or age > duration:
+        return
+    fade = 1.0 if age < duration - 0.2 else max(0.0, (duration - age) / 0.2)
+    sc = 0.4 + 0.6 * spring_pop(min(1.0, age / 0.2))
+    font = load_font(54, style="comic")
+    dummy = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tb = dummy.textbbox((0, 0), text, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    bw, bh = tw + 56, th + 40
+    pad = 30 + max(abs(tail[0]), abs(tail[1]))
+    layer = Image.new("RGBA", (bw + pad * 2, bh + pad * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x0, y0 = pad, pad
+    a8 = int(255 * fade)
+    cxl, cyl = x0 + bw / 2, y0 + bh / 2
+    tip = (cxl + tail[0], cyl + bh / 2 + tail[1] - 20)
+    d.polygon([(cxl - 22, cyl + bh / 2 - 6), (cxl + 14, cyl + bh / 2 - 6), tip], fill=(40, 28, 22, a8))
+    d.ellipse((x0 - 4, y0 - 4, x0 + bw + 4, y0 + bh + 4), fill=(40, 28, 22, a8))
+    d.polygon([(cxl - 16, cyl + bh / 2 - 8), (cxl + 8, cyl + bh / 2 - 8), (tip[0] + 3, tip[1] - 8)], fill=(255, 252, 244, a8))
+    d.ellipse((x0, y0, x0 + bw, y0 + bh), fill=(255, 252, 244, a8))
+    d.text((x0 + (bw - tw) / 2 - tb[0], y0 + (bh - th) / 2 - tb[1]), text, font=font, fill=(206, 34, 30, a8))
+    nw, nh = max(8, int(layer.width * sc)), max(8, int(layer.height * sc))
+    layer = layer.resize((nw, nh), Image.Resampling.BILINEAR)
+    canvas.alpha_composite(layer, dest=(int(cx - nw / 2), int(cy - nh / 2)))
+
+
 def draw_naman_caption(
     canvas: Image.Image,
     words: List[str],

@@ -147,6 +147,101 @@ def synth_chime(dur: float = 1.30, freqs=(523.25, 659.25, 783.99, 1046.50)) -> n
 
 
 # ---------------------------------------------------------------------------
+# v3 DIEGETIC FOLEY (action-synced, reference-style). All return mono float32 at SR.
+# ---------------------------------------------------------------------------
+def synth_doorbell(dur: float = 1.3) -> np.ndarray:
+    """Classic two-tone 'ding-dong'."""
+    n = int(SR * dur)
+    sig = np.zeros(n, dtype=np.float64)
+    for t0, f in ((0.0, 659.25), (0.42, 523.25)):
+        i0 = int(t0 * SR)
+        tl = np.arange(n - i0) / SR
+        env = np.minimum(tl / 0.006, 1.0) * np.exp(-tl * 3.2)
+        sig[i0:] += (np.sin(2 * np.pi * f * tl) + 0.35 * np.sin(2 * np.pi * f * 2.76 * tl) * np.exp(-tl * 6)) * env * 0.32
+    return sig.astype(np.float32)
+
+
+def synth_knock(dur: float = 0.6) -> np.ndarray:
+    n = int(SR * dur)
+    sig = np.zeros(n, dtype=np.float32)
+    for t0 in (0.0, 0.17, 0.34):
+        k = synth_thump(0.12) * 0.9
+        i0 = int(t0 * SR)
+        sig[i0:i0 + len(k)] += k[: n - i0]
+    return sig
+
+
+def synth_door_creak(dur: float = 0.9, seed: int = 3) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 180 + 140 * np.sin(np.pi * t / dur) + 25 * np.sin(2 * np.pi * 7 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    saw = 2 * ((ph / (2 * np.pi)) % 1.0) - 1
+    grit = (rng.random(n) < 0.04).astype(np.float64) * rng.normal(0, 1, n)
+    sig = _bandpass(saw * 0.6 + grit * 0.5, 300, 2600)
+    env = np.minimum(t / 0.05, 1.0) * np.minimum((dur - t) / 0.12, 1.0)
+    return (sig * env * 0.30).astype(np.float32)
+
+
+def synth_glass_crack(dur: float = 0.7, seed: int = 5) -> np.ndarray:
+    """Sharp crack + tinkling shards (mirror punch, zig-zag split transition)."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    crack = _bandpass(rng.normal(0, 1, n), 2500, 9000) * np.exp(-t * 40)
+    sig = crack * 0.9
+    for _ in range(9):
+        i0 = int(rng.uniform(0.03, dur * 0.7) * SR)
+        f = rng.uniform(2800, 6200)
+        tl = np.arange(n - i0) / SR
+        sig[i0:] += np.sin(2 * np.pi * f * tl) * np.exp(-tl * rng.uniform(18, 40)) * 0.18
+    return (sig * 0.55).astype(np.float32)
+
+
+def synth_thunder(dur: float = 2.4, seed: int = 8) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rumble = _lowpass(rng.normal(0, 1, n), 180)
+    crack = _bandpass(rng.normal(0, 1, n), 800, 5000) * np.exp(-t * 14)
+    mod = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 1.7 * t + rng.uniform(0, 3)))
+    env = np.minimum(t / 0.02, 1.0) * np.exp(-t * 1.4)
+    sig = (rumble * 2.2 * mod + crack * 0.5) * env
+    return (sig / (np.max(np.abs(sig)) + 1e-9) * 0.6).astype(np.float32)
+
+
+def synth_step(dur: float = 0.12, seed: int = 2) -> np.ndarray:
+    """One soft footstep (schedule several for a walk/run)."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    body = _lowpass(rng.normal(0, 1, n), 900) * np.exp(-t * 45)
+    return (body * 0.5 + synth_thump(dur)[:n] * 0.35).astype(np.float32)
+
+
+def synth_riser(dur: float = 1.4, seed: int = 4) -> np.ndarray:
+    """Tension riser into a reveal (rising filtered noise + tone)."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    noise = rng.normal(0, 1, n)
+    lo = _bandpass(noise, 300, 1500)
+    hi = _bandpass(noise, 1500, 7000)
+    f = 220 * (2 ** (u * 1.6))
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    sig = (lo * (1 - u) + hi * u) * 0.5 + tone * 0.15
+    env = u ** 2.2 * np.minimum((dur - t) / 0.03, 1.0)
+    return (sig * env * 0.55).astype(np.float32)
+
+
+def synth_sparkle(dur: float = 0.9) -> np.ndarray:
+    """Bright tiny magic twinkle (prop reveal / gift)."""
+    return synth_chime(dur, freqs=(1318.5, 1760.0, 2093.0, 2637.0)) * 0.6
+
+
+# ---------------------------------------------------------------------------
 # LUSH INDIE SAD-ROCK / BEDROOM-POP BALLAD SYNTHESIZER (sombr 'back to friends' vibe!)
 # ---------------------------------------------------------------------------
 def _karplus_strong_pluck(freq: float, dur: float, decay: float = 0.9965, brightness: float = 0.52, seed: int = 1) -> np.ndarray:
@@ -541,14 +636,23 @@ def mix_dual_masters(
         "boom": synth_boom,
         "heartbeat": synth_heartbeat,
         "chime": synth_chime,
+        "doorbell": synth_doorbell,
+        "knock": synth_knock,
+        "door_creak": synth_door_creak,
+        "glass_crack": synth_glass_crack,
+        "thunder": synth_thunder,
+        "step": synth_step,
+        "riser": synth_riser,
+        "sparkle": synth_sparkle,
     }
+    seeded = ("paper_rip", "paper_rustle", "whoosh", "door_creak", "glass_crack", "thunder", "step", "riser")
     for idx, ev in enumerate(sfx_events):
         t_ev = float(ev.get("time", 0.0))
         kind = ev.get("type", "paper_rustle")
         gain = float(ev.get("gain", 0.72))
         pan = float(ev.get("pan", 0.5))
         fn = synth_map.get(kind, synth_paper_rustle)
-        clip = fn(seed=31 + idx) if kind in ("paper_rip", "paper_rustle", "whoosh") else fn()
+        clip = fn(seed=31 + idx) if kind in seeded else fn()
         start = int(t_ev * SR)
         if 0 <= start < n:
             end = min(n, start + len(clip))

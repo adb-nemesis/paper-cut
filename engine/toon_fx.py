@@ -14,7 +14,7 @@ from typing import Callable, Optional, Sequence, Tuple
 
 import watercolor_paper_studio as wps
 from toon_cast import draw_chabudai, draw_dorayaki, draw_plate, draw_time_tv
-from toon_rig import Key, cairo, clamp, ellipse, fill_ink, hexc
+from toon_rig import Key, cairo, clamp, ease_out_back, ellipse, fill_ink, hexc, line, stroke
 
 
 # ---------------------------------------------------------------------------
@@ -365,5 +365,413 @@ def steam_puff(x, y, t0, dur: float = 1.2, seed: int = 9):
             py = y - u * 180
             ellipse(ctx, px, py, r * (0.6 + u * 0.8), r * (0.6 + u * 0.8))
             ctx.set_source_rgba(0.96, 0.96, 0.98, (1 - u) * 0.72)
+            ctx.fill()
+    return fn
+
+
+# ===========================================================================
+# v3 "Naman-grade" micro-FX + staging helpers (all drawn in STAGE space unless noted)
+# Verified against real @iamnamang frames: PiP memory cards, nameplates/signs, citation tags,
+# doorbell sound arcs, shock ticks, airplane crossing the sky, floor litter, foreground occluders.
+# ===========================================================================
+import numpy as _np
+from PIL import Image as _Image, ImageDraw as _ImageDraw
+
+_TXT_CACHE: dict = {}
+
+
+def _text_surface(text: str, size: int, col=(30, 22, 18), style: str = "caption"):
+    """Render text with our TTF fonts via PIL -> cairo surface (cached)."""
+    key = (text, size, col, style)
+    if key in _TXT_CACHE:
+        return _TXT_CACHE[key]
+    font = wps.load_font(size, style=style)
+    d = _ImageDraw.Draw(_Image.new("RGBA", (4, 4)))
+    tb = d.textbbox((0, 0), text, font=font)
+    tw, th = tb[2] - tb[0] + 8, tb[3] - tb[1] + 8
+    im = _Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    _ImageDraw.Draw(im).text((4 - tb[0], 4 - tb[1]), text, font=font, fill=tuple(col) + (255,))
+    a = _np.asarray(im).astype(_np.float32)
+    al = a[:, :, 3:4] / 255.0
+    bgra = _np.concatenate([a[:, :, [2, 1, 0]] * al, a[:, :, 3:4]], axis=2).astype(_np.uint8)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, tw, th)
+    dst = _np.frombuffer(surf.get_data(), dtype=_np.uint8).reshape(th, surf.get_stride() // 4, 4)
+    dst[:, :tw] = bgra
+    surf.mark_dirty()
+    _TXT_CACHE[key] = (surf, tw, th)
+    return _TXT_CACHE[key]
+
+
+def draw_text(ctx, text, cx, cy, size=40, col=(30, 22, 18), style="caption", rot=0.0):
+    surf, tw, th = _text_surface(text, size, col, style)
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(math.radians(rot))
+    ctx.set_source_surface(surf, -tw / 2, -th / 2)
+    ctx.paint()
+    ctx.restore()
+
+
+def _pop(age: float, dur: float = 0.22) -> float:
+    return ease_out_back(clamp(age / dur)) if age < dur else 1.0
+
+
+def sign_plate(text, x, y, w=150, h=46, col="#F6EED8", ink_col=(40, 30, 24), size=26, rot=0.0,
+               t_from=-1e9, t_to=1e9):
+    """Diegetic in-world nameplate / label ('KAZAMA', 'WARD 3', 'CLASS'). Use as a bg_layer or prop."""
+    def fn(ctx, t):
+        if not (t_from <= t < t_to):
+            return
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(math.radians(rot))
+        ctx.rectangle(-w / 2 + 4, -h / 2 + 5, w, h)
+        ctx.set_source_rgba(0, 0, 0, 0.18)
+        ctx.fill()
+        ctx.rectangle(-w / 2, -h / 2, w, h)
+        fill_ink(ctx, hexc(col), lw=3.0)
+        ctx.restore()
+        draw_text(ctx, text, x, y, size=size, col=ink_col, rot=rot)
+    return fn
+
+
+def citation_tag(text, x=210, y=330, t0=0.0, dur=99.0, size=28):
+    """Small yellow source tag pinned top-left ('IRON MAN #17 · 2013'). STAGE space; add to overlays."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0 <= age < dur):
+            return
+        k = _pop(age)
+        surf, tw, th = _text_surface(text, size, (24, 18, 14), "banner")
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(k, k)
+        ctx.rotate(math.radians(-2))
+        ctx.rectangle(-tw / 2 - 14, -th / 2 - 6, tw + 28, th + 12)
+        fill_ink(ctx, hexc("#F7D646"), lw=2.6)
+        ctx.set_source_surface(surf, -tw / 2, -th / 2)
+        ctx.paint()
+        ctx.restore()
+    return fn
+
+
+def polaroid_card(content, cx, cy, t0, t1, w=430, h=380, tilt=-6.0, caption="", sepia=True):
+    """Picture-in-picture memory/flashback card that pops over the live scene (reference: callback cards).
+    content(ctx, x, y, w, h, t) draws inside the photo window (use mini_scene(...))."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0 <= age < t1 - t0):
+            return
+        out = clamp((t1 - t) / 0.18)
+        k = _pop(age) * (0.7 + 0.3 * out)
+        bob = math.sin(age * 2.2) * 4
+        ctx.save()
+        ctx.translate(cx, cy + bob)
+        ctx.rotate(math.radians(tilt))
+        ctx.scale(k, k)
+        pw, ph = w + 36, h + (90 if caption else 40)
+        ctx.rectangle(-pw / 2 + 10, -ph / 2 + 14, pw, ph)
+        ctx.set_source_rgba(0.1, 0.06, 0.04, 0.28 * out)
+        ctx.fill()
+        ctx.rectangle(-pw / 2, -ph / 2, pw, ph)
+        fill_ink(ctx, (0.99, 0.98, 0.95), lw=3.0, alpha=out)
+        x0, y0 = -w / 2, -ph / 2 + 18
+        ctx.save()
+        ctx.rectangle(x0, y0, w, h)
+        ctx.clip()
+        ctx.push_group()
+        content(ctx, x0, y0, w, h, t)
+        if sepia:
+            ctx.set_operator(cairo.OPERATOR_ATOP)
+            ctx.set_source_rgba(0.85, 0.66, 0.40, 0.30)
+            ctx.paint()
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(out)
+        ctx.restore()
+        ctx.rectangle(x0, y0, w, h)
+        stroke(ctx, lw=2.4, alpha=out)
+        # tape strip
+        ctx.save()
+        ctx.rotate(math.radians(4))
+        ctx.rectangle(-60, -ph / 2 - 18, 120, 36)
+        ctx.set_source_rgba(0.96, 0.88, 0.55, 0.85 * out)
+        ctx.fill()
+        ctx.restore()
+        ctx.restore()
+        if caption:
+            draw_text(ctx, caption, cx, cy + bob + ph / 2 * k - 34 * k, size=int(30 * k) or 1, col=(60, 44, 36), rot=tilt)
+    return fn
+
+
+def mini_scene(char, pose="stand", expr="happy", bg=("#F9E2B4", "#E8B884"), scale=0.42, dx=0.0, extra=None, **o):
+    """Content fn for polaroid_card: gradient backdrop (bg=None to skip) + a tiny acted character in it."""
+    def content(ctx, x, y, w, h, t):
+        if bg:
+            g = cairo.LinearGradient(0, y, 0, y + h)
+            g.add_color_stop_rgb(0, *hexc(bg[0]))
+            g.add_color_stop_rgb(1, *hexc(bg[1]))
+            ctx.rectangle(x, y, w, h)
+            ctx.set_source(g)
+            ctx.fill()
+        if extra:
+            extra(ctx, x, y, w, h, t)
+        st = dict(char.defaults)
+        if pose:
+            st.update(char.poses[pose])
+        if expr:
+            st.update(char.exprs[expr])
+        st.update(dict(x=x + w / 2 + dx, y=y + h - 14, s=scale, t=t, breath=0.0, eye_open=1.0))
+        st.update(o)
+        char.draw(ctx, st)
+    return content
+
+
+def shock_ticks(x, y, t0, dur=0.7, r=70, n=7, col="#2A1E18"):
+    """Hand-drawn radial shock ticks above a head (realisation beat)."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0 <= age < dur):
+            return
+        k = _pop(age, 0.12)
+        a = clamp((dur - age) / 0.2)
+        for i in range(n):
+            ang = math.pi * (1.1 + 0.8 * i / (n - 1))
+            r0, r1 = r * k, (r + 34 + (8 if i % 2 else 0)) * k
+            line(ctx, x + math.cos(ang) * r0, y + math.sin(ang) * r0, x + math.cos(ang) * r1,
+                 y + math.sin(ang) * r1, lw=5.0, col=hexc(col), alpha=a)
+    return fn
+
+
+def sound_rings(x, y, t0, dur=0.9, n=3, side=1, col="#3A2A22"):
+    """Doorbell / knock / phone sound-wave arcs emanating to one side."""
+    def fn(ctx, t):
+        age = t - t0
+        if not (0 <= age < dur):
+            return
+        for i in range(n):
+            u = (age * 2.2 - i * 0.22)
+            if not (0 <= u <= 1):
+                continue
+            rr = 18 + u * 46
+            ctx.new_sub_path()
+            a0 = -0.7 if side > 0 else math.pi - 0.7
+            ctx.arc(x, y, rr, a0, a0 + 1.4)
+            stroke(ctx, lw=4.0, col=hexc(col), alpha=1 - u)
+    return fn
+
+
+def drop_bounce(draw_prop, x, y_from, y_to, t0, dur=0.55, rot_from=-30, rot_to=0, t_end=1e9):
+    """Prop falls, bounces once, settles (with contact shadow). draw_prop(ctx) at origin. Stays until t_end."""
+    def fn(ctx, t):
+        if t < t0 or t >= t_end:
+            return
+        u = clamp((t - t0) / dur)
+        if u < 0.6:
+            v = (u / 0.6) ** 2
+            yy = y_from + (y_to - y_from) * v
+        else:
+            b = (u - 0.6) / 0.4
+            yy = y_to - math.sin(b * math.pi) * (y_to - y_from) * 0.12
+        rot = rot_from + (rot_to - rot_from) * ease_out_back(u)
+        sk = 0.5 + 0.5 * clamp(1 - (y_to - yy) / 300)
+        ctx.save()
+        ctx.translate(x, y_to + 8)
+        ctx.scale(60 * sk, 12 * sk)
+        ctx.arc(0, 0, 1, 0, 2 * math.pi)
+        ctx.set_source_rgba(0.15, 0.09, 0.06, 0.25)
+        ctx.fill()
+        ctx.restore()
+        ctx.save()
+        ctx.translate(x, yy)
+        ctx.rotate(math.radians(rot))
+        draw_prop(ctx)
+        ctx.restore()
+    return fn
+
+
+def plane_cross(y=360, t0=0.0, dur=3.0, x_from=-120, x_to=1200, s=1.0):
+    """Tiny airplane + contrail crossing the sky (bg_layer; reference: 'dad is abroad' beat)."""
+    def fn(ctx, t):
+        u = (t - t0) / dur
+        if not (0 <= u <= 1):
+            return
+        x = x_from + (x_to - x_from) * u
+        yy = y - u * 40
+        sgn = 1 if x_to > x_from else -1
+        g = cairo.LinearGradient(x, yy, x - sgn * 380, yy + 20)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0.85)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+        ctx.move_to(x - sgn * 20 * s, yy + 4)
+        ctx.line_to(x - sgn * 380 * s, yy + 24)
+        ctx.set_source(g)
+        ctx.set_line_width(7 * s)
+        ctx.stroke()
+        ctx.save()
+        ctx.translate(x, yy)
+        ctx.scale(sgn * s, s)
+        ellipse(ctx, 0, 0, 34, 9)
+        fill_ink(ctx, (0.97, 0.97, 0.98), lw=2.4)
+        ctx.move_to(-4, 0)
+        ctx.line_to(-16, 22)
+        ctx.line_to(2, 22)
+        ctx.line_to(12, 0)
+        ctx.close_path()
+        fill_ink(ctx, hexc("#D94A3C"), lw=2.2)
+        ctx.move_to(-30, -2)
+        ctx.line_to(-38, -18)
+        ctx.line_to(-26, -18)
+        ctx.line_to(-20, -4)
+        ctx.close_path()
+        fill_ink(ctx, hexc("#D94A3C"), lw=2.2)
+        ctx.restore()
+    return fn
+
+
+def floor_litter(region=(60, 1180, 1020, 1880), n=10, seed=4, kind="paper", tod="day"):
+    """Static scattered floor details (paper scraps / pebbles / leaves / toy blocks). Reference floors are
+    never empty: tiny props make the set feel lived-in. Add as a bg_layer."""
+    rnd = random.Random(seed)
+    x0, y0, x1, y1 = region
+    items = [(rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(-40, 40), rnd.uniform(0.8, 1.25), rnd.random())
+             for _ in range(n)]
+    dim = 0.55 if tod == "night" else 1.0
+
+    def fn(ctx, t):
+        for x, y, rot, s, r in items:
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(math.radians(rot))
+            sc = s * (0.6 + 0.6 * (y - y0) / max(1, y1 - y0))   # perspective: nearer = bigger
+            ctx.scale(sc, sc)
+            if kind == "paper":
+                ctx.rectangle(-22, -9, 44, 18)
+                fill_ink(ctx, tuple(c * dim for c in (0.97, 0.95, 0.90)), lw=1.8)
+                line(ctx, -14, -2, 12, -2, lw=1.4, col=(0.6, 0.55, 0.5), alpha=0.6)
+            elif kind == "pebble":
+                ellipse(ctx, 0, 0, 12, 7)
+                fill_ink(ctx, tuple(c * dim for c in (0.62, 0.58, 0.55)), lw=1.8)
+            elif kind == "leaf":
+                ellipse(ctx, 0, 0, 14, 6)
+                fill_ink(ctx, tuple(c * dim for c in ((0.42, 0.66, 0.30) if r > 0.4 else (0.80, 0.56, 0.22))), lw=1.8)
+            elif kind == "toys":
+                ctx.rectangle(-12, -12, 24, 24)
+                cols = [(0.90, 0.30, 0.30), (0.30, 0.55, 0.90), (0.95, 0.80, 0.25), (0.40, 0.75, 0.40)]
+                fill_ink(ctx, tuple(c * dim for c in cols[int(r * 4) % 4]), lw=2.0)
+            ctx.restore()
+    return fn
+
+
+def sun_disk(x=820, y=330, r=70, strength=0.55, col=(1.0, 0.92, 0.62)):
+    """Glowing sun with big soft halo (reference outdoor/sunset plates). bg_layer, before actors."""
+    def fn(ctx, t):
+        g = cairo.RadialGradient(x, y, r * 0.8, x, y, r * 6)
+        g.add_color_stop_rgba(0, col[0], col[1], col[2], strength)
+        g.add_color_stop_rgba(1, col[0], col[1], col[2], 0.0)
+        ctx.save()
+        ctx.set_operator(cairo.OPERATOR_SCREEN)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.restore()
+        ellipse(ctx, x, y, r, r)
+        ctx.set_source_rgba(1.0, 0.97, 0.85, 0.95)
+        ctx.fill()
+    return fn
+
+
+def light_shafts(x0=330, x1=790, y0=300, length=1500, slant=380, strength=0.16, n=4):
+    """Soft diagonal sunbeams spilling from a window across the room (overlay)."""
+    def fn(ctx, t):
+        ctx.save()
+        ctx.set_operator(cairo.OPERATOR_SCREEN)
+        for i in range(n):
+            a = x0 + (x1 - x0) * i / max(1, n - 1)
+            wdt = (x1 - x0) / n * 0.55
+            ctx.move_to(a, y0)
+            ctx.line_to(a + wdt, y0)
+            ctx.line_to(a + wdt + slant, y0 + length)
+            ctx.line_to(a + slant - wdt * 0.6, y0 + length)
+            ctx.close_path()
+            g = cairo.LinearGradient(0, y0, 0, y0 + length)
+            flick = 0.85 + 0.15 * math.sin(t * 0.9 + i)
+            g.add_color_stop_rgba(0, 1.0, 0.92, 0.70, strength * flick)
+            g.add_color_stop_rgba(1, 1.0, 0.92, 0.70, 0.0)
+            ctx.set_source(g)
+            ctx.fill()
+        ctx.restore()
+    return fn
+
+
+# ---- foreground occluders (use as Shot.fg_layers=[(parallax, fn)], parallax 1.15-1.4) ----
+def fg_doorframe(side="left", x=None, col="#8A5A34", tod="day", w=150, t_from=-1e9, t_to=1e9):
+    """Peeking-through-a-doorway framing: thick door jamb + wall edge in the foreground."""
+    dim = 0.55 if tod == "night" else 1.0
+    c = tuple(v * dim for v in hexc(col))
+    wall = tuple(v * dim for v in hexc("#EAD7B0"))
+
+    def fn(ctx, t):
+        if not (t_from <= t < t_to):
+            return
+        xx = x if x is not None else (0 if side == "left" else 1080 - w)
+        wx = xx - 260 if side == "left" else xx + w
+        ctx.rectangle(wx, -200, 260 + 4, 2400)
+        fill_ink(ctx, wall, lw=4.0)
+        ctx.rectangle(xx, -200, w, 2400)
+        fill_ink(ctx, c, lw=4.0)
+        ex = xx + (w - 26 if side == "left" else 26)
+        line(ctx, ex, -200, ex, 2400, lw=3.0, col=tuple(v * 0.7 for v in c))
+    return fn
+
+
+def fg_plant(x=90, y=1930, s=1.6, tod="day"):
+    """Big foreground potted plant / bush corner (out-of-focus depth cue)."""
+    rnd = random.Random(int(x))
+    leaf = hexc("#4E9E3A") if tod != "night" else hexc("#2F5A45")
+    leaves = [(rnd.uniform(-1.3, 1.3), rnd.uniform(150, 260)) for _ in range(9)]
+
+    def fn(ctx, t):
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(s, s)
+        for a0, L in leaves:
+            a = -math.pi / 2 + a0 + 0.03 * math.sin(t * 1.3 + a0 * 3)
+            ellipse(ctx, math.cos(a) * L * 0.55, math.sin(a) * L * 0.55, L * 0.5, 30, rot=a)
+            fill_ink(ctx, leaf, lw=4.0)
+        ctx.restore()
+    return fn
+
+
+def fg_railing(y=1640, tod="day", col="#8A5A34"):
+    """Foreground stair/balcony railing crossing the frame (peeking-over framing)."""
+    dim = 0.55 if tod == "night" else 1.0
+    c = tuple(v * dim for v in hexc(col))
+
+    def fn(ctx, t):
+        ctx.rectangle(-300, y, 1700, 34)
+        fill_ink(ctx, c, lw=4.0)
+        for bx in range(-260, 1400, 120):
+            ctx.rectangle(bx, y + 34, 26, 400)
+            fill_ink(ctx, c, lw=3.6)
+    return fn
+
+
+def speech_bubble(text, cx, cy, t0, dur=1.2, tail=(-40, 70)):
+    """Small white comic speech bubble (screen_fx) for one in-world line ('CHHEE!', 'Daddy?')."""
+    def fn(rgba, t):
+        wps.draw_speech_bubble(rgba, text, cx, cy, t - t0, duration=dur, tail=tail)
+    return fn
+
+
+def ambient_dust(n=16, seed=3, strength=0.5, region=(0, 200, 1080, 1500)):
+    """Very slow floating light motes inside light shafts (keeps held shots alive; use sparingly)."""
+    rnd = random.Random(seed)
+    x0, y0, x1, y1 = region
+    motes = [(rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(2, 4.5), rnd.uniform(0, 6.28)) for _ in range(n)]
+
+    def fn(ctx, t):
+        for x, y, r, ph in motes:
+            xx = x + math.sin(t * 0.4 + ph) * 26
+            yy = y - (t * 14 + ph * 40) % (y1 - y0) * 0.2
+            ellipse(ctx, xx, yy, r, r)
+            ctx.set_source_rgba(1.0, 0.96, 0.82, strength * (0.6 + 0.4 * math.sin(t * 1.7 + ph)))
             ctx.fill()
     return fn

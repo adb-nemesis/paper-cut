@@ -326,6 +326,26 @@ def render_set(name: str = "room", tod: str = "day", **kw):
     return surf
 
 
+def render_set_blurred(name: str, tod: str, blur: float, **kw):
+    """Background depth-of-field: cached Gaussian-blurred copy of a set (blur in stage px)."""
+    if blur <= 0.05:
+        return render_set(name, tod, **kw)
+    key = ("__blur", round(blur, 1), name, tod, tuple(sorted(kw.items())))
+    if key in _CACHE:
+        return _CACHE[key]
+    import cv2
+    src = render_set(name, tod, **kw)
+    w2, h2 = src.get_width(), src.get_height()
+    arr = np.frombuffer(src.get_data(), dtype=np.uint8).reshape(h2, src.get_stride() // 4, 4)[:, :w2].copy()
+    arr = cv2.GaussianBlur(arr, (0, 0), blur * SS)
+    out = cairo.ImageSurface(cairo.FORMAT_ARGB32, w2, h2)
+    dst = np.frombuffer(out.get_data(), dtype=np.uint8).reshape(h2, out.get_stride() // 4, 4)
+    dst[:, :w2] = arr
+    out.mark_dirty()
+    _CACHE[key] = out
+    return out
+
+
 def paint_set(ctx, surf):
     ctx.save()
     ctx.scale(1.0 / SS, 1.0 / SS)

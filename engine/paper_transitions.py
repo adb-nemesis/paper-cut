@@ -210,6 +210,70 @@ def _tear_mask_and_edge(H: int, W: int, axis: str, pos: float, flip: bool = Fals
     return mask_b, rim, shadow
 
 
+def _zigzag_offsets(length: int, amp: float = 70.0, seg: int = 9, seed: int = 7) -> np.ndarray:
+    """Big lightning-bolt crack (reference M7glvE8k7Hc ~18s: white zig-zag splits the frame)."""
+    rng = np.random.default_rng(seed)
+    knots = np.linspace(0, length - 1, seg + 1)
+    vals = np.array([(amp if i % 2 else -amp) * rng.uniform(0.55, 1.0) for i in range(seg + 1)], np.float32)
+    vals[0] *= 0.3
+    return np.interp(np.arange(length), knots, vals).astype(np.float32) + _jagged_offsets(length, amp=8.0, seed=seed)
+
+
+def _composite_zigzag_split(a: np.ndarray, b: np.ndarray, prog: float, seed: int = 7) -> np.ndarray:
+    H, W, _ = a.shape
+    jag = _zigzag_offsets(H, seed=seed)
+    center = W * 0.5 + jag[:, None]
+    xx = np.arange(W, dtype=np.float32)[None, :]
+    yy = np.broadcast_to(np.arange(H, dtype=np.int32)[:, None], (H, W))
+    if prog < 0.30:
+        crack_p = _ease_out_quart(prog / 0.30)
+        crack_y = int(H * crack_p)
+        out = a.copy()
+        dist = np.abs(xx - center)
+        in_y = (np.arange(H)[:, None]) <= crack_y
+        core = in_y & (dist < 4.0 + 6.0 * crack_p)
+        glow = in_y & (dist >= 4.0 + 6.0 * crack_p) & (dist < 14.0 + 10.0 * crack_p)
+        out[glow] = (out[glow].astype(np.float32) * 0.55 + 255 * 0.45).astype(np.uint8)
+        out[core] = np.array([252, 250, 246], np.uint8)
+        return out
+    p2 = _ease_in_out_cubic((prog - 0.30) / 0.70)
+    shift = int(round(8 + p2 * (W * 0.62)))
+    mask_l = xx < center - shift
+    mask_r = xx >= center + shift
+    out = _apply_soft_shadow(b, mask_l, dx=16, dy=8, blur=31, strength=0.5)
+    out = _apply_soft_shadow(out, mask_r, dx=-16, dy=8, blur=31, strength=0.5)
+    src_xl = np.broadcast_to(np.clip(np.round(xx + shift).astype(np.int32), 0, W - 1), (H, W))
+    src_xr = np.broadcast_to(np.clip(np.round(xx - shift).astype(np.int32), 0, W - 1), (H, W))
+    out[mask_l] = a[yy[mask_l], src_xl[mask_l]]
+    out[mask_r] = a[yy[mask_r], src_xr[mask_r]]
+    rim = ((xx >= center - shift - 9) & (xx < center - shift)) | ((xx >= center + shift) & (xx < center + shift + 9))
+    out[rim] = np.array([250, 247, 240], np.uint8)
+    return out
+
+
+def _composite_whip(a: np.ndarray, b: np.ndarray, prog: float, direction: str = "lr") -> np.ndarray:
+    """Fast whip-pan: A slides out, B slides in, with speed-matched horizontal motion blur."""
+    H, W, _ = a.shape
+    p = _ease_in_out_cubic(prog)
+    sgn = -1 if direction == "lr" else 1     # lr = camera whips right -> content moves left
+    off = int(round(p * W)) * sgn
+    k = int(6 + 90 * math.sin(math.pi * prog))
+    k += 1 - k % 2
+    canvas = np.zeros((H, W * 2, 3), np.uint8)
+    if sgn < 0:
+        canvas[:, :W], canvas[:, W:] = a, b
+        x0 = -off
+    else:
+        canvas[:, :W], canvas[:, W:] = b, a
+        x0 = W - off
+    view = canvas[:, x0:x0 + W]
+    if view.shape[1] < W:
+        view = np.pad(view, ((0, 0), (0, W - view.shape[1]), (0, 0)), mode="edge")
+    if k > 2:
+        view = cv2.blur(view, (k, 1))
+    return view
+
+
 def composite_torn_transition(
     img_a: Image.Image,
     img_b: Image.Image,
@@ -236,6 +300,13 @@ def composite_torn_transition(
         return Image.fromarray(_composite_tear_slide(a, b, prog, direction="rl", seed=seed), mode="RGB")
     if mode == "iris_portal":
         return Image.fromarray(_composite_iris_portal(a, b, prog, seed=seed), mode="RGB")
+    if mode == "dissolve":
+        p = _ease_in_out_cubic(prog)
+        return Image.fromarray((a.astype(np.float32) * (1 - p) + b.astype(np.float32) * p).astype(np.uint8), mode="RGB")
+    if mode == "zigzag_split":
+        return Image.fromarray(_composite_zigzag_split(a, b, prog, seed=seed), mode="RGB")
+    if mode in ("whip_lr", "whip_rl"):
+        return Image.fromarray(_composite_whip(a, b, prog, direction=mode[-2:]), mode="RGB")
 
     p = _ease_in_out_cubic(prog)
     out = a.copy()
